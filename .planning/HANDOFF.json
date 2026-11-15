@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-11-15T06:29:30.000Z",
+  "timestamp": "2026-11-15T08:05:00.000Z",
   "phase": "06",
   "phase_name": "サンプル配布とリリース検証",
   "phase_dir": ".planning/phases/06-release-validation",
@@ -60,11 +60,6 @@
   ],
   "blockers": [
     {
-      "description": "W05c script/module の recorder は formal_provenance・CRLF 未対応（tests/test_w05c_*.py fixture が旧挙動を固定）",
-      "type": "technical",
-      "workaround": "別quickで fixture 限定変更＋recorder改修＋Phase04/05 再検証（利用者決定 2026-11-15）"
-    },
-    {
       "description": "W12b EXE二次7行・W12c EXE2行は未改変EXE内部の許可API戻り/OS errorを取得できず正式helper拒否",
       "type": "evidence_capability",
       "workaround": "新観測手段か承認された計画変更が必要"
@@ -78,8 +73,8 @@
   "async_jobs": [],
   "human_actions_pending": [
     {
-      "action": "W05c recorder 改修 quick の開始判断",
-      "context": "区分A残8行は 2026-11-15 に完了（b550bb1〜915087d）",
+      "action": "W05c/quit-no script/module の実機採取",
+      "context": "recorder 改修 quick 261115-m9j 完了（161bbaa/15e35f1/a0ed264）",
       "blocking": true
     },
     {
@@ -148,12 +143,17 @@
       "decision": "git clone やり直しで消えた .venv を requirements.txt 固定版で再作成、空の .planning/tmp を作成",
       "rationale": "利用者承認 2026-11-15。版は前回と同一",
       "phase": "06"
+    },
+    {
+      "decision": "W05c 回答取込は現行方式（チャット原文記録＋採用承認）を維持、Phase04/05 digest は executor 機械再計算",
+      "rationale": "利用者承認 2026-11-15（quick 261115-m9j）",
+      "phase": "06"
     }
   ],
   "uncommitted_files": [],
   "uncommitted_file_count": 0,
   "uncommitted_files_elided": 294,
-  "next_action": "区分A完了（41 pass / 67 not-run）。次は利用者判断: W05c recorder 改修 quick（tests fixture 限定変更＋recorder改修＋Phase04/05再検証）の開始可否。その後 W05c/quit-no script/module の採取。",
+  "next_action": "W05c/quit-no script/module の実機採取。script は w05c-v3 用に改修後 recorder hash を含む新しい plan が必要（06-resume-20261106/w05c-v3-plan.json は使用済み）。最初の実 session は必ず --dry-run 先行。回答は利用者のチャット原文を observation_record に記録＋採用承認（現行方式、利用者承認 2026-11-15）。",
   "context_notes": "2026-11-15 後半: W03/W04/W05a/W05b 各script/module 8行を pass 記録（b550bb1, c035827, f97f61e, 13fcca6, d2696da, 4746c1e, 166f78b, 915087d）。失敗試行: W03@script 060151Z（PageFolio上で追加のZ/Y/Z押下後に回答、page_counts不一致で recorder 拒否）、W05b@script 062105Z（二次起動前に確認画面をクリック→contaminated停止）。いずれも証拠として保存・コミット済み。教訓: W05b は確認画面が出ても触らず Alt+Tab→40秒以内に Enter、音の後に『いいえ』。案内文に recorder の期待値を書かない。 / 2026-11-15: quick 261115-gna（commits 0832241/0f98e58/6c10a0e/682b0b4）で recorder 改修・全件2488 passed・Phase04/05 passed。W01×4・W02×6 を pass記録（835072f〜ac364a0）。採取の運用知見: Enter前に最小化PageFolioが前面になることがある→Alt+TabでPowerShellへ切替後にEnter。F5/x等はdriverのPowerShell指示表示後に押す（peer完了前の押下はkeys-suspect）。失敗回sessionは証拠として保存・コミット済み。",
   "validation": {
     "required_pass": 19,
@@ -212,7 +212,7 @@
       "parent05": "fresh passed 23/23"
     }
   },
-  "current_stop": "2026-11-15 区分A残8行 pass記録完了後、W05c recorder 改修 quick の開始判断待ち",
+  "current_stop": "2026-11-15 quick 261115-m9j（W05c recorder 改修・Phase04/05 再検証・digest 更新）完了後、W05c/quit-no 実機採取の準備待ち",
   "phase04_native_quit_debug": {
     "debug_file": ".planning/debug/phase04-native-quit-false-entry.md",
     "status": "resolved_uncommitted",
@@ -416,7 +416,7 @@
   "remaining_breakdown": {
     "required_not_run": 67,
     "A_python_recollect_remaining": 2,
-    "A_detail": "W05c/quit-no script/module 2行（recorder未改修）",
+    "A_detail": "W05c/quit-no script/module 2行（recorder 改修済み 261115-m9j、採取待ち）",
     "B_exe_observation_gap_G4": 9,
     "C_settings_notice_sample_G5_G6": 20,
     "D_0606_os_conditions_G7_G13": 36,

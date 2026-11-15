@@ -7,9 +7,9 @@ current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 区分A W01×4・W02×6 pass記録後に中断。33pass/75not-run、release_allowed=false
 stopped_at: W03/pdf-3page@script 案内直後（未開始）。区分A残8行+W05c2行。
-last_updated: "2026-11-15T04:43:50.498Z"
+last_updated: "2026-11-15T08:04:48.821Z"
 last_activity: 2026-11-15
-state_head: 53bbfd009ad0f05c95370efed0c975411deaf98c
+state_head: a0ed2641b00f3a4e9201e6b033964f9161691d19
 progress:
   total_phases: 3
   completed_phases: 2
@@ -98,7 +98,7 @@ Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
 Status: G4採取基盤の品質・親再検証完了。実機操作待ち — 10pass/98not-run、release_allowed=false
-Last Activity: 2026-11-07
+Last Activity: 2026-11-15 - Completed quick task 261115-m9j: W05c recorder 改修（161bbaa/15e35f1/a0ed264）
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 
@@ -452,6 +452,7 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 | 260812-adk | `.planning/config.json` に `claude_md_assembly`（numbers/loto と同値・`mode: embed` + blocks 4つ `link`）を追加し、設定と実体の乖離を作らないよう `CLAUDE.md` の project / stack / conventions / architecture ブロックを `.planning/` 配下への参照文へ同時に差し替え（空だった stack / conventions も解消）。link 化で唯一失われるヘルパー名を `codebase/ARCHITECTURE.md` へ補記し情報損失ゼロを担保。3プロジェクト比較の差分 #5 を解消し #1〜#3・#5 が完了（残りは #4 のみ） | 2026-08-12 | 138968e | [260812-adk-config-json-claude-md-assembly-claude-md](./quick/260812-adk-config-json-claude-md-assembly-claude-md/) |
 | 260812-and | フェーズ完了 DoD の機械ゲート `tests/test_gsd_dod.py`（6 テスト）を新設し、`PROJECT.md` に `## フェーズ完了 DoD` 節を追加。loto 実装は3前提（ROADMAP の Phase 列 / フェーズ番号の連番性 / PyYAML）が PageFolio で成立しないため走査の入口をディレクトリ列挙へ再設計。適用範囲は v1.9.0 以降で、v1.9.0 未満の除外集合は 実ディレクトリとの一致を assert して抜け穴を封じる。テスト 1404 → 1410 件。3プロジェクト比較の差分 #1〜#5 が全て完了 | 2026-08-12 | a1f5ad7 | [260812-and-dod](./quick/260812-and-dod/) |
 | 261021-os9 | 多重起動防止と追加対応案のGSD引継ぎ文書を作成 | 2026-10-21 | cfc41de | [261021-os9-gsd](./quick/261021-os9-gsd/) |
+| 261115-m9j | Phase06 W05c quit-no script/module recorder を formal_provenance・restored_final_dir・新有効行選択・CRLF・全照合dry-run に改修、Phase04/05 再検証（2488 passed）・digest 更新 | 2026-11-15 | a0ed264 | [261115-m9j-phase06-w05c-quit-no-script-module-recor](./quick/261115-m9j-phase06-w05c-quit-no-script-module-recor/) |
 
 ## Deferred Items
 
@@ -512,7 +513,7 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 **Resume file:** .planning/phases/06-release-validation/.continue-here.md
 
 Last session: 2026-11-15
-Stopped at: 区分A 残8行（W03/W04/W05a/W05b）を pass 記録。台帳41 pass/67 not-run、release_allowed=false。次は W05c recorder 改修 quick の開始判断（利用者）。
+Stopped at: quick 261115-m9j 完了（W05c script/module recorder 改修・全件2488 passed・Phase04/05 digest 更新）。台帳41 pass/67 not-run、release_allowed=false。次は W05c/quit-no script/module の実機採取（新しい w05c-v3 plan が必要、--dry-run 先行）。
 
 ## Operator Next Steps
 
