@@ -331,10 +331,44 @@ def helper_fixture(tmp_path, damage=None):
     root = tmp_path / "repo"
     phase = root / ".planning/phases/06-release-validation"
     phase.mkdir(parents=True)
-    for name in ("06-05-record-w05c-python.cjs", "06-05-w05c-evidence.cjs"):
+    for name in (
+        "06-05-record-w05c-python.cjs",
+        "06-05-w05c-evidence.cjs",
+        "06-05-python-provenance.cjs",
+    ):
         shutil.copyfile(PHASE / name, phase / name)
     evidence = phase / "06-05-evidence"
     evidence.mkdir()
+    # 来歴ゲートが照合する入力: 偽の所有CLI・Python入力・親Phase04検証。
+    cli = tmp_path / "user" / ".codex/gsd-core/bin/gsd-tools.cjs"
+    cli.parent.mkdir(parents=True)
+    cli.write_text(
+        'process.stdout.write(JSON.stringify({status:"passed"}));\n', encoding="utf-8"
+    )
+    source_inputs = {}
+    for rel in (
+        "pagefolio.py",
+        "pagefolio/__main__.py",
+        "tests/test_startup_windows.py",
+    ):
+        src = root / rel
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text(rel, encoding="utf-8")
+        source_inputs[rel] = hashlib.sha256(src.read_bytes()).hexdigest()
+    report04 = root / ".planning/phases/04-startup-control/04-VERIFICATION.md"
+    report04.parent.mkdir(parents=True)
+    report04.write_text(
+        'status: passed\ncovered_digest: "v4:sha256:fixture"\n', encoding="utf-8"
+    )
+    formal = {
+        "source_inputs": source_inputs,
+        "original_plugins": {},
+        "phase04": {
+            "status": "passed",
+            "covered_digest": "v4:sha256:fixture",
+            "report_sha256": hashlib.sha256(report04.read_bytes()).hexdigest(),
+        },
+    }
     run = root / ".planning/tmp" / p["identity"]["run_id"]
     owner = run / "uat-owner-native-quit"
     owner.mkdir(parents=True)
@@ -365,15 +399,16 @@ def helper_fixture(tmp_path, damage=None):
         path.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
 
     write(answer_path, answer)
-    write(
-        run / "manifest.json",
-        {
-            "case": "native-quit",
-            "role": "uat-owner-native-quit",
-            "expected_owner": {"pid": 123, "process_created": 456789, "manual": True},
-            "fixture": str(owner),
-        },
-    )
+    manifest = {
+        "case": "native-quit",
+        "role": "uat-owner-native-quit",
+        "expected_owner": {"pid": 123, "process_created": 456789, "manual": True},
+        "fixture": str(owner),
+        "environment": {"os": "Windows", "is_admin": False, "session_id": 1},
+        "formal_provenance": formal,
+    }
+    write(run / "manifest.json", manifest)
+    write(run / "provenance-before-stop.json", {"matched": True})
     focus = {
         "state_preserved": True,
         "document_pages": 3,
@@ -388,6 +423,7 @@ def helper_fixture(tmp_path, damage=None):
     write(
         run / "inspection.json",
         {
+            "manifest": manifest,
             "originals_unchanged": True,
             "result.json": primary,
             "focus-result.json": focus,
@@ -439,15 +475,37 @@ def helper_fixture(tmp_path, damage=None):
             },
         },
     )
+    (final_dir / "PageFolio.exe").write_bytes(b"exe")
+    # 最終配布treeのhash(共通moduleのtreeHashと同じ規則)。
+    tree_files = {
+        p.relative_to(final_dir).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(final_dir.rglob("*"))
+        if p.is_file()
+    }
+    tree_sha256 = hashlib.sha256(
+        json.dumps(
+            {"dirs": [], "files": dict(sorted(tree_files.items()))},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ).encode()
+    ).hexdigest()
     write(
         phase / "06-BUILD-EVIDENCE.json",
         {
             "generation": 5,
             "final_release": {
                 "final_dir": str(final_dir),
+                "exe_sha256": tree_files["PageFolio.exe"],
+                "tree_sha256": tree_sha256,
                 "runs": [{"order": "rebuild", "run_id": "rebuild"}],
             },
         },
+    )
+    label = "python-input-fixture"
+    supersession = "06-05-evidence/PYTHON-INPUT-SUPERSESSION-20261106.json"
+    write(
+        phase / supersession,
+        {"superseded_by": label, "rows": [{"card": answer["row"]}]},
     )
     write(
         phase / "06-MANUAL-EVIDENCE.json",
@@ -461,6 +519,10 @@ def helper_fixture(tmp_path, damage=None):
                             "status": "not-run",
                             "generation": 5,
                             "release_requirement": "required",
+                            "evidence_kind": "python-real",
+                            "entry": "script",
+                            "python_input_generation": label,
+                            "supersedes": {"path": supersession, "row_index": 0},
                         }
                     ],
                 }
@@ -468,7 +530,10 @@ def helper_fixture(tmp_path, damage=None):
         },
     )
     (phase / "06-UAT.md").write_bytes(
-        f"### {answer['row']}\n- **状態**: not-run\n".encode()
+        (
+            "本受入は必須108行中0行pass・108行not-run・W11対象外2行not-run。\r\n\r\n"
+            f"### {answer['row']}\r\n- **状態**: not-run\r\n"
+        ).encode()
     )
     events = p["events"]
     early = copy.deepcopy(events[10])
@@ -544,6 +609,13 @@ def helper_fixture(tmp_path, damage=None):
     return phase, filename
 
 
+def helper_env(tmp_path):
+    """来歴ゲートが参照する偽の所有CLI(helper_fixtureが作る)を指すUSERPROFILE。"""
+    import os
+
+    return {**os.environ, "USERPROFILE": str(tmp_path / "user")}
+
+
 @pytest.mark.parametrize("damage", [None, "late_marker", "missing_no"])
 def test_formal_helper_dry_run_never_writes(tmp_path, damage):
     phase, filename = helper_fixture(tmp_path, damage)
@@ -559,6 +631,7 @@ def test_formal_helper_dry_run_never_writes(tmp_path, damage):
         encoding="utf-8",
         timeout=5,
         check=False,
+        env=helper_env(tmp_path),
     )
     assert (result.returncode == 0) is (damage is None), result.stderr
     after = {

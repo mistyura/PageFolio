@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from tests.test_w05c_evidence import NODE, PHASE, helper_fixture
+from tests.test_w05c_evidence import NODE, PHASE, helper_env, helper_fixture
 from tests.w05c_runner import (
     BUDGET,
     INPUTS,
@@ -381,6 +381,7 @@ def test_adoption_requires_explicit_acceptance(tmp_path, schema, decision, dry_r
         capture_output=True,
         timeout=5,
         check=False,
+        env=helper_env(tmp_path),
     )
     assert result.returncode != 0, "正式helperが否認・未知の採用判断を受理した"
     assert "Error: adoption approval missing" in result.stderr.splitlines()
@@ -408,6 +409,7 @@ def test_answer_v3_adoption_and_formal_dry_run(tmp_path, arrival):
         capture_output=True,
         timeout=5,
         check=False,
+        env=helper_env(tmp_path),
     )
     assert result.returncode == 0, result.stderr
     preview = json.loads(result.stdout)
@@ -537,6 +539,7 @@ def test_v3_formal_helper_rejects_without_writes(tmp_path, damage):
         capture_output=True,
         timeout=5,
         check=False,
+        env=helper_env(tmp_path),
     )
     assert result.returncode != 0
     assert before == {

@@ -3,7 +3,10 @@
 // 回答がドライバ経由でない場合は、原文・出所・採用承認を回答ファイル(06-05-evidence/*.json)に置き、
 // run 内の観測記録の原文と完全一致することを確かめる。照合が1つでも合わなければ何も書かない。
 // 使い方: node 06-05-record-w05c-python.cjs W05c_quit-no_at_<entry>-<UTC>.json [--dry-run]
+//   --dry-run は台帳行・UAT全文・原本copyをメモリ上で組み立て終えるまでの全ての照合を行い、何も書かない。
+// Python経路(script|module)は、harnessがinspect/stopで保存したrun/inspection.jsonのmanifest.formal_provenanceの照合を必須とする。
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const prov = require('./06-05-python-provenance.cjs');
 const phase = __dirname, root = path.resolve(phase, '../../..');
 const name = process.argv[2], dryRun = process.argv.includes('--dry-run');
 const assert = (ok, why) => { if (!ok) throw Error(why); };
@@ -11,10 +14,21 @@ const hash = b => crypto.createHash('sha256').update(b).digest('hex');
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const mtime = p => fs.statSync(p).mtimeMs;
 
+assert(process.argv.length === (dryRun ? 4 : 3), 'usage: session.json [--dry-run]');
 assert(/^W05c_quit-no_at_(script|module)-\d{8}T\d{6}Z\.json$/.test(name || ''), 'unexpected answer filename');
+const entry = name.match(/_at_(script|module)-/)[1];
 const relative = '06-05-evidence/' + name, raw = fs.readFileSync(path.join(phase, relative)), s = JSON.parse(raw);
 assert(s.case === 'W05c' && s.condition === 'quit-no' && s.row === `W05c/quit-no@${s.entry}`, 'row mismatch');
-assert(name.includes(`_at_${s.entry}-`), 'entry/filename mismatch');
+assert(name.includes(`_at_${s.entry}-`) && s.entry === entry, 'entry/filename mismatch');
+
+// 来歴ゲート: 旧harness採取・入力変化・Phase04非freshは、回答照合・runの他ファイル読込・全ての書込より前に拒否する。
+// W05cのsessionはharnessのmanifestを内包しないため、harnessがinspect/stopで保存したrun/inspection.jsonのmanifestを起点にする。
+const run = path.resolve(root, s.run);
+assert(run.startsWith(path.join(root, '.planning', 'tmp') + path.sep), 'unexpected run root');
+const inspectionPath = path.join(run, 'inspection.json');
+assert(fs.existsSync(inspectionPath), 'run/inspection.jsonがない（harness inspect/stopの出力が必要）');
+const inspection = readJson(inspectionPath);
+const provenance = prov.checkFormalProvenance({ root, run, manifest: inspection.manifest });
 
 // 回答: 原文が run 内の観測記録と完全一致し、採用承認がある
 const answer = s.answer_original;
@@ -30,10 +44,8 @@ if (s.entry === 'module') {
 }
 
 // run: 隔離 native-quit owner(手動)。二次起動2回(確認中・回答後)
-const run = path.resolve(root, s.run);
-assert(run.startsWith(path.join(root, '.planning', 'tmp') + path.sep), 'unexpected run root');
 assert(obsPath.startsWith(run + path.sep), 'observation record outside run');
-const manifest = readJson(path.join(run, 'manifest.json')), inspection = readJson(path.join(run, 'inspection.json'));
+const manifest = readJson(path.join(run, 'manifest.json'));
 const isV3 = s.schema === 'w05c-v3';
 assert(isV3 ? manifest.w05c_schema === s.schema && s.entry === 'script' : !manifest.w05c_schema && !s.schema, 'unknown/mixed collection schema');
 const afterLabel = isV3 ? 'after_no' : 'after_answer';
@@ -185,9 +197,9 @@ if (isV3) {
 
 // 凍結入力: 現行buildの入力manifestと一致し、試行後に変更されていない
 const build = readJson(path.join(phase, '06-BUILD-EVIDENCE.json'));
-const finalDir = (build.final_release.loss_incident || {}).restored_final_dir || build.final_release.final_dir;
-const report = readJson(path.join(finalDir, 'release-report.json'));
-assert(build.generation === 5 && report.run_id === build.final_release.runs.find(r => r.order === 'rebuild').run_id, 'generation mismatch');
+// 消失した最終配布dirは直読みせず、配布tree hash・PageFolio.exe hash・rebuild run_idを照合した復元配布(無ければ元の配布)のreportを読む。
+const { report, source: finalSource } = prov.resolveFinalReport({ phase, build });
+assert(build.generation === 5, 'generation mismatch');
 const trialStart = mtime(path.join(run, 'manifest.json'));
 for (const [file, expected] of Object.entries(report.input_manifest)) {
   const full = path.join(root, file);
@@ -197,18 +209,19 @@ for (const [file, expected] of Object.entries(report.input_manifest)) {
 
 // 台帳とカード: 未判定の世代5必須行だけを更新する
 const ledgerPath = path.join(phase, '06-MANUAL-EVIDENCE.json'), ledger = readJson(ledgerPath);
-const row = ledger.cases.find(c => c.id === 'W05c').subrows.find(r => r.card === s.row);
-assert(row && row.status === 'not-run' && row.generation === 5 && row.release_requirement === 'required', 'row already judged or wrong generation');
-const uatPath = path.join(phase, '06-UAT.md'), uat = fs.readFileSync(uatPath, 'utf8'), marker = '### ' + s.row + '\n', start = uat.indexOf(marker);
-assert(start >= 0, 'card missing');
-const end = uat.indexOf('\n### ', start + marker.length), stop = end < 0 ? uat.length : end, card = uat.slice(start, stop);
-assert(card.includes('- **状態**: not-run'), 'UAT row already judged');
+// 台帳の新有効行(not-run・世代5・python-real・入口一致・SUPERSESSIONリンク一致)だけを一意に選ぶ。python_input_generationとsupersedesは書き換えない。
+const row = prov.selectEffectiveRow({ phase, ledger, caseId: 'W05c', card: s.row, entry: s.entry });
+const uatPath = path.join(phase, '06-UAT.md'), uat = fs.readFileSync(uatPath, 'utf8');
+prov.locateUatCard(uat, s.row);
+// 環境: release_uat_supportがpass行に要求するos・elevated・session_idを書込前に確かめる。
+const env = manifest.environment;
+assert(env !== null && typeof env === 'object' && !Array.isArray(env) && env.os && env.session_id !== undefined && env.session_id !== null && typeof env.is_admin === 'boolean', 'manifest.environmentが不完全（os・session_id・is_admin）');
 
 const dest = path.join(phase, '06-05-evidence', name.replace('.json', '-raw'));
 assert(!fs.existsSync(dest), 'raw already preserved');
 const pending = [];
 const take = (label, dir, files) => { for (const file of files) { const source = path.join(dir, file); assert(fs.existsSync(source), 'raw missing: ' + file); pending.push({ source, target: path.join(dest, label + '-' + file), bytes: fs.readFileSync(source) }); } };
-take('run', run, ['manifest.json', 'inspection.json', path.basename(obsPath)]);
+take('run', run, ['manifest.json', 'inspection.json', 'provenance-before-stop.json', path.basename(obsPath)]);
 take('primary', owner, ['result.json', 'focus-result.json', 'resource-audit.json', 'initializing.json', 'ready', 'focus-ready', 'quit-cancelled', 'stderr.log', 'stdout.log', 'traceback.log']);
 for (const [label, p] of Object.entries(peers)) take('peer-' + label, p.full, ['result.json', 'expected-owner.json', 'resource-audit.json', 'stderr.log', 'stdout.log', 'traceback.log']);
 if (v2) {
@@ -239,15 +252,9 @@ const noBasis = isV3
 const stateBasis = isV3
   ? '利用者回答の承認済みthree_pages/rotations_kept/observed_before_collectionと、No後の二次起動・回収前snapshot(3ページ・[90,90,0]・Undo/Redo維持)が一致'
   : '利用者回答(1・2ページ横・3ページ縦)と、回答後の二次起動後のfocus-result(3ページ・[90,90,0]・state_preserved)が一致';
-if (dryRun) {
-  console.log(JSON.stringify({ dry_run: true, row: s.row, checks: 'all passed', at: iso, required_pass_after: passed, copies: pending.length, preparation_note: preparationNote, answered_no_basis: noBasis, edit_state_basis: stateBasis }));
-  process.exit(0);
-}
-
-fs.mkdirSync(dest);
-const copies = [];
-for (const p of pending) { fs.writeFileSync(p.target, p.bytes, { flag: 'wx' }); copies.push({ source: p.source, target: path.relative(phase, p.target).replaceAll('\\', '/'), sha256: hash(p.bytes) }); }
-fs.writeFileSync(path.join(dest, 'copies.json'), JSON.stringify(copies, null, 2) + '\n');
+// 書込前の組み立て: 原本copy・台帳行の新しい値・台帳JSON・UAT全文をメモリ上で作り終えてから、dry-run判定と最初の書込をする。
+const copies = pending.map(p => ({ source: p.source, target: path.relative(phase, p.target).replaceAll('\\', '/'), sha256: hash(p.bytes) }));
+const copiesJson = JSON.stringify(copies, null, 2) + '\n';
 
 row.status = 'pass';
 row.preparation = { status: 'prepared', run_id: path.basename(run), note: preparationNote };
@@ -264,19 +271,29 @@ row.observation_basis = {
   ...(v2 ? { event_evidence_v2: v2, answer_semantics: s.answer_semantics, answer_captured_at: s.answer_captured_at } : {}),
   ...(v3 ? { event_evidence_v3: v3, collection_sha256: s.collection_sha256, answer_semantics: s.answer_semantics, answer_captured_at: s.answer_captured_at } : {}),
   frozen_input_files: Object.keys(report.input_manifest).length, frozen_inputs_unmodified_since_trial: true,
+  ...prov.provenanceBasis({ prov: provenance, finalSource, recorderFile: __filename }),
 };
 row.answer = composed;
 row.raw_inputs = [{ at: isV3 ? s.answer_captured_at : iso.quit_cancelled, key: 'answer', text: answer, role: 'chat-answer' }];
 row.answer_provenance = s.answer_source + ' 採用は' + s.adoption.approved_at + 'に' + s.adoption.approved_by + 'が承認し、事後に正式記録した。';
 row.run_id = path.basename(run);
 row.observed_at = iso.quit_cancelled;
-row.environment = { ...manifest.environment, elevated: manifest.environment.is_admin };
+row.environment = { ...env, elevated: env.is_admin };
 row.input_manifest_sha256 = build.final_release.input_manifest_sha256;
 row.source_commit = manifest.source_commit;
 
-const updated = card.replace(/- \*\*状態\*\*: not-run[^\n]*/, `- **状態**: pass / 利用者回答(チャット・事後採用)と機械観測が一致。根拠: ${relative}\n- **回答原文**: ${composed}`);
-let finalUat = uat.slice(0, start) + updated + uat.slice(stop);
-finalUat = finalUat.replace(/本受入は必須108行(?:not-run|中\d+行pass・\d+行not-run)・W11対象外2行not-run。/, `本受入は必須108行中${passed}行pass・${108 - passed}行not-run・W11対象外2行not-run。`);
-fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');
+const finalUat = prov.applyUatPass({ uat, card: s.row, passed, status: `pass / 利用者回答(チャット・事後採用)と機械観測が一致。根拠: ${relative}`, answer: composed });
+const ledgerJson = JSON.stringify(ledger, null, 2) + '\n';
+
+if (dryRun) {
+  console.log(JSON.stringify({ dry_run: true, status: 'validated', row: s.row, checks: 'all passed', at: iso, required_pass_after: passed, copies: pending.length, final_report_source: finalSource, observed_python_input: provenance.observed, preparation_note: preparationNote, answered_no_basis: noBasis, edit_state_basis: stateBasis }));
+  process.exit(0);
+}
+
+// 本記録の書込順: raw copy → 台帳 → UAT
+fs.mkdirSync(dest);
+for (const p of pending) fs.writeFileSync(p.target, p.bytes, { flag: 'wx' });
+fs.writeFileSync(path.join(dest, 'copies.json'), copiesJson);
+fs.writeFileSync(ledgerPath, ledgerJson);
 fs.writeFileSync(uatPath, finalUat);
 console.log(JSON.stringify({ row: s.row, status: 'pass', required_pass: passed, required_not_run: 108 - passed, deferred: 2, copied: copies.length }));
