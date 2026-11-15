@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-11-15T08:01:31.895Z",
+  "result": {
+    "started": "2026-11-15T07:44:11.837Z",
+    "finished": "2026-11-15T07:59:49.104Z",
+    "argv": [
+      "C:\\Users\\shdwf\\work\\project\\PageFolio\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-rA",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=C:\\Users\\shdwf\\AppData\\Local\\Temp\\pf04-04-reverify-20261115-w05crec",
+      "--junitxml=C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\phases\\04-startup-control\\04-reverify-20261115-w05crec\\junit.xml"
+    ],
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "inputCount": 187,
+    "missing": [],
+    "changed": []
+  },
+  "totals": {
+    "tests": 2488,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "time": 935.305
+  },
+  "warnings": 2,
+  "input_count": 187,
+  "current_drift": [
+    "開発履歴.md"
+  ],
+  "current_drift_note": "集約時の再hash(post-history-inputs.json)とinputs-afterの差分は、全件完了後に追記した開発履歴.mdの1件だけ。ソース・試験は不変。",
+  "changes_since_pyrec_baseline": {
+    "reason": "W05c/quit-no script・module recorderへのformal_provenance照合・restored_final_dir・新有効行選択・CRLF対応・全照合dry-run追加と、試験fixture2ファイルの限定変更（入力追加とenv引渡しのみ・試験の追加削除skipなし・収集145件不変）（quick 261115-m9j）。製品コードは変更なし。",
+    "files": [
+      ".planning/phases/06-release-validation/06-05-record-w05c-python.cjs",
+      ".planning/quick/261115-m9j-phase06-w05c-quit-no-script-module-recor/261115-m9j-verify-w05c.py",
+      "tests/test_w05c_evidence.py",
+      "tests/test_w05c_runner.py",
+      "開発履歴.md",
+      ".planning/quick/261115-m9j-phase06-w05c-quit-no-script-module-recor/261115-m9j-reverify.cjs"
+    ],
+    "files_note": "git diff --name-only 921ed60 から、オーケストレータ管理の .planning/STATE.md を除いた。161bbaa・15e35f1 とこの再検証の追記を含む。",
+    "product_changed": false,
+    "frozen_exe_changed": false,
+    "version_changed": false
+  },
+  "environment_note": "Python 3.15.2のvenvで前回(pyrec)と同環境。全件実行でERROR・クラッシュは出なかった（TclError症状は今回再現せず）。",
+  "checks": [
+    {
+      "argv": [
+        "check",
+        ".",
+        "--no-cache"
+      ],
+      "exit": 0,
+      "stdout": "All checks passed!"
+    },
+    {
+      "argv": [
+        "format",
+        "--check",
+        "--no-cache",
+        "."
+      ],
+      "exit": 0,
+      "stdout": "504 files already formatted"
+    },
+    {
+      "argv": [
+        "-c",
+        "import ast; ast.parse(open('pagefolio.py', encoding='utf-8').read())"
+      ],
+      "exit": 0,
+      "stdout": ""
+    }
+  ],
+  "raw_hashes": {
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/checks.json": "c24aeaf8db140e3212cf76d5e15b54c1d39c4215362bcae31e201e00765d1ded",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/environment.txt": "723df2ec4d73d68759a3feac1971784b5e3e87bb66ba6624cb99bce5c3156ebf",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/inputs-after.json": "0e0243b6d0fb9b110db63cabe0f97b5ed4e0486f6da342c1b044d081f23bdc22",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/inputs-before.json": "0e0243b6d0fb9b110db63cabe0f97b5ed4e0486f6da342c1b044d081f23bdc22",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/junit.xml": "33dc0f374727c337773e3bff282c229f6dadfc4e7bc12d313993c9cd2e3f9a01",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/post-history-inputs.json": "51fb91d5f0119138c2dbd7046bd290f869a892c23a471d4a5a17837aaed85176",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/result.json": "7818a8c2bb4cd517e4fab98ec857ccddd6a0734ea965d8423406e9ea06d9f946",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/stdout.txt": "38f1538bfce5c47575b8907f51cbc624ea3878f308d29e8eb34a5b9162ae3622"
+  },
+  "reviews": {
+    "independent": "未実施。本再検証はquick 261115-m9jのexecutorが機械的に実行したもので、独立コードレビューは行っていない。recorderの検証は隔離temp repoのe2e（正例3経路・改変17件）、旧pass session 2件のlegacy拒否、実repoのdry-run無変化、staticによる。"
+  },
+  "manual_uat": "未変更。台帳41 pass / 67 not-run / W11対象外2 not-run",
+  "release_allowed": false
+}
