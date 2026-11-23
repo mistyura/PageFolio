@@ -3402,13 +3402,10 @@ def _uat_harness(argv):
     if args.w05c_plan:
         from tests.w05c_runner import validate_plan
 
-        assert (
-            args.action == "start"
-            and args.case == "native-quit"
-            and args.entry == "script"
-        )
+        assert args.action == "start" and args.case == "native-quit"
         assert not args.production, "v3の未検証採取を本番namespaceへ接続しない"
         collection_plan = validate_plan(args.w05c_plan, _ROOT)
+        assert args.entry == collection_plan["entry"], "採取計画と起動入口が不一致"
     before = _fingerprints()
     from pagefolio.startup_win32 import Win32Backend, _bind
 
@@ -3525,7 +3522,7 @@ def _uat_harness(argv):
                 **(
                     {
                         "w05c_schema": "w05c-v3",
-                        "entry": "script",
+                        "entry": collection_plan["entry"],
                         "w05c_plan": collection_plan,
                     }
                     if collection_plan
@@ -3589,6 +3586,11 @@ def _uat_harness(argv):
             print(json.dumps(machine_checkpoint(run, manifest, args.stage)))
             return
         if args.action == "peer":
+            if manifest.get("w05c_schema") == "w05c-v3":
+                planned_entry = manifest["w05c_plan"]["entry"]
+                assert args.entry == manifest["entry"] == planned_entry, (
+                    "採取計画と二次起動の入口が不一致"
+                )
             if manifest.get("w12a_schema"):
                 assert not manifest.get("w12a_peer_entry"), (
                     "W12aは一次runに一度だけpeer"

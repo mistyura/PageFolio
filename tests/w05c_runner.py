@@ -17,6 +17,7 @@ from tests.w05c_evidence import digest, save
 ROOT = Path(__file__).resolve().parents[1]
 PHASE = Path(".planning/phases/06-release-validation")
 SCHEMA = "w05c-v3"
+ENTRIES = ("script", "module")
 INPUTS = (
     "tests/w05c_runner.py",
     "tests/w05c_evidence.py",
@@ -43,7 +44,7 @@ def validate_plan(path, root=ROOT):
     path = path.resolve()
     assert path.is_relative_to((root / ".planning").resolve()), "planはrepo内だけ"
     plan = read(path)
-    assert plan["schema"] == SCHEMA and plan["entry"] == "script"
+    assert plan["schema"] == SCHEMA and plan["entry"] in ENTRIES
     assert plan["permissions_ready"] is True and plan["budget_evidence"], (
         "起動前準備が未完了"
     )
@@ -68,13 +69,14 @@ def read_events(fixture):
 
 
 def identity(run, manifest):
-    assert manifest.get("w05c_schema") == SCHEMA and manifest["entry"] == "script"
+    assert manifest.get("w05c_schema") == SCHEMA and manifest["entry"] in ENTRIES
     assert manifest["case"] == "native-quit" and not manifest.get("diagnostic_only")
     expected = manifest["expected_owner"]
     assert expected["manual"] is True
     fixture = run / "uat-owner-native-quit"
     assert Path(manifest["fixture"]).resolve() == fixture.resolve()
     plan = manifest["w05c_plan"]
+    assert plan["entry"] == manifest["entry"], "採取計画と起動入口が不一致"
     assert read(fixture / "w05c-plan.json") == plan
     peers = {}
     for label in ("during_confirm", "after_no"):
@@ -87,7 +89,7 @@ def identity(run, manifest):
         "pid": expected["pid"],
         "process_created": expected["process_created"],
         "manual": True,
-        "entry": "script",
+        "entry": manifest["entry"],
         "plan_sha256": plan["plan_sha256"],
         "observation_seconds": plan["observation_seconds"],
         "peers": peers,
@@ -278,7 +280,7 @@ class LocalDriver:
                 "--run",
                 str(self.run),
                 "--entry",
-                "script",
+                self.plan["entry"],
                 *extra,
             ],
             cwd=ROOT,

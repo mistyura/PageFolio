@@ -6,7 +6,7 @@ function validateMachine(events, snapshot, final, identity, stage = 'final', aft
   assert(['after_answer', 'after_no'].includes(afterLabel), 'unknown peer label');
   const afterEvent = 'peer_' + afterLabel;
   assert(['final', 'before_peer', 'before_stop'].includes(stage), 'unknown stage');
-  assert(identity.entry === 'script', 'new candidate must be script');
+  assert(identity.entry === 'script' || (afterLabel === 'after_no' && identity.entry === 'module'), 'unsupported candidate entry');
   assert(identity.manual === true && !identity.diagnostic_only, 'manual acceptance only');
   assert(events.length > 0, 'empty log');
   let previous = -Infinity, previousUTC = -Infinity;

@@ -15,6 +15,7 @@ from tests.w05c_runner import (
     BUDGET,
     INPUTS,
     SCHEMA,
+    LocalDriver,
     guard_after_no_peer,
     run_collection,
     validate_plan,
@@ -142,7 +143,8 @@ def test_failure_is_not_retried_or_accepted(fail):
     assert names.count("collect") <= 1
 
 
-def test_plan_source_drift_and_unprepared_rejected(tmp_path):
+@pytest.mark.parametrize("entry", ["script", "module"])
+def test_plan_source_drift_and_unprepared_rejected(tmp_path, entry):
     plan_dir = tmp_path / ".planning"
     plan_dir.mkdir()
     for name in INPUTS:
@@ -151,7 +153,7 @@ def test_plan_source_drift_and_unprepared_rejected(tmp_path):
         target.write_text("source", encoding="utf-8")
     plan = {
         "schema": SCHEMA,
-        "entry": "script",
+        "entry": entry,
         "permissions_ready": True,
         "budget_evidence": "非GUI fixture。実試行の再開根拠ではない",
         "budgets": BUDGET,
@@ -161,6 +163,7 @@ def test_plan_source_drift_and_unprepared_rejected(tmp_path):
     target = plan_dir / "plan.json"
     target.write_bytes(json.dumps(plan, indent=2).replace("\n", "\r\n").encode())
     checked = validate_plan(target, tmp_path)
+    assert checked["entry"] == entry
     assert (
         hashlib.sha256(checked["original_json"].encode()).hexdigest()
         == checked["plan_sha256"]
@@ -174,8 +177,8 @@ def test_plan_source_drift_and_unprepared_rejected(tmp_path):
         validate_plan(target, tmp_path)
 
 
-def v3_fixture(tmp_path):
-    phase, filename = helper_fixture(tmp_path)
+def v3_fixture(tmp_path, entry="script"):
+    phase, filename = helper_fixture(tmp_path, entry=entry)
     shutil.copyfile(PHASE / "06-05-w05c-v3.cjs", phase / "06-05-w05c-v3.cjs")
     answer_path = phase / "06-05-evidence" / filename
     answer = json.loads(answer_path.read_text(encoding="utf-8"))
@@ -196,6 +199,7 @@ def v3_fixture(tmp_path):
 
     original_plan = {
         "schema": SCHEMA,
+        "entry": entry,
         "observation_seconds": 10,
         "source_inputs": {
             "frozen.py": hashlib.sha256(
@@ -207,7 +211,7 @@ def v3_fixture(tmp_path):
     plan_hash = hashlib.sha256(original_json.encode()).hexdigest()
     plan = {**original_plan, "plan_sha256": plan_hash, "original_json": original_json}
     manifest = read(run / "manifest.json")
-    manifest.update(w05c_schema=SCHEMA, entry="script", w05c_plan=plan)
+    manifest.update(w05c_schema=SCHEMA, entry=entry, w05c_plan=plan)
     write(run / "manifest.json", manifest)
     write(owner / "w05c-plan.json", plan)
     events = [
@@ -257,7 +261,7 @@ def v3_fixture(tmp_path):
         "run_id": run.name,
         "pid": 123,
         "process_created": 456789,
-        "entry": "script",
+        "entry": entry,
         "manual": True,
         "plan_sha256": plan_hash,
         "observation_seconds": 10,
@@ -391,8 +395,9 @@ def test_adoption_requires_explicit_acceptance(tmp_path, schema, decision, dry_r
 
 
 @pytest.mark.parametrize("arrival", ["early", "late"])
-def test_answer_v3_adoption_and_formal_dry_run(tmp_path, arrival):
-    phase, filename, payload = v3_fixture(tmp_path)
+@pytest.mark.parametrize("entry", ["script", "module"])
+def test_answer_v3_adoption_and_formal_dry_run(tmp_path, arrival, entry):
+    phase, filename, payload = v3_fixture(tmp_path, entry)
     if arrival == "early":
         marker = next(e for e in payload["events"] if e["event"] == "marker_created")
         payload["answer"]["answer_captured_at"] = marker["utc"]
@@ -422,6 +427,16 @@ def test_answer_v3_adoption_and_formal_dry_run(tmp_path, arrival):
     assert before == {
         str(p): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()
     }
+
+
+def test_module_driver_runs_module_peer(tmp_path, monkeypatch):
+    def run(argv, **kwargs):
+        assert argv[2:4] == ["--uat", "peer"]
+        assert argv[6:] == ["--entry", "module"]
+        return subprocess.CompletedProcess(argv, 0, "{}", "")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    LocalDriver(tmp_path / "plan.json", {"entry": "module"}, tmp_path).peer()
 
 
 @pytest.mark.parametrize(
@@ -508,6 +523,7 @@ def test_v3_machine_accepts_without_answer_but_does_not_adopt(tmp_path):
         "observation_missing",
         "failed_collection",
         "plan_fields",
+        "entry_mismatch",
     ],
 )
 def test_v3_formal_helper_rejects_without_writes(tmp_path, damage):
@@ -530,6 +546,11 @@ def test_v3_formal_helper_rejects_without_writes(tmp_path, damage):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         manifest["w05c_plan"]["observation_seconds"] = 0
         path.write_text(json.dumps(manifest), encoding="utf-8")
+    elif damage == "entry_mismatch":
+        path = run / "manifest.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["w05c_plan"]["entry"] = "module"
+        path.write_text(json.dumps(manifest), encoding="utf-8")
     answer_path.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8")
     before = {str(p): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
     result = subprocess.run(  # noqa: S603 — 隔離fixtureの正式helperをdry-runする。
@@ -542,6 +563,8 @@ def test_v3_formal_helper_rejects_without_writes(tmp_path, damage):
         env=helper_env(tmp_path),
     )
     assert result.returncode != 0
+    if damage == "entry_mismatch":
+        assert "Error: collection entry mismatch" in result.stderr.splitlines()
     assert before == {
         str(p): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()
     }

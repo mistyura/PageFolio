@@ -30,6 +30,7 @@ assert(fs.existsSync(inspectionPath), 'run/inspection.jsonがない（harness in
 const inspection = readJson(inspectionPath);
 const provenance = prov.checkFormalProvenance({ root, run, manifest: inspection.manifest });
 
+const isV3 = s.schema === 'w05c-v3';
 // 回答: 原文が run 内の観測記録と完全一致し、採用承認がある
 const answer = s.answer_original;
 assert(typeof answer === 'string' && answer.trim().length > 0, 'answer missing');
@@ -38,7 +39,7 @@ assert(hash(obsRaw) === s.observation_record_sha256, 'observation record changed
 assert(obsRaw.toString('utf8').includes(`回答原文: 「${answer}」`), 'answer not found verbatim in observation record');
 assert(s.adoption && s.adoption.approved_by && s.adoption.approved_at && s.adoption.decision === '採用', 'adoption approval missing');
 const normalized = answer.normalize('NFKC');
-if (s.entry === 'module') {
+if (s.entry === 'module' && !isV3) {
   assert(answer.includes('いいえを押し'), 'answer does not state No was pressed');
   assert(normalized.includes('1・2ページが横向き') && normalized.includes('3ページが縦向き'), 'answer does not describe the kept edit');
 }
@@ -46,8 +47,8 @@ if (s.entry === 'module') {
 // run: 隔離 native-quit owner(手動)。二次起動2回(確認中・回答後)
 assert(obsPath.startsWith(run + path.sep), 'observation record outside run');
 const manifest = readJson(path.join(run, 'manifest.json'));
-const isV3 = s.schema === 'w05c-v3';
-assert(isV3 ? manifest.w05c_schema === s.schema && s.entry === 'script' : !manifest.w05c_schema && !s.schema, 'unknown/mixed collection schema');
+assert(isV3 ? manifest.w05c_schema === s.schema : !manifest.w05c_schema && !s.schema, 'unknown/mixed collection schema');
+if (isV3) assert(manifest.entry === entry && manifest.w05c_plan?.entry === entry, 'collection entry mismatch');
 const afterLabel = isV3 ? 'after_no' : 'after_answer';
 assert(manifest.case === 'native-quit' && manifest.role === 'uat-owner-native-quit', 'not a native-quit run');
 assert(manifest.expected_owner && manifest.expected_owner.manual === true, 'not a manual run (automatic No is not acceptance)');

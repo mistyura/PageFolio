@@ -323,7 +323,7 @@ def test_native_callback_always_delegates_without_io(tmp_path, fail):
     assert bool(observer.errors) is fail
 
 
-def helper_fixture(tmp_path, damage=None):
+def helper_fixture(tmp_path, damage=None, *, entry="script"):
     """正式helper自身を隔離した正負対照。既存の台帳を使わない。"""
     import os
 
@@ -376,8 +376,8 @@ def helper_fixture(tmp_path, damage=None):
     answer.update(
         case="W05c",
         condition="quit-no",
-        row="W05c/quit-no@script",
-        entry="script",
+        row=f"W05c/quit-no@{entry}",
+        entry=entry,
         run=str(run),
         peers=p["identity"]["peers"],
         adoption={
@@ -392,7 +392,7 @@ def helper_fixture(tmp_path, damage=None):
         observation_record=str(obs.relative_to(root)),
         observation_record_sha256=hashlib.sha256(obs.read_bytes()).hexdigest(),
     )
-    filename = "W05c_quit-no_at_script-20261105T000001Z.json"
+    filename = f"W05c_quit-no_at_{entry}-20261105T000001Z.json"
     answer_path = evidence / filename
 
     def write(path, obj):
@@ -453,6 +453,11 @@ def helper_fixture(tmp_path, damage=None):
         write(peer / "resource-audit.json", {})
         for name in ("stderr.log", "stdout.log", "traceback.log"):
             (peer / name).touch()
+        if entry == "module":
+            (peer / "stderr.log").write_text(
+                "RuntimeWarning: 'pagefolio.__main__' found in sys.modules",
+                encoding="utf-8",
+            )
         at = 5 if label == "during_confirm" else 11
         os.utime(peer / "result.json", (at, at))
     for name, at in {
@@ -520,7 +525,7 @@ def helper_fixture(tmp_path, damage=None):
                             "generation": 5,
                             "release_requirement": "required",
                             "evidence_kind": "python-real",
-                            "entry": "script",
+                            "entry": entry,
                             "python_input_generation": label,
                             "supersedes": {"path": supersession, "row_index": 0},
                         }
