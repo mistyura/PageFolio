@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-11-23T03:48:45.049Z",
+  "timestamp": "2026-11-23T06:19:51.620Z",
   "phase": "06",
   "phase_name": "サンプル配布とリリース検証",
   "phase_dir": ".planning/phases/06-release-validation",
@@ -42,13 +42,13 @@
       "id": 2,
       "name": "06-05-02 状態維持・混在入口・通知",
       "status": "in_progress",
-      "progress": "W05c/quit-no@script 初回を正式記録。区分Aは module 1件が残る。台帳42 pass / 66 not-run / 対象外2。"
+      "progress": "区分A完了。W05c 全3入口合格。台帳43件合格・65件未実施・対象外2件。"
     }
   ],
   "remaining_tasks": [
     {
       "id": "06-05-02",
-      "name": "W05c/quit-no@module 1件、区分Bの観測不足9件、区分Cの20件",
+      "name": "区分Bの観測不足9件、区分Cの設定通知・サンプル20件",
       "status": "in_progress"
     },
     {
@@ -72,14 +72,9 @@
   "async_jobs": [],
   "human_actions_pending": [
     {
-      "action": "W05c/quit-no@module の実機採取",
-      "context": "recorder 改修 quick 261115-m9j 完了（161bbaa/15e35f1/a0ed264）",
+      "action": "X06/about-version-match@production-exe の About を開き、表示された版文字列を回答する。",
+      "context": "隔離コピーは準備済み。利用者が操作できる時点で実行担当が対象を再照合し、1件だけ開始する。",
       "blocking": true
-    },
-    {
-      "action": "区分C recorder新設・区分B観測手段・区分D計画見直し",
-      "context": "提案順 A(済)→W05c→B保留→C→D",
-      "blocking": false
     }
   ],
   "decisions": [
@@ -156,16 +151,34 @@
     " M .planning/phases/06-release-validation/.continue-here.md",
     " M .planning/phases/06-release-validation/06-MANUAL-EVIDENCE.json",
     " M .planning/phases/06-release-validation/06-UAT.md",
+    "?? .planning/debug/phase06-w05c-module-foreground.md",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed-raw/",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed.json",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T052704Z-raw/",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T052704Z.json",
     "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/",
     "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z.json",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-module-20261123T051632Z.claimed",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-module-20261123T051632Z.json",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-module-20261123T052354Z.claimed",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-module-20261123T052354Z.json",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.claimed",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.json",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.claimed",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.json"
   ],
-  "uncommitted_file_count": 12,
+  "uncommitted_file_count": 21,
   "uncommitted_files_elided": 0,
-  "next_action": "利用者が W05c/quit-no@module を操作できる時間を確認。現行の入力・親検証の鮮度・owner/ロック・対象の未実施行を照合し、06-UAT.md の module 用操作カードに沿って採取する。",
+  "next_action": "利用者が画面を操作できる時点で、区分Cの X06/about-version-match@production-exe を1件だけ採取する。開始直前に親検証の鮮度、隔離コピーと正式台帳の対象、既存の起動状況を読み取りで照合する。",
+  "section_c_preparation": {
+    "guide": ".planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md",
+    "first_card": "X06/about-version-match@production-exe",
+    "prepared_run": ".planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028",
+    "status": "guide_and_supplemental_recorder_ready_uat_pending",
+    "manifest_target_matched_at_pause": true,
+    "formal_row_status": "not-run",
+    "trial_started": false
+  },
   "w05c_script_rerun_20261123": {
     "row": "W05c/quit-no@script",
     "status": "not-run",
@@ -216,15 +229,16 @@
   },
   "context_notes": "2026-11-15 夕: quick 261115-m9j で W05c recorder 改修（161bbaa/15e35f1/a0ed264/d4783c1）。全件2488 passed・Phase04/05 digest 更新。注意: init.quick の branch_name（main起点）は無視して feature/v1.10.0 で作業、quick-tasks-append は STATE.md を LF 化するので CRLF へ戻す。 / 2026-11-15 後半: W03/W04/W05a/W05b 各script/module 8行を pass 記録（b550bb1, c035827, f97f61e, 13fcca6, d2696da, 4746c1e, 166f78b, 915087d）。失敗試行: W03@script 060151Z（PageFolio上で追加のZ/Y/Z押下後に回答、page_counts不一致で recorder 拒否）、W05b@script 062105Z（二次起動前に確認画面をクリック→contaminated停止）。いずれも証拠として保存・コミット済み。教訓: W05b は確認画面が出ても触らず Alt+Tab→40秒以内に Enter、音の後に『いいえ』。案内文に recorder の期待値を書かない。 / 2026-11-15: quick 261115-gna（commits 0832241/0f98e58/6c10a0e/682b0b4）で recorder 改修・全件2488 passed・Phase04/05 passed。W01×4・W02×6 を pass記録（835072f〜ac364a0）。採取の運用知見: Enter前に最小化PageFolioが前面になることがある→Alt+TabでPowerShellへ切替後にEnter。F5/x等はdriverのPowerShell指示表示後に押す（peer完了前の押下はkeys-suspect）。失敗回sessionは証拠として保存・コミット済み。 / 2026-11-23: script 初回は直接回答と採用承認が揃い、dry-run、正式記録、台帳監査まで完了。次は module の実機操作。回答を採取IDで分ける。",
   "validation": {
-    "required_pass": 42,
-    "required_not_run": 66,
+    "required_pass": 43,
+    "required_not_run": 65,
     "deferred_not_run": 2,
-    "full_suite": "2481 passed / 2 warnings / 705.94秒 / 174入力前後不変、追加12入力一致。事後の開発履歴追記のみを別証拠化。",
+    "full_suite": "前回は2493 passed / 2 warnings（187入力は実行前後で一致）。休止時の照合は185/187一致で、差分はその後の受入台帳とUATカードの2件。",
+    "pause_check": "tests/test_release_contract.py: 30 passed / 1 warning。全件の再実行は未実施。",
     "phase04": "21/21 fresh passed",
     "phase05": "23/23 fresh passed",
     "release_allowed": false
   },
-  "background_processes": "休止直前の実測で PageFolio・python・pythonw のプロセスは0件。",
+  "background_processes": "休止点の確認時に PageFolio・python・pythonw・pytest は0件。X06 の採取処理・回答待ち・外部 async job はない。",
   "blocking_constraints": [
     {
       "constraint": "作業tree凍結: pagefolio/・tests/ 全.py、全06-05-*.py/.cjs、Phase04/05 covered files を採取完了まで変更しない",
@@ -280,7 +294,7 @@
       "parent05": "fresh passed 23/23"
     }
   },
-  "current_stop": "2026-11-23 W05c/quit-no@script 初回の正式記録・台帳監査完了。module 実機採取待ち",
+  "current_stop": "W05c 全3入口合格。43件合格・65件未実施・対象外2件、出荷保留。",
   "phase04_native_quit_debug": {
     "debug_file": ".planning/debug/phase04-native-quit-false-entry.md",
     "status": "resolved_uncommitted",
@@ -370,8 +384,8 @@
     "build_attempts": 1,
     "final_exe_unchanged": true
   },
-  "uncommitted_files_measured_at": "2026-11-23T03:48:45.049Z",
-  "uncommitted_files_scope": "git status --porcelain の実測。休止コミット直前の一覧で、HANDOFF.json と .continue-here.md は休止コミットの対象。未追跡ディレクトリは Git の集約表示。",
+  "uncommitted_files_measured_at": "2026-11-23T06:19:51.620Z",
+  "uncommitted_files_scope": "休止記録作成前の git status --porcelain の実測。HANDOFF.json と .continue-here.md は休止コミットの対象。未追跡ディレクトリは Git の集約表示。",
   "progress_review": {
     "checked_at": "2026-11-06T22:32:40.906Z",
     "plans": "16/18",
@@ -490,15 +504,37 @@
     "next": "W05c/quit-no@module の実機操作。利用者が操作できる時点で新規 v3 plan を作り、開始直前に入力とownerを照合する。",
     "release_allowed": false
   },
+  "w05c_module_attempt_20261123": {
+    "status": "not-run",
+    "evidence": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed.json",
+    "run": ".planning/tmp/pagefolio-uat-7a01156532074bbfaf5251506cc2f6aa",
+    "peer_result": "foreground_denied",
+    "failure": "残時間不足",
+    "owner_exited": true,
+    "copies_verified": 74
+  },
+  "w05c_module_accepted_20261123": {
+    "status": "pass",
+    "run_id": "pagefolio-uat-ed146e68e4bc45c0b43dd6b62f46eacc",
+    "answer_file": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T052704Z.json",
+    "answer_sha256": "898946f44a6dae576c99be3d78ff9055e17f8832421ef1def205c6b0674633f3",
+    "raw_copies_manifest": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T052704Z-raw/copies.json",
+    "raw_copies_verified": 80,
+    "w05c_require_pass": "3/3",
+    "required_pass": 43,
+    "required_not_run": 65,
+    "deferred": 2,
+    "release_allowed": false
+  },
   "remaining_breakdown": {
-    "required_not_run": 66,
-    "A_python_recollect_remaining": 1,
-    "A_detail": "W05c/quit-no@module 1行（実機採取待ち）",
+    "required_not_run": 65,
+    "A_python_recollect_remaining": 0,
+    "A_detail": "区分AのPython再採取は全行完了",
     "B_exe_observation_gap_G4": 9,
     "C_settings_notice_sample_G5_G6": 20,
     "D_0606_os_conditions_G7_G13": 36,
     "out_of_scope_W11_deferred": 2,
-    "ledger": "42 pass / 66 not-run / 対象外2",
+    "ledger": "43 pass / 65 not-run / 対象外2",
     "release_allowed": false
   },
   "test_gate_20261109": {
