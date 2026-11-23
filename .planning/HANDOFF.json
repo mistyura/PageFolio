@@ -479,6 +479,17 @@
       "release_allowed": false
     }
   },
+  "approved_evidence_reuse_20261123": {
+    "decision": "既存証拠を再利用する",
+    "record": ".planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json",
+    "retained_pass": 42,
+    "rows_with_recorded_input_differences": 32,
+    "phase04": "passed",
+    "phase05": "passed",
+    "full_pytest_passed": 2493,
+    "next": "W05c/quit-no@module の実機操作。利用者が操作できる時点で新規 v3 plan を作り、開始直前に入力とownerを照合する。",
+    "release_allowed": false
+  },
   "remaining_breakdown": {
     "required_not_run": 66,
     "A_python_recollect_remaining": 1,

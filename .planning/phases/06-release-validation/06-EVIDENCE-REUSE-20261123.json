@@ -1,0 +1,864 @@
+{
+  "approval": {
+    "date": "2026-11-23",
+    "source": "2026-11-23 利用者の直接回答",
+    "verbatim": "既存証拠を再利用する"
+  },
+  "recorded_at": "2026-11-23T05:11:34+00:00",
+  "scope": "Phase 06 の記録済み必須42件について、元採取時の観測と回答を継続利用する。現行の自動検証と採取時入力の差分を併記する。",
+  "ledger_at_decision": {
+    "path": ".planning/phases/06-release-validation/06-MANUAL-EVIDENCE.json",
+    "sha256": "4ae56fb8f4e4a140104e96ee6dd3f5a8961f75d6cdff77229c6da174270e9f68"
+  },
+  "structure_audit": {
+    "mode": "allow-pending",
+    "ok": true,
+    "exit_code": 0,
+    "reasons": [],
+    "phase_complete": false,
+    "release_allowed": false,
+    "scope_id": "single-login-session",
+    "approval_id": "W11-B-20261028",
+    "total": 110,
+    "required": 108,
+    "deferred": 2,
+    "required_pass": 42,
+    "required_not_run": 66,
+    "required_fail": 0,
+    "required_blocked": 0,
+    "structural_only": true,
+    "task_ready": false
+  },
+  "retained_pass_count": 42,
+  "retained_with_test_input_differences": [
+    {
+      "case": "W01/normal@script",
+      "run_id": "pagefolio-uat-rtlfrvbb",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:18:48.763421+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W01/normal@module",
+      "run_id": "pagefolio-uat-74ecsizr",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:20:41.860965+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W01/zoomed@script",
+      "run_id": "pagefolio-uat-6u_9fevg",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:27:13.069968+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W01/zoomed@module",
+      "run_id": "pagefolio-uat-ywbvk29z",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:28:49.840124+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/settings@script",
+      "run_id": "pagefolio-uat-8ecb8opy",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:31:34.473170+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/settings@module",
+      "run_id": "pagefolio-uat-4hjtz5p3",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:33:20.686613+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/thumb@script",
+      "run_id": "pagefolio-uat-ie86v2rk",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:35:11.478337+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/thumb@module",
+      "run_id": "pagefolio-uat-r5fhj40f",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:36:55.622642+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/preview@script",
+      "run_id": "pagefolio-uat-klw4p9c4",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:38:31.067418+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W02/preview@module",
+      "run_id": "pagefolio-uat-93zihtmi",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T04:42:21.900888+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W03/pdf-3page@script",
+      "run_id": "pagefolio-uat-2pqgrd_g",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:05:39.170815+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W03/pdf-3page@module",
+      "run_id": "pagefolio-uat-b6miyk18",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:07:59.145528+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W04/ocr-1page@script",
+      "run_id": "pagefolio-uat-ooj8b78f",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:10:30.799456+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W04/ocr-1page@module",
+      "run_id": "pagefolio-uat-c15y5fns",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:12:28.133596+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W05a/nested-settings@script",
+      "run_id": "pagefolio-uat-h97vgwd5",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:14:59.111581+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W05a/nested-settings@module",
+      "run_id": "pagefolio-uat-69fub1_l",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:17:19.360793+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W05b/ocr-close-confirm@script",
+      "run_id": "pagefolio-uat-fkh64mll",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:25:48.863661+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W05b/ocr-close-confirm@module",
+      "run_id": "pagefolio-uat-1wy_0pt3",
+      "kind": "python-real",
+      "recorded_at": "2026-11-15T06:28:35.735626+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W05c/quit-no@script",
+      "run_id": "pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf",
+      "kind": "python-real",
+      "recorded_at": "2026-11-23T03:21:57.040Z",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "4d76bf078cc6497c2d071b7e2c800760a7c51c6f1242615751d4255f6d706123",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "fa424c268ddb8842edf55ee6f05e5c04222805847466a1585429378199b09046",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/script-script@script",
+      "run_id": "pagefolio-uat-9fd3e4303d6c427ba6ab27b9219ecf7a",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:18:24.931874+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/script-module@script",
+      "run_id": "pagefolio-uat-44a316a527284e8b8f63aecd4af2b232",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:21:52.614555+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/script-relocated@script",
+      "run_id": "pagefolio-uat-c634b0a208a64640b512d121a8df1f79",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:26:12.194710+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/module-script@module",
+      "run_id": "pagefolio-uat-ad2225137d3e46e9998c1ea245ddc6c8",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:28:22.660338+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/module-module@module",
+      "run_id": "pagefolio-uat-01ed562bc3f443b8bd220ae2abaad14a",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:30:29.661361+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/module-relocated@module",
+      "run_id": "pagefolio-uat-ee50093f9c054b369d4ac925d4a625af",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:32:19.459852+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/relocated-script@relocated",
+      "run_id": "pagefolio-uat-1d2a8ab55b1d417080eee424fbbd3357",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:34:18.985670+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/relocated-module@relocated",
+      "run_id": "pagefolio-uat-dd4a402c3b204183a7b0506cc633acb8",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:36:14.063391+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12a/relocated-relocated@relocated",
+      "run_id": "pagefolio-uat-5dac6b5b8a294f7e97fb10a52b14a0e2",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T09:38:07.152571+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "307917c20b310e6b8780f6a0b516795de0775e59fa0a83a58f556f9c8ba997e2",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/test_w12b_evidence.py": {
+          "at_collection": "5375c7d0b300d17b00484ce1d7c1aed9f2c22eb9b812737fa434121eac3b80f6",
+          "current": "eb8cb6be77f4d6d89e9a28c55ca3f38373560bb9080a2fb75bf4a865ac3c4073"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12b/exe-script@production-exe",
+      "run_id": "release-uat-31b816497292427e97ff6b7cc654c23a",
+      "kind": "production-exe",
+      "recorded_at": "2026-11-09T12:15:20.803597+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12b/exe-module@production-exe",
+      "run_id": "release-uat-3b5b645cb20e4c14af5b89222580f20c",
+      "kind": "production-exe",
+      "recorded_at": "2026-11-09T12:20:22.042528+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12c/explorer-python@script",
+      "run_id": "pagefolio-uat-44b37ad5f04c4048bdcfcf605cc6976e",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T12:28:43.513840+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    },
+    {
+      "case": "W12c/terminal-python@script",
+      "run_id": "pagefolio-uat-74bdbdeb60cf415d9edc8c16e4c6f2ce",
+      "kind": "python-real",
+      "recorded_at": "2026-11-09T13:08:52.055817+00:00",
+      "input_differences": {
+        "tests/test_startup_windows.py": {
+          "at_collection": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+          "current": "12ad3a5e96d3ea216d92be393bcc054644716dad32af3c81d1edaea2de0b50b1"
+        },
+        "tests/test_w05c_evidence.py": {
+          "at_collection": "da8eff5e7d091c460a6757add7455552b0c22555d83285e10cf3297cc2b5716d",
+          "current": "6d21c0d8d4ef0ba4e20c7cb188dff5fcbe8943ac1e29d4b0650514eb6ad372f5"
+        },
+        "tests/test_w05c_runner.py": {
+          "at_collection": "4babf4d0872033bc1d93f36e653dfabca709b4aecb3a942d1597b995b9959570",
+          "current": "fbfe874257ba506271213a603478963a4fc73a764408f8b7c68fac15b5d57c06"
+        },
+        "tests/w05c_runner.py": {
+          "at_collection": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+          "current": "d2c17939051551c409df9636f2c92799afe50fab59f862bd40b2db86aa13f101"
+        }
+      }
+    }
+  ],
+  "frozen_distribution": {
+    "input_count": 65,
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+    "embedded_report_sha256": "3459ef241bb939f7d163ccf7159631e2ac96f9a5bddbf75b2a5ed4d5de8d94cd"
+  },
+  "w05c_script_evidence": {
+    "answer_sha256": "3900bc1a86927080012e0130fe52d7bf2b6625952ffbca5bd630927f3e762f8c",
+    "copies_manifest": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/copies.json",
+    "copies_manifest_sha256": "14b6a1fd0265fc0e5ee170e7dab55077cdbbcafb9564052a2d8134e838f1bac3",
+    "copies_verified": 80
+  },
+  "current_regression": {
+    "passed": 2493,
+    "warnings": 2,
+    "prior_test_cases_preserved": 2488,
+    "inputs_matched": 187,
+    "files": {
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/result.json": "c3af7dbcb5518f1f8c2f64e47f1511d6b7a079ff54d5555caff69f977ab9c946",
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/inputs-before.json": "4d490833e8169dc869ad469ddd4e7a89ced915512bba04d992b9106a24dbd18d",
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/inputs-after.json": "4d490833e8169dc869ad469ddd4e7a89ced915512bba04d992b9106a24dbd18d",
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/junit.xml": "dc9459676a31e96b08501c078df0420dab66c8d2066e75f2baf80a4e2f3db069",
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/stdout.txt": "a15fc5cf68111cb5dbda34c753ef7531654bfef9afbc59171e8361f32d1f612f",
+      ".planning/phases/04-startup-control/04-reverify-20261123-w05c-module/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
