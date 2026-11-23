@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-11-15T09:31:38.915Z",
+  "timestamp": "2026-11-23T03:48:45.049Z",
   "phase": "06",
   "phase_name": "サンプル配布とリリース検証",
   "phase_dir": ".planning/phases/06-release-validation",
@@ -42,14 +42,13 @@
       "id": 2,
       "name": "06-05-02 状態維持・混在入口・通知",
       "status": "in_progress",
-      "progress": "区分A: W01×4・W02×6 を現行Python入力で再採取しpass記録（2026-11-15）。台帳33 pass / 75 not-run",
-      "commit": "ac364a0"
+      "progress": "W05c/quit-no@script 初回を正式記録。区分Aは module 1件が残る。台帳42 pass / 66 not-run / 対象外2。"
     }
   ],
   "remaining_tasks": [
     {
       "id": "06-05-02",
-      "name": "区分A残8行(W03/W04/W05a/W05b 各script/module)→W05c recorder別quick→区分B/C/D",
+      "name": "W05c/quit-no@module 1件、区分Bの観測不足9件、区分Cの20件",
       "status": "in_progress"
     },
     {
@@ -73,7 +72,7 @@
   "async_jobs": [],
   "human_actions_pending": [
     {
-      "action": "W05c/quit-no script/module の実機採取",
+      "action": "W05c/quit-no@module の実機採取",
       "context": "recorder 改修 quick 261115-m9j 完了（161bbaa/15e35f1/a0ed264）",
       "blocking": true
     },
@@ -150,21 +149,82 @@
       "phase": "06"
     }
   ],
-  "uncommitted_files": [],
-  "uncommitted_file_count": 0,
-  "uncommitted_files_elided": 294,
-  "next_action": "W05c/quit-no script/module の実機採取。script は w05c-v3 用に改修後 recorder hash を含む新しい plan が必要（06-resume-20261106/w05c-v3-plan.json は使用済み）。最初の実 session は必ず --dry-run 先行。回答は利用者のチャット原文を observation_record に記録＋採用承認（現行方式、利用者承認 2026-11-15）。",
-  "context_notes": "2026-11-15 夕: quick 261115-m9j で W05c recorder 改修（161bbaa/15e35f1/a0ed264/d4783c1）。全件2488 passed・Phase04/05 digest 更新。注意: init.quick の branch_name（main起点）は無視して feature/v1.10.0 で作業、quick-tasks-append は STATE.md を LF 化するので CRLF へ戻す。 / 2026-11-15 後半: W03/W04/W05a/W05b 各script/module 8行を pass 記録（b550bb1, c035827, f97f61e, 13fcca6, d2696da, 4746c1e, 166f78b, 915087d）。失敗試行: W03@script 060151Z（PageFolio上で追加のZ/Y/Z押下後に回答、page_counts不一致で recorder 拒否）、W05b@script 062105Z（二次起動前に確認画面をクリック→contaminated停止）。いずれも証拠として保存・コミット済み。教訓: W05b は確認画面が出ても触らず Alt+Tab→40秒以内に Enter、音の後に『いいえ』。案内文に recorder の期待値を書かない。 / 2026-11-15: quick 261115-gna（commits 0832241/0f98e58/6c10a0e/682b0b4）で recorder 改修・全件2488 passed・Phase04/05 passed。W01×4・W02×6 を pass記録（835072f〜ac364a0）。採取の運用知見: Enter前に最小化PageFolioが前面になることがある→Alt+TabでPowerShellへ切替後にEnter。F5/x等はdriverのPowerShell指示表示後に押す（peer完了前の押下はkeys-suspect）。失敗回sessionは証拠として保存・コミット済み。",
+  "uncommitted_files": [
+    " M .planning/HANDOFF.json",
+    " M .planning/STATE.md",
+    " M .planning/config.json",
+    " M .planning/phases/06-release-validation/.continue-here.md",
+    " M .planning/phases/06-release-validation/06-MANUAL-EVIDENCE.json",
+    " M .planning/phases/06-release-validation/06-UAT.md",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/",
+    "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z.json",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.claimed",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.json",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.claimed",
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.json"
+  ],
+  "uncommitted_file_count": 12,
+  "uncommitted_files_elided": 0,
+  "next_action": "利用者が W05c/quit-no@module を操作できる時間を確認。現行の入力・親検証の鮮度・owner/ロック・対象の未実施行を照合し、06-UAT.md の module 用操作カードに沿って採取する。",
+  "w05c_script_rerun_20261123": {
+    "row": "W05c/quit-no@script",
+    "status": "not-run",
+    "run": ".planning/tmp/pagefolio-uat-6ee3b276c87946fe9c6a3e201bf34f4f",
+    "plan": ".planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.json",
+    "plan_sha256": "195af2404c338da43342e197fe15e0b651c66d8ccaac1e1d4e5bc8e542a8a5f9",
+    "failed_record": ".planning/tmp/pagefolio-uat-6ee3b276c87946fe9c6a3e201bf34f4f/w05c-v3-failed.json",
+    "event_log_sha256": "c60a6be23730beea80bce3f70ab7abce12f0b20ceae2a93fdb376b316f82ea2e",
+    "failure": "残時間不足。native_no と marker_created の記録なし。回収時の root 破棄後に TclError を記録。",
+    "owner_exited": true,
+    "originals_unchanged": true,
+    "observations": [
+      {
+        "source": "今回の再実行後の選択式回答",
+        "question": "今回の再実行で、終了確認の画面はどう見えましたか？",
+        "answer_original": "手前に表示された"
+      },
+      {
+        "source": "今回の再実行後の選択式回答",
+        "question": "今回の再実行で、「いいえ」は押せましたか？",
+        "answer_original": "押した"
+      }
+    ]
+  },
+  "w05c_script_collection_20261123": {
+    "phase": "06",
+    "row": "W05c/quit-no@script",
+    "status": "machine_collected_pending_answer",
+    "run": ".planning/tmp/pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf",
+    "sealed_record": ".planning/tmp/pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf/w05c-v3-collection.json",
+    "sealed_record_sha256": "a608f823e7a87bb9cb5d20d3fc245f784ad92d2ace5888741f418fcc373ad058",
+    "sealed_files": 91,
+    "completed_at": "2026-11-23T12:22:15.352983+09:00",
+    "owner_exited": true,
+    "provenance_matched": true,
+    "ledger_status": "pass",
+    "answer_file": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z.json",
+    "raw_copy_manifest": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/copies.json",
+    "verified_copies": 80,
+    "audit": {
+      "mode": "allow-pending",
+      "ok": true,
+      "required_pass": 42,
+      "required_not_run": 66,
+      "deferred": 2,
+      "release_allowed": false
+    }
+  },
+  "context_notes": "2026-11-15 夕: quick 261115-m9j で W05c recorder 改修（161bbaa/15e35f1/a0ed264/d4783c1）。全件2488 passed・Phase04/05 digest 更新。注意: init.quick の branch_name（main起点）は無視して feature/v1.10.0 で作業、quick-tasks-append は STATE.md を LF 化するので CRLF へ戻す。 / 2026-11-15 後半: W03/W04/W05a/W05b 各script/module 8行を pass 記録（b550bb1, c035827, f97f61e, 13fcca6, d2696da, 4746c1e, 166f78b, 915087d）。失敗試行: W03@script 060151Z（PageFolio上で追加のZ/Y/Z押下後に回答、page_counts不一致で recorder 拒否）、W05b@script 062105Z（二次起動前に確認画面をクリック→contaminated停止）。いずれも証拠として保存・コミット済み。教訓: W05b は確認画面が出ても触らず Alt+Tab→40秒以内に Enter、音の後に『いいえ』。案内文に recorder の期待値を書かない。 / 2026-11-15: quick 261115-gna（commits 0832241/0f98e58/6c10a0e/682b0b4）で recorder 改修・全件2488 passed・Phase04/05 passed。W01×4・W02×6 を pass記録（835072f〜ac364a0）。採取の運用知見: Enter前に最小化PageFolioが前面になることがある→Alt+TabでPowerShellへ切替後にEnter。F5/x等はdriverのPowerShell指示表示後に押す（peer完了前の押下はkeys-suspect）。失敗回sessionは証拠として保存・コミット済み。 / 2026-11-23: script 初回は直接回答と採用承認が揃い、dry-run、正式記録、台帳監査まで完了。次は module の実機操作。回答を採取IDで分ける。",
   "validation": {
-    "required_pass": 19,
-    "required_not_run": 89,
+    "required_pass": 42,
+    "required_not_run": 66,
     "deferred_not_run": 2,
     "full_suite": "2481 passed / 2 warnings / 705.94秒 / 174入力前後不変、追加12入力一致。事後の開発履歴追記のみを別証拠化。",
     "phase04": "21/21 fresh passed",
     "phase05": "23/23 fresh passed",
     "release_allowed": false
   },
-  "background_processes": "なし（python/pythonw 不在を確認）",
+  "background_processes": "休止直前の実測で PageFolio・python・pythonw のプロセスは0件。",
   "blocking_constraints": [
     {
       "constraint": "作業tree凍結: pagefolio/・tests/ 全.py、全06-05-*.py/.cjs、Phase04/05 covered files を採取完了まで変更しない",
@@ -177,6 +237,14 @@
     {
       "constraint": "失敗runは上書き・再peerせず、新runは利用者承認ごとに1回",
       "severity": "blocking"
+    },
+    {
+      "constraint": "script 再実行は時間切れで機械証拠が揃わなかった。作業時間を確保して実機採取し、回答と承認は対応する採取IDに紐づける。",
+      "severity": "blocking"
+    },
+    {
+      "constraint": "正式 recorder はサンドボックス内の子 Node.js 起動が EPERM。再発時は該当コマンドに限ったサンドボックス外実行を申請する。",
+      "severity": "advisory"
     }
   ],
   "current_session_validation": {
@@ -212,7 +280,7 @@
       "parent05": "fresh passed 23/23"
     }
   },
-  "current_stop": "2026-11-15 quick 261115-m9j（W05c recorder 改修・Phase04/05 再検証・digest 更新）完了後、W05c/quit-no 実機採取の準備待ち",
+  "current_stop": "2026-11-23 W05c/quit-no@script 初回の正式記録・台帳監査完了。module 実機採取待ち",
   "phase04_native_quit_debug": {
     "debug_file": ".planning/debug/phase04-native-quit-false-entry.md",
     "status": "resolved_uncommitted",
@@ -302,9 +370,8 @@
     "build_attempts": 1,
     "final_exe_unchanged": true
   },
-  "uncommitted_files_measured_at": "2026-11-15T06:32:44.000Z",
-  "uncommitted_files_scope": "git status --porcelain（実測・clean）",
-  "uncommitted_files_warnings": "warning: unable to access 'C:\\Users\\shdwf/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\shdwf/.config/git/ignore': Permission denied\nwarning: could not open directory '.planning/phases/04-startup-control/04-cr02-red-20261106/': Permission denied",
+  "uncommitted_files_measured_at": "2026-11-23T03:48:45.049Z",
+  "uncommitted_files_scope": "git status --porcelain の実測。休止コミット直前の一覧で、HANDOFF.json と .continue-here.md は休止コミットの対象。未追跡ディレクトリは Git の集約表示。",
   "progress_review": {
     "checked_at": "2026-11-06T22:32:40.906Z",
     "plans": "16/18",
@@ -350,7 +417,6 @@
     ],
     "ledger": "必須108行中19pass・89not-run・W11対象外2not-run"
   },
-  "uncommitted_status_warning": "git status reported access denied for .planning/phases/04-startup-control/04-cr02-red-20261106; listing may be incomplete.",
   "w12_session_20261109b": {
     "debug": ".planning/debug/w12b-pid-mismatch.md (resolved)",
     "fix_files": [
@@ -414,14 +480,14 @@
     }
   },
   "remaining_breakdown": {
-    "required_not_run": 67,
-    "A_python_recollect_remaining": 2,
-    "A_detail": "W05c/quit-no script/module 2行（recorder 改修済み 261115-m9j、採取待ち）",
+    "required_not_run": 66,
+    "A_python_recollect_remaining": 1,
+    "A_detail": "W05c/quit-no@module 1行（実機採取待ち）",
     "B_exe_observation_gap_G4": 9,
     "C_settings_notice_sample_G5_G6": 20,
     "D_0606_os_conditions_G7_G13": 36,
     "out_of_scope_W11_deferred": 2,
-    "ledger": "41 pass / 67 not-run / 対象外2",
+    "ledger": "42 pass / 66 not-run / 対象外2",
     "release_allowed": false
   },
   "test_gate_20261109": {
