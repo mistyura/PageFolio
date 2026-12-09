@@ -1,0 +1,42 @@
+{
+  "schema": "w05c-v3",
+  "entry": "script",
+  "created_at": "2026-11-23T03:25:50.164Z",
+  "permissions_ready": true,
+  "authorization": "2026-11-23 に利用者が再実行を明示依頼。前回の証拠を保持し、新規計画による1回限りの実機採取を行う。",
+  "budget_evidence": {
+    "reference": "06-MANUAL-EVIDENCE.json W05c/quit-no@module observation_basis.timeline/peers",
+    "historical_during_peer_span_seconds": 5.237,
+    "historical_peer_service_ms": [
+      125,
+      32
+    ],
+    "scope": "既存harness実測。新v3 Windows統合の成功証拠ではない。残りの各数値はrunnerの固定command timeoutで上限化する。",
+    "quality_reference": ".planning/phases/04-startup-control/04-reverify-20261115-w05crec/result.json"
+  },
+  "budgets": {
+    "peer": 20,
+    "snapshot": 10,
+    "inspect": 3,
+    "collect": 20,
+    "margin": 5
+  },
+  "observation_seconds": 15,
+  "source_inputs": {
+    "tests/w05c_runner.py": "7c9dd08fc896c040959b1cfb69d8b75c079bd02db6a330a0dade054b2a336cc5",
+    "tests/w05c_evidence.py": "e9a8a70253abc674bb0fe1a8da54b5102c6d90a1e7a4665caf8438ce212d5c6c",
+    "tests/test_startup_windows.py": "751de11ba93e8d7e1d3f7757d216124dce7bd27bbe7c2237a801ce6f852ab632",
+    ".planning\\phases\\06-release-validation\\06-05-w05c-v3.cjs": "aca51280caa13db5893094363521293f57770920e3c1cc061bda4fb07f2d288d",
+    ".planning\\phases\\06-release-validation\\06-05-w05c-evidence.cjs": "744c0c294f20f9590dbc596bd219d70aeb5628e47a732b0f31fb6ad490c160f2",
+    ".planning\\phases\\06-release-validation\\06-05-record-w05c-python.cjs": "c4349c58b611b81795c608e3ab4fcc66985254ab7c21b9d9f6356bfe2340b7e7"
+  },
+  "deadline_contract": {
+    "original_watchdog_seconds": 120,
+    "reserve_after_no_seconds": 83,
+    "reserve_before_during_peer_seconds": 103,
+    "latest_no_seconds_after_registration": 37
+  },
+  "human_action": "同席確認と起動権限許可後だけ開始。終了確認が表示されたら、確認中の観測のため画面に触れずに約25秒待ち、「いいえ」を1回押す。その後、回収前に確認画面と主画面の状態、ページ数と各ページの向き、アプリ画面の数を観察する。採取後に画面は自動で閉じる。観察結果は採取終了後に利用者の言葉で報告する。確認画面が先に閉じた場合は操作せず、そのことを報告する。",
+  "automatic_retries": 0,
+  "release_allowed": false
+}

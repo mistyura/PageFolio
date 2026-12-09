@@ -16,3 +16,16 @@
 - **Scope:** 本デバッグの解決確認。Phase 06正式受入・元のW02失敗証拠の変更・EXE再生成・出荷承認は別。追加の30回再走は要求しない。
 
 ---
+
+## notice-dedup-tests-fail-261209 — 通知重複抑止2試験が高負荷時に通知寿命を超えて失敗
+
+- **Date:** 2026-12-09
+- **Error patterns:** test_notice_dedup_eight_processes_keep_original_deadline, test_notice_dedup_different_reasons_and_manual_close_allow_new_owner, OSError 表示中の通知を確認できない, _verified_join, PostMessageW=0, WM_CLOSE, 通知寿命1800ms, 全件が通常の約3倍遅い
+- **Root cause(s):** AND条件。(1) 試験が owner の通知表示後に子 process を起動しており、子の起動・import 時間が通知寿命1800msに混入する設計。(2) 子の起動が遅くなる機械状態（CPU高負荷）。busy 16本で両症状を決定的に再現。2026-11-28 の実際の負荷源は未特定。製品コードの回帰ではない。2026-11-06 の constructor 重複抑制試験と同系統。
+- **Fix:** 子を通知呼出直前まで準備（hold_before_notice）してから owner を表示し、同時解放。呼出tick が表示〜期限内に入ることを検査。通知寿命・製品期限・期待値は不変（コミット ba4f221）。
+- **Files changed:** tests/test_startup_windows.py
+- **Why not caught:** notice-case 試験に、子の呼出が通知寿命内であることを保証する同期と検査がなかった。無負荷では余裕（最小331ms）で偶然通っていた。
+- **Recurrence guard:** tests/test_startup_windows.py の hold-before-notice 同期と peers_called_while_notice_visible 検査。修正前ファイルは busy 16本で2 failed、release 前 sleep(2.0) の mutant は failed で検出。単一全件 2493 passed。
+- **Scope:** 子 process を通知表示後に起動する他の試験を追加する際は同じ同期を使う。再発時は notice-call-audit の tick と同時刻のプロセス負荷を採取する。
+
+---

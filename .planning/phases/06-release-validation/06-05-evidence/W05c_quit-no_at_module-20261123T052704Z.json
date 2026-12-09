@@ -1,0 +1,54 @@
+{
+  "schema": "w05c-v3",
+  "case": "W05c",
+  "condition": "quit-no",
+  "row": "W05c/quit-no@module",
+  "entry": "module",
+  "run": ".planning/tmp/pagefolio-uat-ed146e68e4bc45c0b43dd6b62f46eacc",
+  "answer_run_id": "pagefolio-uat-ed146e68e4bc45c0b43dd6b62f46eacc",
+  "collection_sha256": "46e5041afbe83fd8878b4f2ab3480ae9b6188fe5807deb48d84a941303447865",
+  "answer_original": "左上、画面が開いた\n横、横、縦\nいいえ、本体は1つ\n消えた、メインは残った",
+  "answer_source": "利用者の直接回答。回答と採用承認の時刻は受領記録時刻。左上で確認した回のみ。",
+  "answer_captured_at": "2026-11-23T05:26:14+00:00",
+  "observation_record": ".planning/tmp/pagefolio-uat-ed146e68e4bc45c0b43dd6b62f46eacc/w05c-module-observation.md",
+  "observation_record_sha256": "6b113c6bd276028ca48b3500a063a40dd565b3a616204868e2bfd327cf7c2695",
+  "answer_semantics": {
+    "approved_by": "利用者",
+    "approved_at": "2026-11-23T05:27:04.615023+00:00",
+    "interpretation": "いいえを押すと終了確認が消え、本体は1つ残り、採取終了前の3ページは順に横・横・縦。",
+    "answered_no": {
+      "confirmed": true,
+      "quote": "いいえ"
+    },
+    "confirm_closed": {
+      "confirmed": true,
+      "quote": "消えた、メインは残った"
+    },
+    "three_pages": {
+      "confirmed": true,
+      "quote": "横、横、縦"
+    },
+    "rotations_kept": {
+      "confirmed": true,
+      "quote": "横、横、縦"
+    },
+    "single_window": {
+      "confirmed": true,
+      "quote": "本体は1つ"
+    },
+    "observed_before_collection": {
+      "confirmed": true,
+      "quote": "横、横、縦"
+    }
+  },
+  "adoption": {
+    "decision": "採用",
+    "approved_by": "利用者",
+    "approved_at": "2026-11-23T05:27:04.615023+00:00",
+    "approval_original": "採用してよい"
+  },
+  "peers": {
+    "during_confirm": "peer-d97366f73f0d4e9cb0a176331ff52a50",
+    "after_no": "peer-f7baeee7ec3d47388016e8535e290f69"
+  }
+}

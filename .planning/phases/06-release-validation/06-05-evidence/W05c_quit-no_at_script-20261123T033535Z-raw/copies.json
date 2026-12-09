@@ -1,0 +1,402 @@
+[
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\manifest.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/run-manifest.json",
+    "sha256": "0791b6ed0ce5eff2934308a7d48a29be0103043bcb45aa767ebd7e74a4a60d10"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\inspection.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/run-inspection.json",
+    "sha256": "5ad0c9f0a3d23eb9bb23bf3b282bd1cb3205a75071af8c14e285080346ac4c8c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\provenance-before-stop.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/run-provenance-before-stop.json",
+    "sha256": "61b77107d96655e75a6802d93413a4ad30970fbf8b0e6efd452f0902c4653ff2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-chat-observation-20261123T033535Z.md",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/run-w05c-chat-observation-20261123T033535Z.md",
+    "sha256": "2de767d37e2d5284901a06ca6ce28bc34163acfb6e624f0b13317837f223e1b7"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-result.json",
+    "sha256": "423d0cafbc3ba93502daf94a079d910b20f82da530bea27f57decbcca4f3a4e2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\focus-result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-focus-result.json",
+    "sha256": "052628f8ab1ebbf4565af150bc829a8108c3ca5e9fa80647a93ae212c52ec68b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\resource-audit.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-resource-audit.json",
+    "sha256": "80fcbd26442629cf2e364bbceb335de98d64b33eb5215d1944cd4256939867b6"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\initializing.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-initializing.json",
+    "sha256": "0885f5aaa655a21a0434fb646b3f8107bc8aefcb48a77982076b4fd5742c5c9b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-ready",
+    "sha256": "80fcbd26442629cf2e364bbceb335de98d64b33eb5215d1944cd4256939867b6"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\focus-ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-focus-ready",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\quit-cancelled",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-quit-cancelled",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\stderr.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-stderr.log",
+    "sha256": "5841c303d3bb911795d665b89d1e647253785db0680109f4f31285a74b98e4d5"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\stdout.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-stdout.log",
+    "sha256": "e4d349eb6d45d2ce40a40c2ecf6e6979743872a85f3b9ba905c70c06f7918286"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\traceback.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/primary-traceback.log",
+    "sha256": "6377e765eacdb7ff98e9db34283455d3acbc034bb7f033a8c51c2a03d8d221cb"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-result.json",
+    "sha256": "92687793bf53c9207476d5fcd860350d3f6f6bd055358e650d34ad6dfc63dacc"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\expected-owner.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-expected-owner.json",
+    "sha256": "369dc72273ccebf665a6d452f93de617cf6651a32d0c78ab0dd15f35b48104e9"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\resource-audit.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-resource-audit.json",
+    "sha256": "dbbc77acf5dca2402a6a0febefc43e870608f2bf5da248e4067a908df407e0bb"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\stderr.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-stderr.log",
+    "sha256": "83f2715ebd8b71d50461aeb5e909405e8e70170ea8e2eb9d70a28244826393b3"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\stdout.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-stdout.log",
+    "sha256": "d0eb3a7159ccdec90453a2b67310c612bc5e7aa1f6f17fcb2652d3fbbe2a1d9b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-02bc218453624e69903318495e0b9be0\\traceback.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-during_confirm-traceback.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-result.json",
+    "sha256": "82118a8d65e5be696f5200d571a7b7c936e537fcf0a906074e6f351904e8dca0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\expected-owner.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-expected-owner.json",
+    "sha256": "369dc72273ccebf665a6d452f93de617cf6651a32d0c78ab0dd15f35b48104e9"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\resource-audit.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-resource-audit.json",
+    "sha256": "0f3be882cc1857ddddd853b2881128258c7fc51c1916761d0ef6d937baf06ceb"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\stderr.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-stderr.log",
+    "sha256": "e4767865152b32147c7705c2d1855fcc8e2c85ff1eb4b3cc1f62de5fdb0d7f77"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\stdout.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-stdout.log",
+    "sha256": "9f644f7cdf8002ade1a81d32175ca86b265900b3d0c9ea052a0230ccfe6e2ef2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\peer-0525591a12dc4f63a2355e131db7badf\\traceback.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/peer-after_no-traceback.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\w05c-plan.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/v3-w05c-plan.json",
+    "sha256": "3fc996a939ffa6ca5777402fa7594596e4589448cc48d7891916bdd9b8e6da2a"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\w05c-events.jsonl",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/v3-w05c-events.jsonl",
+    "sha256": "ac216ce7e704d507da5bf7d5719eaf04ba77577a74d929683468417c3d06539d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\w05c-observer-final.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/v3-w05c-observer-final.json",
+    "sha256": "336928160e20407cec3b99d27344d272bf6a31b02434f2b035d75756f05c01e2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\w05c-pre-collection.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/v3-w05c-pre-collection.json",
+    "sha256": "d9cc8f4698b8a9312e812d26990ab8b7dda8847130ae4891bf6dbb95fa92d582"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\uat-owner-native-quit\\w05c-pre-collection-stack.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/v3-w05c-pre-collection-stack.log",
+    "sha256": "515ddcb652b3391dafdecf9435c1e817dd756f74db68ec533f3c3e6bd021a36c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-v3-before_peer.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/checks-w05c-v3-before_peer.json",
+    "sha256": "30102e851c5d5e084a47a515b63224852de6eacd7dfaca3d1349e636fd21c202"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-v3-before_stop.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/checks-w05c-v3-before_stop.json",
+    "sha256": "526ef08cb37e3285a52ff57aa88c111c389ed6a92d168b672de20d7b8b1d59b1"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-v3-collection.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/checks-w05c-v3-collection.json",
+    "sha256": "a608f823e7a87bb9cb5d20d3fc245f784ad92d2ace5888741f418fcc373ad058"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-v3-peer-started",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/checks-w05c-v3-peer-started",
+    "sha256": "34f89645c056487cad8f89eea5fad18db2e69240b683539929a796fd28ac3498"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-v3-commands.jsonl",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/checks-w05c-v3-commands.jsonl",
+    "sha256": "1ab21b870cedd7634d526cc2c89e24f80774c44245c7d90d7ea9ede4d550fc1b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\copies.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-copies.json",
+    "sha256": "f7010ec01c731336b4fcdfdbfaf7627a5bfd62e434c09a3982056fc68df1941d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\focus-ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-focus-ready",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\focus-result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-focus-result.json",
+    "sha256": "052628f8ab1ebbf4565af150bc829a8108c3ca5e9fa80647a93ae212c52ec68b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\initializing.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-initializing.json",
+    "sha256": "0885f5aaa655a21a0434fb646b3f8107bc8aefcb48a77982076b4fd5742c5c9b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\ocr_custom_prompt.md",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-ocr_custom_prompt.md",
+    "sha256": "bcc220750b5717d96f5878d73a02c62628a2d7422c466dce790db84e6566c001"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\ocr_summary_prompt.md",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-ocr_summary_prompt.md",
+    "sha256": "bcc220750b5717d96f5878d73a02c62628a2d7422c466dce790db84e6566c001"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\owner.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-owner.json",
+    "sha256": "838a07af025271c4478335dc557b12eec9d04be3deb669e3d2f45f7dfbb63b53"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\pagefolio_settings.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-pagefolio_settings.json",
+    "sha256": "13b8411ba9565436be62514258c85a210b3d1c7c1cf88af2895fa24f52bfd830"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\quit-cancelled",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-quit-cancelled",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-ready",
+    "sha256": "80fcbd26442629cf2e364bbceb335de98d64b33eb5215d1944cd4256939867b6"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\stderr.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-stderr.log",
+    "sha256": "02d8eb18b2445903ec0c42b133e9319b4aaf2ab47d3ceb4abc12c44d2218e5cf"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\stdout.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-stdout.log",
+    "sha256": "a27b39e411c6f1a6141439568414cdaf435523c0d1be74bb241677b5f82d8c4f"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\traceback.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-traceback.log",
+    "sha256": "6377e765eacdb7ff98e9db34283455d3acbc034bb7f033a8c51c2a03d8d221cb"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-events.jsonl",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-events.jsonl",
+    "sha256": "77983997ecefc7d0fa72109499f863e3e0446b23410643da2aa120d13dc53092"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-peer-after_no.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-peer-after_no.json",
+    "sha256": "2aa54018fd9e802b561888c9b8c80fc3eaf0692d6d01de7a5c1636c3373e4050"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-peer-during_confirm.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-peer-during_confirm.json",
+    "sha256": "d76e753a0376ca6cef45dc47bc1ffa5dc9a096ce4c091b36dad148d6df21486d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-plan.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-plan.json",
+    "sha256": "3fc996a939ffa6ca5777402fa7594596e4589448cc48d7891916bdd9b8e6da2a"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-pre-collection-stack.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-pre-collection-stack.log",
+    "sha256": "515ddcb652b3391dafdecf9435c1e817dd756f74db68ec533f3c3e6bd021a36c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-pre-collection.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-pre-collection.json",
+    "sha256": "d9cc8f4698b8a9312e812d26990ab8b7dda8847130ae4891bf6dbb95fa92d582"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-before\\w05c-snapshot-request.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-before-w05c-snapshot-request.json",
+    "sha256": "11892f250c69e29f75d84406bdaea284bec2097a1989e700edeba37088c28954"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\copies.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-copies.json",
+    "sha256": "39f2ca0e17ed03fff086b1a1443b190a6e26a6685ffd441aa72664a912ba89f0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\focus-ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-focus-ready",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\focus-result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-focus-result.json",
+    "sha256": "052628f8ab1ebbf4565af150bc829a8108c3ca5e9fa80647a93ae212c52ec68b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\initializing.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-initializing.json",
+    "sha256": "0885f5aaa655a21a0434fb646b3f8107bc8aefcb48a77982076b4fd5742c5c9b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\ocr_custom_prompt.md",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-ocr_custom_prompt.md",
+    "sha256": "bcc220750b5717d96f5878d73a02c62628a2d7422c466dce790db84e6566c001"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\ocr_summary_prompt.md",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-ocr_summary_prompt.md",
+    "sha256": "bcc220750b5717d96f5878d73a02c62628a2d7422c466dce790db84e6566c001"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\owner.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-owner.json",
+    "sha256": "d38b7e5400466c0de938a2b9b748c8123b1faf06dc10ac572980e34c84641488"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\pagefolio_settings.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-pagefolio_settings.json",
+    "sha256": "bb24b2de4808a3abc8139d5ef59aa0868cbb007772436a1abd898876902cd480"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\quit-cancelled",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-quit-cancelled",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\ready",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-ready",
+    "sha256": "80fcbd26442629cf2e364bbceb335de98d64b33eb5215d1944cd4256939867b6"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\resource-audit.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-resource-audit.json",
+    "sha256": "80fcbd26442629cf2e364bbceb335de98d64b33eb5215d1944cd4256939867b6"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\result.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-result.json",
+    "sha256": "423d0cafbc3ba93502daf94a079d910b20f82da530bea27f57decbcca4f3a4e2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\stderr.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-stderr.log",
+    "sha256": "5841c303d3bb911795d665b89d1e647253785db0680109f4f31285a74b98e4d5"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\stdout.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-stdout.log",
+    "sha256": "e4d349eb6d45d2ce40a40c2ecf6e6979743872a85f3b9ba905c70c06f7918286"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\stop",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-stop",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\traceback.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-traceback.log",
+    "sha256": "6377e765eacdb7ff98e9db34283455d3acbc034bb7f033a8c51c2a03d8d221cb"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-events.jsonl",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-events.jsonl",
+    "sha256": "ac216ce7e704d507da5bf7d5719eaf04ba77577a74d929683468417c3d06539d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-observer-final.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-observer-final.json",
+    "sha256": "336928160e20407cec3b99d27344d272bf6a31b02434f2b035d75756f05c01e2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-peer-after_no.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-peer-after_no.json",
+    "sha256": "2aa54018fd9e802b561888c9b8c80fc3eaf0692d6d01de7a5c1636c3373e4050"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-peer-during_confirm.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-peer-during_confirm.json",
+    "sha256": "d76e753a0376ca6cef45dc47bc1ffa5dc9a096ce4c091b36dad148d6df21486d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-plan.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-plan.json",
+    "sha256": "3fc996a939ffa6ca5777402fa7594596e4589448cc48d7891916bdd9b8e6da2a"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-pre-collection-stack.log",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-pre-collection-stack.log",
+    "sha256": "515ddcb652b3391dafdecf9435c1e817dd756f74db68ec533f3c3e6bd021a36c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-pre-collection.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-pre-collection.json",
+    "sha256": "d9cc8f4698b8a9312e812d26990ab8b7dda8847130ae4891bf6dbb95fa92d582"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf\\w05c-collection-after\\w05c-snapshot-request.json",
+    "target": "06-05-evidence/W05c_quit-no_at_script-20261123T033535Z-raw/collection-after-w05c-snapshot-request.json",
+    "sha256": "11892f250c69e29f75d84406bdaea284bec2097a1989e700edeba37088c28954"
+  }
+]

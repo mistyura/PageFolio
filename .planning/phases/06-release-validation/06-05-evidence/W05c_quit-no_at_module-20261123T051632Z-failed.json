@@ -1,0 +1,33 @@
+{
+  "card": "W05c/quit-no@module",
+  "status": "not-run",
+  "attempts": 1,
+  "recorded_at": "2026-11-23T05:19:23+00:00",
+  "run": ".planning/tmp/pagefolio-uat-7a01156532074bbfaf5251506cc2f6aa",
+  "plan": ".planning/phases/06-release-validation/06-05-w05c-v3-module-20261123T051632Z.json",
+  "plan_sha256": "531c3bb7dfad3a1c4e080ed3140ed1417f837c67938ccfee2b1764d521e1421f",
+  "reason": "foreground_denied のまま回答後の観測に到達せず、残時間不足で停止した",
+  "machine_observation": {
+    "peer_result": "foreground_denied",
+    "second_editor_constructed": 0,
+    "dialog_hwnd": 1053006,
+    "owner_pid": 9112,
+    "foreground_pid_before_collection": 25204,
+    "native_no_recorded": false,
+    "owner_exited": true,
+    "originals_unchanged": true,
+    "event_log_sha256": "8b160809bbd63ce28c2a4136925e173b83aa464f3719cc202be48ca9f894d440"
+  },
+  "operator_observation": {
+    "source": "利用者の直接回答",
+    "answer_original": "手前に表示されていない。操作もしていない"
+  },
+  "copies": {
+    "path": ".planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed-raw/copies.json",
+    "sha256": "428caa92fe44109e52942356b64c6e08c9cf5b4a0a9ed6446c24522d052f24c6",
+    "verified": 74
+  },
+  "ledger_sha256": "4ae56fb8f4e4a140104e96ee6dd3f5a8961f75d6cdff77229c6da174270e9f68",
+  "uat_sha256": "dcba837f16276ad32355617f3c6f1e20f5fd844778f227b64a70ba3c7f9502d3",
+  "release_allowed": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "w05c-v3",
+  "case": "W05c",
+  "condition": "quit-no",
+  "row": "W05c/quit-no@script",
+  "entry": "script",
+  "run": ".planning/tmp/pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf",
+  "answer_run_id": "pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf",
+  "collection_sha256": "a608f823e7a87bb9cb5d20d3fc245f784ad92d2ace5888741f418fcc373ad058",
+  "answer_original": "1.いいえ、その後画面は閉じた\n2.3ページ 横/横/縦\n3.１つ\n4.画面を開いた～いいえを押すまでの間\n\n1.終了確認、その後に本体も\n2.変化なし",
+  "answer_source": "利用者（現行Codexチャット 01a20673-3151-7053-8eea-17a6ccdfd5ea） の初回回答（2026-11-23T03:34:07.328Z）と補足回答（2026-11-23T03:35:35.527Z）。",
+  "answer_captured_at": "2026-11-23T03:35:35.527Z",
+  "observation_record": ".planning/tmp/pagefolio-uat-e2ef6cea603f4224bf3bc3291ce06dbf/w05c-chat-observation-20261123T033535Z.md",
+  "observation_record_sha256": "2de767d37e2d5284901a06ca6ce28bc34163acfb6e624f0b13317837f223e1b7",
+  "answer_semantics": {
+    "approved_by": "利用者（現行Codexチャット 01a20673-3151-7053-8eea-17a6ccdfd5ea）",
+    "approved_at": "2026-11-23T03:35:58.317Z",
+    "interpretation": "「いいえ」を押すと終了確認のダイアログが閉じ、その後に本体も閉じた。「いいえ」を押した後、本体が閉じるまでに確認した時点では PDF は3ページ（横・横・縦）、編集画面は1つのままだった。",
+    "answered_no": {
+      "confirmed": true,
+      "quote": "いいえ"
+    },
+    "confirm_closed": {
+      "confirmed": true,
+      "quote": "終了確認、その後に本体も"
+    },
+    "three_pages": {
+      "confirmed": true,
+      "quote": "3ページ"
+    },
+    "rotations_kept": {
+      "confirmed": true,
+      "quote": "横/横/縦"
+    },
+    "single_window": {
+      "confirmed": true,
+      "quote": "１つ"
+    },
+    "observed_before_collection": {
+      "confirmed": true,
+      "quote": "変化なし"
+    }
+  },
+  "adoption": {
+    "decision": "採用",
+    "approved_by": "利用者（現行Codexチャット 01a20673-3151-7053-8eea-17a6ccdfd5ea）",
+    "approved_at": "2026-11-23T03:35:58.317Z",
+    "approval_original": "ok"
+  },
+  "peers": {
+    "during_confirm": "peer-02bc218453624e69903318495e0b9be0",
+    "after_no": "peer-0525591a12dc4f63a2355e131db7badf"
+  }
+}

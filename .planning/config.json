@@ -111,17 +111,16 @@
       "sonnet": "claude-sonnet-5-5"
     },
     "codex": {
-      "opus": "gpt-6-astra",
-      "sonnet": "gpt-6-sol",
+      "opus": "gpt-6.2-astra",
+      "sonnet": "gpt-6.2-sol",
       "haiku": "gpt-6-luna"
     }
   },
   "review": {
     "models": {
       "claude": "claude-opus-5-5",
-      "gemini": "gemini-4-argon",
-      "codex": "gpt-6-astra",
-      "grok": "grok-4.7"
+      "gemini": "gemini-4-neon",
+      "codex": "gpt-6.2-astra"
     }
   },
   "intel": {

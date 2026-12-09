@@ -5,18 +5,17 @@ milestone_name: 多重起動防止・起動操作の改善
 current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
-status: 区分A W01×4・W02×6 pass記録後に中断。33pass/75not-run、release_allowed=false
-stopped_at: W03/pdf-3page@script 案内直後（未開始）。区分A残8行+W05c2行。
-last_updated: "2026-11-15T08:04:48.821Z"
-last_activity: 2026-11-15
-state_head: a0ed2641b00f3a4e9201e6b033964f9161691d19
+status: 休止。43件合格・65件未実施・対象外2件、出荷保留。
+stopped_at: Phase 06／06-05 タスク2で休止。W12b・W12cの外部観測準備済み、録画前。通知試験2件失敗のためコミット保留。
+last_updated: "2026-11-27T17:15:01.447Z"
+last_activity: 2026-11-28
+last_activity_desc: W12b・W12cの外部観測準備と予行用コピーを引き継ぎ、録画前に休止。
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 18
   completed_plans: 16
   percent: 67
-last_activity_desc: 2481件成功、04/05 fresh passed。G4基盤レビュー解消、新tracer1回生成。実機受入は未開始。
 ---
 
 ## 2026-11-15 区分A 残8行完了（以下の履歴に優先）
@@ -97,8 +96,8 @@ Phase: 06 (サンプル配布とリリース検証) — EXECUTING
 Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
-Status: G4採取基盤の品質・親再検証完了。実機操作待ち — 10pass/98not-run、release_allowed=false
-Last Activity: 2026-11-15 - Completed quick task 261115-m9j: W05c recorder 改修（161bbaa/15e35f1/a0ed264）
+Status: W05c 全3入口合格。43件合格・65件未実施・対象外2件、出荷保留。
+Last Activity: 2026-11-23 - W05c/quit-no@module の回答原文と採用承認を照合し、正式記録。
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 
@@ -453,6 +452,9 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 | 260812-and | フェーズ完了 DoD の機械ゲート `tests/test_gsd_dod.py`（6 テスト）を新設し、`PROJECT.md` に `## フェーズ完了 DoD` 節を追加。loto 実装は3前提（ROADMAP の Phase 列 / フェーズ番号の連番性 / PyYAML）が PageFolio で成立しないため走査の入口をディレクトリ列挙へ再設計。適用範囲は v1.9.0 以降で、v1.9.0 未満の除外集合は 実ディレクトリとの一致を assert して抜け穴を封じる。テスト 1404 → 1410 件。3プロジェクト比較の差分 #1〜#5 が全て完了 | 2026-08-12 | a1f5ad7 | [260812-and-dod](./quick/260812-and-dod/) |
 | 261021-os9 | 多重起動防止と追加対応案のGSD引継ぎ文書を作成 | 2026-10-21 | cfc41de | [261021-os9-gsd](./quick/261021-os9-gsd/) |
 | 261115-m9j | Phase06 W05c quit-no script/module recorder を formal_provenance・restored_final_dir・新有効行選択・CRLF・全照合dry-run に改修、Phase04/05 再検証（2488 passed）・digest 更新 | 2026-11-15 | a0ed264 | [261115-m9j-phase06-w05c-quit-no-script-module-recor](./quick/261115-m9j-phase06-w05c-quit-no-script-module-recor/) |
+| 261123-iv8 | W05c module の実機採取経路を v3 に対応 | 2026-11-23 | c0a565d | [261123-iv8-w05c-module](./quick/261123-iv8-w05c-module/) |
+| 261123-kas | 区分CのComputer Use手順、補助 recorder、初回の隔離コピーを準備 | 2026-11-23 | 6eeafcc | [261123-kas-phase06-section-c-computer-use](./quick/261123-kas-phase06-section-c-computer-use/) |
+| 261128-1v6 | W12b・W12cのEXE二次9行の配布物照合、端末予行の隔離コピー、TTDでの観測手順 | 2026-11-28 | — | [261128-1v6-w12-exe-observation](./quick/261128-1v6-w12-exe-observation/) |
 
 ## Deferred Items
 
@@ -510,10 +512,18 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 ## Session Continuity
 
-**Resume file:** .planning/phases/06-release-validation/.continue-here.md
+**2026-11-23 再開:** 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。 初回の About 確認用に `.planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028` を準備した。配布物とサンプル2件を照合済み。EXE は未起動。 手順は `.planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md`。正式台帳は43件合格・65件未実施・対象外2件。
 
-Last session: 2026-11-15
-Stopped at: quick 261115-m9j 完了（W05c script/module recorder 改修・全件2488 passed・Phase04/05 digest 更新）。台帳41 pass/67 not-run、release_allowed=false。次は W05c/quit-no script/module の実機採取（新しい w05c-v3 plan が必要、--dry-run 先行）。
+**Resume file:** .planning/HANDOFF.json
+
+Last session: 2026-11-23
+Stopped at: 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。
+
+**2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
+
+**2026-11-23 module 初回:** 確認中の二次起動は foreground_denied。利用者原文「手前に表示されていない。操作もしていない」。残時間不足で停止し同ownerを回収。74原本の写しを照合し、`.planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed.json` に保全。台帳は42件合格・66件未実施・対象外2件。次は前面化条件を見直す。
+
+**2026-11-23 module 再採取合格:** 前面の開始ウィンドウから区分A最後の1件を採取し、本人回答と採用承認を正式記録。封印91件・保存原本80件のハッシュ一致、W05c指定監査3/3。W05c 全3入口合格。43件合格・65件未実施・対象外2件、出荷保留。 区分A完了。区分BのEXE内部観測不足9件を追跡し、区分Cの設定通知・サンプル20件の採取準備へ進む。 根拠は `.planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T052704Z.json`。
 
 ## Operator Next Steps
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "timestamp": "2026-11-23T06:19:51.620Z",
+  "timestamp": "2026-11-27T17:15:01.447Z",
   "phase": "06",
   "phase_name": "サンプル配布とリリース検証",
   "phase_dir": ".planning/phases/06-release-validation",
@@ -43,6 +43,12 @@
       "name": "06-05-02 状態維持・混在入口・通知",
       "status": "in_progress",
       "progress": "区分A完了。W05c 全3入口合格。台帳43件合格・65件未実施・対象外2件。"
+    },
+    {
+      "id": "261128-1v6",
+      "name": "W12b・W12c外部観測準備",
+      "status": "in_progress",
+      "progress": "準備CLI・手順・隔離コピーを作成。初回実測と品質ゲートは未完了"
     }
   ],
   "remaining_tasks": [
@@ -67,10 +73,20 @@
       "description": "残G4/G5/G6と06-06には利用者の直接操作・観察が必要",
       "type": "human_action",
       "workaround": "小分けで採取"
+    },
+    {
+      "description": "通知の重複抑止・手動クローズの2試験が再現失敗",
+      "type": "technical",
+      "workaround": "初回出力と生記録から原因を診断する。全件合格までコミット保留。"
     }
   ],
   "async_jobs": [],
   "human_actions_pending": [
+    {
+      "action": "TTD初回利用許諾を確認し、録画用管理者端末と通常起動用端末を用意する。",
+      "context": "W12c/terminal-exe@production-exe",
+      "blocking": true
+    },
     {
       "action": "X06/about-version-match@production-exe の About を開き、表示された版文字列を回答する。",
       "context": "隔離コピーは準備済み。利用者が操作できる時点で実行担当が対象を再照合し、1件だけ開始する。",
@@ -142,6 +158,11 @@
       "decision": "W05c 回答取込は現行方式（チャット原文記録＋採用承認）を維持、Phase04/05 digest は executor 機械再計算",
       "rationale": "利用者承認 2026-11-15（quick 261115-m9j）",
       "phase": "06"
+    },
+    {
+      "decision": "v1.10.2の現行候補を維持して外部観測を予行する。",
+      "rationale": "利用者選択。既存候補と受入証拠を保持する。",
+      "phase": "06"
     }
   ],
   "uncommitted_files": [
@@ -151,6 +172,7 @@
     " M .planning/phases/06-release-validation/.continue-here.md",
     " M .planning/phases/06-release-validation/06-MANUAL-EVIDENCE.json",
     " M .planning/phases/06-release-validation/06-UAT.md",
+    " M 開発履歴.md",
     "?? .planning/debug/phase06-w05c-module-foreground.md",
     "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed-raw/",
     "?? .planning/phases/06-release-validation/06-05-evidence/W05c_quit-no_at_module-20261123T051632Z-failed.json",
@@ -165,11 +187,14 @@
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.claimed",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123.json",
     "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.claimed",
-    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.json"
+    "?? .planning/phases/06-release-validation/06-05-w05c-v3-script-20261123T032549Z.json",
+    "?? .planning/phases/06-release-validation/06-W12-EXTERNAL-OBSERVATION.md",
+    "?? .planning/phases/06-release-validation/06-w12-external-preflight.py",
+    "?? .planning/quick/261128-1v6-w12-exe-observation/"
   ],
-  "uncommitted_file_count": 21,
+  "uncommitted_file_count": 25,
   "uncommitted_files_elided": 0,
-  "next_action": "利用者が画面を操作できる時点で、区分Cの X06/about-version-match@production-exe を1件だけ採取する。開始直前に親検証の鮮度、隔離コピーと正式台帳の対象、既存の起動状況を読み取りで照合する。",
+  "next_action": "W12c端末予行の準備済み計画と現行配布ハッシュを照合する。利用者がTTD初回許諾と録画用管理者端末を用意できる時に、通常権限の隔離EXEで1件だけ予行する。",
   "section_c_preparation": {
     "guide": ".planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md",
     "first_card": "X06/about-version-match@production-exe",
@@ -227,7 +252,7 @@
       "release_allowed": false
     }
   },
-  "context_notes": "2026-11-15 夕: quick 261115-m9j で W05c recorder 改修（161bbaa/15e35f1/a0ed264/d4783c1）。全件2488 passed・Phase04/05 digest 更新。注意: init.quick の branch_name（main起点）は無視して feature/v1.10.0 で作業、quick-tasks-append は STATE.md を LF 化するので CRLF へ戻す。 / 2026-11-15 後半: W03/W04/W05a/W05b 各script/module 8行を pass 記録（b550bb1, c035827, f97f61e, 13fcca6, d2696da, 4746c1e, 166f78b, 915087d）。失敗試行: W03@script 060151Z（PageFolio上で追加のZ/Y/Z押下後に回答、page_counts不一致で recorder 拒否）、W05b@script 062105Z（二次起動前に確認画面をクリック→contaminated停止）。いずれも証拠として保存・コミット済み。教訓: W05b は確認画面が出ても触らず Alt+Tab→40秒以内に Enter、音の後に『いいえ』。案内文に recorder の期待値を書かない。 / 2026-11-15: quick 261115-gna（commits 0832241/0f98e58/6c10a0e/682b0b4）で recorder 改修・全件2488 passed・Phase04/05 passed。W01×4・W02×6 を pass記録（835072f〜ac364a0）。採取の運用知見: Enter前に最小化PageFolioが前面になることがある→Alt+TabでPowerShellへ切替後にEnter。F5/x等はdriverのPowerShell指示表示後に押す（peer完了前の押下はkeys-suspect）。失敗回sessionは証拠として保存・コミット済み。 / 2026-11-23: script 初回は直接回答と採用承認が揃い、dry-run、正式記録、台帳監査まで完了。次は module の実機操作。回答を採取IDで分ける。",
+  "context_notes": "最新の再開点はW12c端末予行。過去のX06/Aboutの準備も区分C用に保持する。",
   "validation": {
     "required_pass": 43,
     "required_not_run": 65,
@@ -238,7 +263,7 @@
     "phase05": "23/23 fresh passed",
     "release_allowed": false
   },
-  "background_processes": "休止点の確認時に PageFolio・python・pythonw・pytest は0件。X06 の採取処理・回答待ち・外部 async job はない。",
+  "background_processes": "休止時のPageFolio・TTD・pytestは検出0件。予行runの所有プロセス0件、外部ジョブのmanifestなし。",
   "blocking_constraints": [
     {
       "constraint": "作業tree凍結: pagefolio/・tests/ 全.py、全06-05-*.py/.cjs、Phase04/05 covered files を採取完了まで変更しない",
@@ -292,9 +317,17 @@
       ],
       "parent04": "fresh passed 21/21",
       "parent05": "fresh passed 23/23"
+    },
+    "w12_20261128": {
+      "passed": 2491,
+      "failed": 2,
+      "warnings": 1,
+      "isolated_failed": 2,
+      "first_failure_log": ".planning/tmp/w12-external-preflight-261128-pytest-failures.txt",
+      "commit_pending": true
     }
   },
-  "current_stop": "W05c 全3入口合格。43件合格・65件未実施・対象外2件、出荷保留。",
+  "current_stop": "Phase 06／06-05 タスク2で休止。W12b・W12cの外部観測準備済み、録画前。通知試験2件失敗のためコミット保留。",
   "phase04_native_quit_debug": {
     "debug_file": ".planning/debug/phase04-native-quit-false-entry.md",
     "status": "resolved_uncommitted",
@@ -384,8 +417,8 @@
     "build_attempts": 1,
     "final_exe_unchanged": true
   },
-  "uncommitted_files_measured_at": "2026-11-23T06:19:51.620Z",
-  "uncommitted_files_scope": "休止記録作成前の git status --porcelain の実測。HANDOFF.json と .continue-here.md は休止コミットの対象。未追跡ディレクトリは Git の集約表示。",
+  "uncommitted_files_measured_at": "2026-11-27T17:15:01.447Z",
+  "uncommitted_files_scope": "休止記録を含む作業ツリーの git status --porcelain。未追跡ディレクトリは1項目。",
   "progress_review": {
     "checked_at": "2026-11-06T22:32:40.906Z",
     "plans": "16/18",
@@ -542,5 +575,14 @@
     "correction": ".planning/phases/06-release-validation/06-W12C-ENV-CORRECTION-20261109.md（利用者承認 案1: 台帳2行にelevated:falseをmanifest.is_adminから追記）",
     "second_run": "2488 passed / 0 failed / 0 error (690.46s)",
     "ruff": "check pass / format --check 503 files formatted"
+  },
+  "w12_external_pilot": {
+    "card": "W12c/terminal-exe@production-exe",
+    "plan": ".planning/tmp/release-uat-6904045cc3b34ab0a348171697f92da2/evidence/w12-observation-plan.json",
+    "summary": ".planning/quick/261128-1v6-w12-exe-observation/SUMMARY.md",
+    "procedure": ".planning/phases/06-release-validation/06-W12-EXTERNAL-OBSERVATION.md",
+    "status": "prepared_not_started",
+    "recording_started": false,
+    "formal_acceptance": false
   }
 }
