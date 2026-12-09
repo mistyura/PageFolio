@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-09T05:55:04.820Z",
+  "session_id": "0ebcd496-1997-41dc-9163-abe3f79091e1",
+  "role": null,
+  "role_id": null,
+  "phase": "06",
+  "phase_name": "サンプル配布とリリース検証",
+  "phase_dir": ".planning/phases/06-release-validation",
+  "plan": 5,
+  "task": 2,
+  "total_tasks": 2,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": "X06/about-version-match@production-exe", "name": "区分C About 版表示（run bd97e22d）", "status": "done", "commit": "5e7bd34"},
+    {"id": "X06/sample-llm-ui-read@production-exe", "name": "区分C 同梱サンプルを LLM UI で読込（run e2462c6d）", "status": "done", "commit": "5e7bd34"},
+    {"id": "X01/missing@production-exe", "name": "区分C 設定不存在の既定起動（run 9b7da59a）", "status": "done", "commit": "7f42ee6"},
+    {"id": "section-c-helpers", "name": "区分C 補助スクリプトの正式配置と手順書追記", "status": "done", "commit": "d448bf8"},
+    {"id": "state-and-push", "name": "STATE 更新と feature/v1.10.0 の push", "status": "done", "commit": "9ea08fe"}
+  ],
+  "remaining_tasks": [
+    {"id": "X02/corrupt@production-exe", "name": "破損設定の起動通知とフォーカス", "status": "not_started"},
+    {"id": "X03/unreadable@production-exe", "name": "読取不可設定の起動通知と同値適用", "status": "not_started"},
+    {"id": "X04 x8", "name": "保存失敗通知（general-settings / llm-or-external-prompt / shortcut / plugin-change / ocr-conditions / tool-settings / window-exit / replace-notification）", "status": "not_started"},
+    {"id": "X05 x4", "name": "通知 FIFO・再構築・終了時保存失敗・保存抑止", "status": "not_started"},
+    {"id": "X06/sample-ocr-actual-read@production-exe", "name": "サンプルを実 OCR の外部プロンプトとして使用", "status": "not_started", "note": "受信本文を照合する観測の追加が先"},
+    {"id": "X06/name-collision-stops@production-exe", "name": "同名衝突で停止", "status": "not_started"},
+    {"id": "X06/guide-update-steps@production-exe", "name": "ガイドの更新手順", "status": "not_started"},
+    {"id": "section-B", "name": "区分B EXE 内部観測不足 9件", "status": "not_started"},
+    {"id": "section-D", "name": "区分D 36件", "status": "not_started"},
+    {"id": "06-06", "name": "出荷判定", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "残る受入行はすべて利用者の実機操作と直接回答を要する", "type": "human_action", "workaround": "利用者同席時に1行ずつ採取する"},
+    {"description": "X06/sample-ocr-actual-read は既存の合成 OCR サーバーが受信本文を保存しないため正式判定できない", "type": "technical", "workaround": "同じ run で受信本文を照合する観測を追加してから採取する"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "区分C 残り17件の実機操作と直接回答（次は X02/corrupt）", "context": "06-05 本受入は人の観察と回答が必須", "blocking": true},
+    {"action": "各行の採用可否の判断", "context": "台帳への pass 記録は利用者の採用承認後に行う", "blocking": true}
+  ],
+  "decisions": [
+    {"decision": "停止後 verify_copy が ok でない run は採用しない", "rationale": "W01 の前例。終了時に作られた設定ファイルが宣言外になった X06 初回2件を不採用とした", "phase": "06"},
+    {"decision": "5a9d898 の X06/about 採用を撤回し attempts へ移す", "rationale": "停止後照合を確認せずに採用していたため。利用者判断（9377993）", "phase": "06"},
+    {"decision": "Computer Use の代わりに PrintWindow 画像を画面の機械観測とする", "rationale": "このランタイムで @oai/sky が使えない。前面の重なりに影響されない", "phase": "06"},
+    {"decision": "利用者の回答が食い違ったときは期待値を示さずに読み直しを依頼し、全回答を原文で残す", "rationale": "v0.10.2 / ocr_custom_prompt_sample.md の2件で発生。誘導を避けるため", "phase": "06"}
+  ],
+  "uncommitted_files": [],
+  "next_action": "/gsd-resume-work の後 /gsd-execute-phase 06。06-SECTION-C-COMPUTER-USE.md の『1行の流れ』に従い X02/corrupt を採取する。起動前から 06-section-c-printwindow.py を0.5秒間隔で回して自動消去される通知を捕捉する。",
+  "context_notes": "台帳 46 pass / 62 not-run / 対象外2、release_allowed=false。単一全件 pytest 2493 passed/失敗0/ERROR0（2026-12-09、707秒）。feature/v1.10.0 は origin と一致（9ea08fe まで push 済み）。PageFolio・fault・監視のプロセスは残っていない。隔離 run の .planning/tmp/release-uat-* は削除していない（採用分の原本は 06-05-evidence に写し済み）。"
+}
