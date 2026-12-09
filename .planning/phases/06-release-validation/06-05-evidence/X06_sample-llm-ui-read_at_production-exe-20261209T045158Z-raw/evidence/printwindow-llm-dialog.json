@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-09T04:50:48.563596+00:00",
+  "pid": 10960,
+  "hwnd": 15011684,
+  "title": "LLM 設定",
+  "rect": [
+    870,
+    516,
+    1706,
+    1643
+  ],
+  "printwindow_ok": 1,
+  "file": "printwindow-llm-dialog.png",
+  "sha256": "e7185af087c8568755547ec7af7a5b35fb187169526420fe28a1f93fd3be9db0",
+  "note": "PrintWindow(PW_RENDERFULLCONTENT) で所有PIDのLLM設定ダイアログ単体を取得。先の screen-llm-dialog-*.png は前面ターミナルの重なりで不成立のため参考保持。"
+}

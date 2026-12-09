@@ -13784,7 +13784,7 @@
           "status": "not-run",
           "preparation": {
             "status": "not-prepared",
-            "note": "世代5の保護・接続確認後に本受入。旧attemptはprevious_generationsに保持。"
+            "note": "世代5。初回試行 f2361f06 は設定不存在の事前宣言漏れで不採用（attempts 参照）。"
           },
           "required_observations": [
             "copied_sample_loaded",
@@ -13800,7 +13800,61 @@
           "input_manifest_sha256": "",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
-          "release_requirement": "required"
+          "release_requirement": "required",
+          "attempts": [
+            {
+              "status": "not-run",
+              "reason": "観測（先頭文一致・注記 ocr_custom_prompt.md・PrintWindow 画像・サンプル前後 hash 不変）は成立したが、終了時に作成された pagefolio_settings.json を事前宣言しておらず停止後 verify_copy が ok=false。W01 の前例に従い採用せず、設定不存在を宣言した新 run で再実施。",
+              "session_file": "06-05-evidence/X06_sample-llm-ui-read_at_production-exe-20261209T045158Z.json",
+              "session_sha256": "1ab39df7a6097327f27b473cb9b0aff320b38d6497251677689dec25e907cd04",
+              "run_id": "f2361f069e084d0cb6c0ce2c5b260bc8",
+              "observed_at": "2026-12-09T04:50:48.563596+00:00",
+              "answer": "X06 sample-llm-ui-read production-exe：画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。 → 注記あり ocr_custom_prompt_sample.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します。 → ocr_custom_prompt.md と連動中、開いたままです",
+              "raw_inputs": [
+                {
+                  "at": "2026-12-09T13:47:00+09:00",
+                  "key": "loaded_text_head",
+                  "attempt": 1,
+                  "text": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+                  "rejected": null
+                },
+                {
+                  "at": "2026-12-09T13:47:00+09:00",
+                  "key": "notice",
+                  "attempt": 1,
+                  "text": "注記あり ocr_custom_prompt_sample.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します。",
+                  "rejected": "製品定数 CUSTOM_PROMPT_FILE=ocr_custom_prompt.md と不一致のため、ダイアログを開いたまま読み直しを依頼"
+                },
+                {
+                  "at": "2026-12-09T13:50:20+09:00",
+                  "key": "notice",
+                  "attempt": 2,
+                  "text": "ocr_custom_prompt.md と連動中、開いたままです",
+                  "rejected": null
+                }
+              ],
+              "verify_after": {
+                "ok": false,
+                "distribution_changed": [],
+                "missing_dirs": [],
+                "extra_dirs": [],
+                "undeclared": [
+                  "pagefolio_settings.json"
+                ],
+                "overlay_changed": [],
+                "locked_unverified": [],
+                "tree_sha256": "87119a92ddd72dddb49a11224c719ed73017cb8650e527bd2e8b2b3705337d95",
+                "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+              },
+              "stop": [
+                {
+                  "pid": 10960,
+                  "result": "closed"
+                }
+              ],
+              "raw_copy_manifest": "06-05-evidence/X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/copies.json"
+            }
+          ]
         },
         {
           "subrow": "sample-ocr-actual-read@production-exe",
@@ -13889,85 +13943,106 @@
           "entry": "production-exe",
           "condition": "about-version-match",
           "evidence_kind": "production-exe",
-          "status": "pass",
+          "status": "not-run",
           "preparation": {
-            "status": "prepared",
-            "run_id": "59d6b4bb287b43539b0452bd8f73e809",
-            "note": "世代5隔離copy（prepare で EXE・tree・report・版を台帳 target と照合）。overlay なし。区分C手順の初回試行。"
+            "status": "not-prepared",
+            "note": "世代5。初回試行 59d6b4bb は設定不存在の事前宣言漏れで不採用（attempts 参照）。設定不存在を宣言した新 run で再実施。"
           },
           "required_observations": [
             "about_version_text",
             "matches_folder_and_report",
             "title_unchanged"
           ],
-          "observations": {
-            "about_version_text": {
-              "value": "v1.10.2",
-              "basis": "利用者の直接回答（読み直し後）「v1.10.2」。直前の回答「v0.10.2」は不一致として原文保持。画像原本・Computer Use 観察なし。"
-            },
-            "matches_folder_and_report": {
-              "value": true,
-              "basis": "version-check.json: folder_name=PageFolio-v1.10.2 / report_version=v1.10.2 / app_version=v1.10.2 が About 回答 v1.10.2 と一致"
-            },
-            "title_unchanged": {
-              "value": true,
-              "basis": "inspect で primary PID 24288 の可視 TkTopLevel HWND 17893866 のタイトル \"PageFolio\"。利用者回答「タイトル:Pagefolio」（大小文字の表記差のみ）"
-            }
-          },
-          "answer": "X06 about-version-match production-exe：タイトル:Pagefolio/About:Pagefolioについて → v0.10.2 → 読み直し v1.10.2（採用承認: 採用）",
-          "raw_inputs": [
-            {
-              "at": "2026-12-09T13:37:00+09:00",
-              "key": "title_and_about",
-              "attempt": 1,
-              "text": "タイトル:Pagefolio/About:Pagefolioについて",
-              "rejected": "About はダイアログ見出しで版文字列ではないため、版の行を読み直すよう依頼"
-            },
-            {
-              "at": "2026-12-09T13:38:00+09:00",
-              "key": "about_version_text",
-              "attempt": 1,
-              "text": "v0.10.2",
-              "rejected": "照合元3値 v1.10.2 と先頭1文字が不一致。読み違いか表示差か未確定のため、拡大して読み直すよう依頼（誘導の値は示していない）"
-            },
-            {
-              "at": "2026-12-09T13:38:40+09:00",
-              "key": "about_version_text",
-              "attempt": 2,
-              "text": "v1.10.2",
-              "rejected": null
-            },
-            {
-              "at": "2026-12-09T13:40:30+09:00",
-              "key": "adoption",
-              "attempt": 1,
-              "text": "採用",
-              "rejected": null,
-              "role": "adoption-approval"
-            }
-          ],
-          "run_id": "59d6b4bb287b43539b0452bd8f73e809",
-          "observed_at": "2026-12-09T04:38:40+00:00",
-          "environment": {
-            "os": "Windows-11-10.0.26300",
-            "observer_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
-            "observer_tk": "9.0",
-            "exe_embedded_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
-            "elevated": false,
-            "session_id": 1
-          },
-          "binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
-          "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
+          "observations": {},
+          "answer": "",
+          "raw_inputs": [],
+          "run_id": "",
+          "observed_at": "",
+          "environment": {},
+          "binary_sha256": "",
+          "input_manifest_sha256": "",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
           "release_requirement": "required",
-          "observation_basis": {
-            "answer_file": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z.json",
-            "answer_file_sha256": "101982fdb0ddff8fa3e391741e395a9ab736ef2921d459b27607f4ff882cee7e",
-            "raw_copy_manifest": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z-raw/copies.json",
-            "section_c_observations_sha256": "587f2623081107738b1f742c267f1f187493c1bf9f5e5f61d8eb8dc158cd55a7",
-            "limitations": "Computer Use 観察なし・画面画像なし。版文字列は利用者の直接回答のみ（2回目に不一致回答あり）。"
-          }
+          "attempts": [
+            {
+              "status": "not-run",
+              "reason": "終了時に製品が作成した pagefolio_settings.json を起動前に不存在宣言しておらず、停止後 verify_copy が undeclared=[pagefolio_settings.json] で ok=false。配布物の変更はなし。画面観測は一致したが、W01 の前例に従い保護監査不成立として採用しない（2026-12-09 に一度 pass 採用したが、停止後照合の未実施が判明し利用者判断で撤回）。設定不存在を事前宣言した新 run で再実施。",
+              "session_file": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z.json",
+              "session_sha256": "101982fdb0ddff8fa3e391741e395a9ab736ef2921d459b27607f4ff882cee7e",
+              "run_id": "59d6b4bb287b43539b0452bd8f73e809",
+              "observed_at": "2026-12-09T04:38:40+00:00",
+              "answer": "X06 about-version-match production-exe：タイトル:Pagefolio/About:Pagefolioについて → v0.10.2 → 読み直し v1.10.2（採用承認: 採用）",
+              "raw_inputs": [
+                {
+                  "at": "2026-12-09T13:37:00+09:00",
+                  "key": "title_and_about",
+                  "attempt": 1,
+                  "text": "タイトル:Pagefolio/About:Pagefolioについて",
+                  "rejected": "About はダイアログ見出しで版文字列ではないため、版の行を読み直すよう依頼"
+                },
+                {
+                  "at": "2026-12-09T13:38:00+09:00",
+                  "key": "about_version_text",
+                  "attempt": 1,
+                  "text": "v0.10.2",
+                  "rejected": "照合元3値 v1.10.2 と先頭1文字が不一致。読み違いか表示差か未確定のため、拡大して読み直すよう依頼（誘導の値は示していない）"
+                },
+                {
+                  "at": "2026-12-09T13:38:40+09:00",
+                  "key": "about_version_text",
+                  "attempt": 2,
+                  "text": "v1.10.2",
+                  "rejected": null
+                },
+                {
+                  "at": "2026-12-09T13:40:30+09:00",
+                  "key": "adoption",
+                  "attempt": 1,
+                  "text": "採用",
+                  "rejected": null,
+                  "role": "adoption-approval"
+                }
+              ],
+              "observations_at_attempt": {
+                "about_version_text": {
+                  "value": "v1.10.2",
+                  "basis": "利用者の直接回答（読み直し後）「v1.10.2」。直前の回答「v0.10.2」は不一致として原文保持。画像原本・Computer Use 観察なし。"
+                },
+                "matches_folder_and_report": {
+                  "value": true,
+                  "basis": "version-check.json: folder_name=PageFolio-v1.10.2 / report_version=v1.10.2 / app_version=v1.10.2 が About 回答 v1.10.2 と一致"
+                },
+                "title_unchanged": {
+                  "value": true,
+                  "basis": "inspect で primary PID 24288 の可視 TkTopLevel HWND 17893866 のタイトル \"PageFolio\"。利用者回答「タイトル:Pagefolio」（大小文字の表記差のみ）"
+                }
+              },
+              "verify_after": {
+                "ok": false,
+                "distribution_changed": [],
+                "missing_dirs": [],
+                "extra_dirs": [],
+                "undeclared": [
+                  "pagefolio_settings.json"
+                ],
+                "overlay_changed": [],
+                "locked_unverified": [],
+                "tree_sha256": "d2c7c741d8de9419fd7941b237bb66ba5b17aaf3807e980e10c9bf00c219e6bf",
+                "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+              },
+              "verify_after_file": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/verify-after-stop.json",
+              "verify_after_sha256": "a764c7ccff38c8203654a50f356f81124d9b3075260da1fd5d1819dbf6d9e5fb",
+              "stop": [
+                {
+                  "pid": 24288,
+                  "result": "closed"
+                }
+              ],
+              "raw_copy_manifest": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z-raw/copies.json",
+              "superseded_adoption_commit": "5a9d898"
+            }
+          ]
         }
       ]
     },
@@ -22770,7 +22845,7 @@
     }
   ],
   "generation": 5,
-  "updated_at": "2026-12-09T04:42:07.795Z",
+  "updated_at": "2026-12-09T04:53:49.092Z",
   "release_scope": {
     "path": ".planning/phases/06-release-validation/06-RELEASE-SCOPE.json",
     "sha256": "85c15942e7cc55c386c9a4dc4bbe55c625cd337723d383e4f68dd72b308e8559",

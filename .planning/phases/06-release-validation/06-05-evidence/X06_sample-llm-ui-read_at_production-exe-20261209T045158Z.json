@@ -1,0 +1,119 @@
+{
+  "card": "X06/sample-llm-ui-read@production-exe",
+  "run_id": "f2361f069e084d0cb6c0ce2c5b260bc8",
+  "provenance": "利用者が Claude Code セッションへ直接返信した原文。observed_at は返信受領時刻の概算。",
+  "answers": [
+    {
+      "at": "2026-12-09T13:47:00+09:00",
+      "key": "loaded_text_head",
+      "attempt": 1,
+      "text": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-09T13:47:00+09:00",
+      "key": "notice",
+      "attempt": 1,
+      "text": "注記あり ocr_custom_prompt_sample.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します。",
+      "rejected": "製品定数 CUSTOM_PROMPT_FILE=ocr_custom_prompt.md と不一致のため、ダイアログを開いたまま読み直しを依頼"
+    },
+    {
+      "at": "2026-12-09T13:50:20+09:00",
+      "key": "notice",
+      "attempt": 2,
+      "text": "ocr_custom_prompt.md と連動中、開いたままです",
+      "rejected": null
+    }
+  ],
+  "machine": {
+    "sample_before_after": "evidence/sample-before.json, evidence/sample-after.json（サンプル・コピーとも 03ec2d06… で不変）",
+    "printwindow": "evidence/printwindow-llm-dialog.png（先頭文と注記 ocr_custom_prompt.md と連動中 を表示）",
+    "screen_grab_note": "screen-llm-dialog-*.png は前面ターミナルの重なりで不成立、参考保持"
+  },
+  "verify_after_stop": {
+    "ok": false,
+    "distribution_changed": [],
+    "missing_dirs": [],
+    "extra_dirs": [],
+    "undeclared": [
+      "pagefolio_settings.json"
+    ],
+    "overlay_changed": [],
+    "locked_unverified": [],
+    "tree_sha256": "87119a92ddd72dddb49a11224c719ed73017cb8650e527bd2e8b2b3705337d95",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+  },
+  "disposition": "不採用（設定不存在の事前宣言漏れ）",
+  "raw_copies": [
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\manifest.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/manifest.json",
+      "sha256": "b9624b959f8fc5729cbeeedf25d7667587ed7a203e3a0e325ba5b584539dac17"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\inspect-001.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/inspect-001.json",
+      "sha256": "461ab7af44267e8410ca29fc34c179eddc7854ee6e6f40fd708c35493adac3c9"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\inspect-002.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/inspect-002.json",
+      "sha256": "0c9b71002f1b704b9980783e2836d7176209ca7b46ee75cb13fd5d5902d92bad"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\printwindow-llm-dialog.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/printwindow-llm-dialog.json",
+      "sha256": "f1f30dc65fa1f2aa2b360f3b0254ac6956b9209ea07010abb0552eafe163d5f9"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\printwindow-llm-dialog.png",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/printwindow-llm-dialog.png",
+      "sha256": "e7185af087c8568755547ec7af7a5b35fb187169526420fe28a1f93fd3be9db0"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\sample-after.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/sample-after.json",
+      "sha256": "a3357533c8f457782e634ea05331e622747120b1ab0f69bbbbc3d4392ddb3743"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\sample-before.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/sample-before.json",
+      "sha256": "fda40b80abc8814f5727c12f1ddb9059d1b656566a7d02edd6b8db4876a394b7"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\screen-llm-dialog-0.png",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/screen-llm-dialog-0.png",
+      "sha256": "8354cb897d31821db016a80bd6035f879168052198fa6e7742f4b80e1c1ce2bb"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\screen-llm-dialog-1.png",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/screen-llm-dialog-1.png",
+      "sha256": "f4a214e19f03bd7fa5f83b783c5ea78c3294cffe77928a799bcaba0e9cd0e7e4"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\screen-llm-dialog-2.png",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/screen-llm-dialog-2.png",
+      "sha256": "039521c3b89311d28146eee262a78abc7c9c5bc1bfc0f327d8f071e9824b4931"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\screen-llm-dialog.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/screen-llm-dialog.json",
+      "sha256": "b391541f982ff560f536fb4a6462360b3444b971e5159cb57c614fdd38735a45"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\section-c-inspect.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/section-c-inspect.json",
+      "sha256": "73a3d878a3d6588810ddf4cf3d9f319f004c25718ea85f9d4fa410bffdd9fb46"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\section-c-stop.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/section-c-stop.json",
+      "sha256": "558b77f834df8f61c3c1483113b39b017f3c0b41c8369c9fb547310c8ee73ab9"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f2361f069e084d0cb6c0ce2c5b260bc8\\evidence\\verify-after-stop.json",
+      "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/evidence/verify-after-stop.json",
+      "sha256": "0c9b2664f2ee714f4cbf8b0fee5069163df733aed9863b78cce36c6b97d9b55c"
+    }
+  ]
+}

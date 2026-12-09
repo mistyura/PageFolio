@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-09T04:53:48.650Z",
+  "run_id": "59d6b4bb287b43539b0452bd8f73e809",
+  "verify_after_stop": {
+    "ok": false,
+    "distribution_changed": [],
+    "missing_dirs": [],
+    "extra_dirs": [],
+    "undeclared": [
+      "pagefolio_settings.json"
+    ],
+    "overlay_changed": [],
+    "locked_unverified": [],
+    "tree_sha256": "d2c7c741d8de9419fd7941b237bb66ba5b17aaf3807e980e10c9bf00c219e6bf",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+  }
+}

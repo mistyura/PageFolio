@@ -10,7 +10,7 @@
 2. シェル実行ツールで作業ツリー直下から下の準備コマンドを実行する。カードの `@production-exe` を外し、`/` を `.` に変えた文字列を `--case` にする。既存 CLI が全ファイルと report を照合し、既定の `.planning/tmp/release-uat-<ID>` にコピーする。
 3. 付表の設定障害が必要なら、別のシェル実行セッションで `fault` を起動する。出力を run の `evidence/fault.json` に保存し、`established` と probe の結果を読んでから `start` へ進む。保持プロセスは採取の終わりまで維持する。X02 の破損用 JSON など、宣言済み overlay としてのみ変更する。
 4. `start` の結果で一次プロセスの PID・生成時刻・EXE パスを確認する。通知の初期表示を測る X01〜X03 は、起動前から独立した観測を準備する。CLI の安定待ちと画面の取得には遅延がある。
-5. 操作直前と直後を記録し、終了後は run の `inspect`・`stop` の出力、設定やサンプルの前後ハッシュ、必要な probe を保存する。通常終了自体を評価する行は終了を観測してから回収する。障害保持を解くときは所有 run の `release-fault.flag` を使う。元の配布ツリーと設定・プロンプトの不変を確認する。
+5. 製品は終了時に `pagefolio_settings.json` を作成する。設定障害を使わない行でも、起動前に `declare_overlay(run, {"pagefolio_settings.json": None}, ...)` で不存在を宣言しておく（未宣言だと停止後の照合が `undeclared` で不成立になり、W01 の前例どおり採用できない。2026-12-09 の X06 初回2件で発生）。操作直前と直後を記録し、終了後は run の `inspect`・`stop` の出力、設定やサンプルの前後ハッシュ、必要な probe を保存する。通常終了自体を評価する行は終了を観測してから回収する。障害保持を解くときは所有 run の `release-fault.flag` を使う。元の配布ツリーと設定・プロンプトの不変を確認する。**採用判断の前に、停止後の `verify_copy` が `ok: true` であることを必ず確認する。**
 
 ```powershell
 $uat = 'tests/release_uat_support.py'
@@ -62,6 +62,7 @@ from release_uat_support import declare_overlay, load_run
 run = Path(sys.argv[1])
 copy = Path(load_run(run)["copy"])
 declare_overlay(run, {
+    "pagefolio_settings.json": None,
     "ocr_custom_prompt.md": (copy / "ocr_custom_prompt_sample.md").read_bytes(),
     "ocr_summary_prompt.md": (copy / "ocr_summary_prompt_sample.md").read_bytes(),
 }, "X06 で使う同梱サンプルの個別コピー")

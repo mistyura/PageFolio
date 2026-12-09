@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "distribution_changed": [],
+  "missing_dirs": [],
+  "extra_dirs": [],
+  "undeclared": [
+    "pagefolio_settings.json"
+  ],
+  "overlay_changed": [],
+  "locked_unverified": [],
+  "tree_sha256": "87119a92ddd72dddb49a11224c719ed73017cb8650e527bd2e8b2b3705337d95",
+  "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+}

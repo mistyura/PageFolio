@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-09T04:50:29.049342+00:00",
+  "pid": 10960,
+  "windows": [
+    {
+      "hwnd": 15011684,
+      "title": "LLM 設定",
+      "rect": [
+        870,
+        516,
+        1704,
+        1643
+      ],
+      "file": "screen-llm-dialog-0.png",
+      "sha256": "8354cb897d31821db016a80bd6035f879168052198fa6e7742f4b80e1c1ce2bb"
+    },
+    {
+      "hwnd": 4459966,
+      "title": "設定",
+      "rect": [
+        918,
+        639,
+        1632,
+        1427
+      ],
+      "file": "screen-llm-dialog-1.png",
+      "sha256": "f4a214e19f03bd7fa5f83b783c5ea78c3294cffe77928a799bcaba0e9cd0e7e4"
+    },
+    {
+      "hwnd": 3150076,
+      "title": "PageFolio",
+      "rect": [
+        351,
+        342,
+        2175,
+        1601
+      ],
+      "file": "screen-llm-dialog-2.png",
+      "sha256": "039521c3b89311d28146eee262a78abc7c9c5bc1bfc0f327d8f071e9824b4931"
+    }
+  ],
+  "note": "利用者がLLM設定ダイアログを開いたまま待機中に、所有PIDの可視ウィンドウ矩形を画面から取得。重なった他ウィンドウが写る可能性あり。"
+}
