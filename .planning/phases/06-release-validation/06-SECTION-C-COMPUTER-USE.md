@@ -178,3 +178,40 @@ node $recorder --row $card --run $run --write
 ```
 
 この recorder は `evidence/section-c-observations.json` に観察原文、機械原本の SHA-256、未観察の項目を保存する。1 runにつき1回だけ書ける。復元に備え、補助記録と、その参照先の原本・入力ファイル・manifest を同じ試行として保全する。正式採用は本人回答と該当行の機械観測を別途照合し、採用対象が確定してから台帳の監査を行う。
+
+## 補助スクリプト（2026-12-09 追加）
+
+Computer Use が使えない環境で、X01・X06 の採取に使った補助です。
+
+| ファイル | 用途 |
+|----------|------|
+| [06-section-c-printwindow.py](06-section-c-printwindow.py) | 所有 PID の可視ウィンドウを PrintWindow で画像として取得し、`evidence/<prefix>-<n>.png` と `<prefix>.json`（SHA-256 付き）を保存する。前面の重なりの影響を受けない。recorder の機械観察の artifact には `<prefix>.json` を指定する |
+| [06-section-c-settings-watch.py](06-section-c-settings-watch.py) | 起動前から別のシェル実行で動かし、設定ファイルと `.tmp` の有無の変化を 100ms 間隔で `evidence/settings-watch.jsonl` に記録する。回収後に `<run>/watch-stop.flag` で止める |
+| [06-section-c-adopt.cjs](06-section-c-adopt.cjs) | 利用者の採用承認を受けて、1 行を台帳へ pass として記録する。原本を `06-05-evidence/` へ写し、ハッシュ一覧と回答記録を作ってから台帳を更新する。dry-run を先に行う。spec の例は [06-section-c-specs/X01_missing.json](06-section-c-specs/X01_missing.json) |
+
+一回限りの台帳操作に使ったスクリプトは [06-section-c-oneoff/](06-section-c-oneoff/README.md) に来歴として残す。
+
+### 1 行の流れ
+
+1. `prepare` → 台帳 target と照合 → `declare_overlay` で設定不存在（障害行は `fault` がこれを行う）や必要なファイルを宣言する。
+2. 必要なら `fault` と `06-section-c-settings-watch.py` をそれぞれ別のシェル実行で起動しておく。
+3. `start` → 利用者に操作と回答を依頼し、表示中に `06-section-c-printwindow.py` で画像を取得する。
+4. `inspect` → `stop` → `release-fault.flag`・`watch-stop.flag` で保持を解放する。
+5. 停止後の照合を `evidence/verify-after-stop.json` に保存し、`ok: true` を確認する。
+
+   ```powershell
+   $verify = @'
+   import sys, json
+   sys.path.insert(0, "tests")
+   from pathlib import Path
+   from release_uat_support import verify_copy, load_run
+   run = Path(sys.argv[1])
+   result = verify_copy(load_run(run))
+   (run / "evidence" / "verify-after-stop.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+   print(json.dumps(result, ensure_ascii=False))
+   '@
+   & .venv/Scripts/python.exe -c $verify $run
+   ```
+
+6. `evidence/section-c-input.json` を書き、`06-section-c-record.cjs` を dry-run してから `--write` する。
+7. 利用者に採用可否を確認し、承認後に spec を作って `06-section-c-adopt.cjs` を dry-run してから `--write` する。その後 `audit --allow-pending` を実行する。

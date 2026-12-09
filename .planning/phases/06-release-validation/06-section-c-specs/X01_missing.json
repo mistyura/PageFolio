@@ -1,0 +1,20 @@
+{
+  "card": "X01/missing@production-exe",
+  "runId": "9b7da59a952842db802bfbed3cb62844",
+  "pid": 33788,
+  "stamp": "20261209T050648Z",
+  "observedAt": "2026-12-09T05:06:30+00:00",
+  "requiredFiles": ["evidence/settings-watch.jsonl", "evidence/fault.json", "evidence/printwindow-stable-0.png", "evidence/settings-after-exit.json.txt"],
+  "answers": [
+    {"at": "2026-12-09T14:06:30+09:00", "key": "no_warning_and_default", "attempt": 1, "text": "1.出ていない/2.通常の初期状態", "rejected": null},
+    {"at": "2026-12-09T14:08:30+09:00", "key": "adoption", "attempt": 1, "text": "採用", "rejected": null, "role": "adoption-approval"}
+  ],
+  "observations": {
+    "settings_absent_until_stable": {"value": true, "basis": "fault --kind missing established=true。独立監視(100ms)で起動前05:05:18.525Zから停止要求05:06:47.806Zまで settings/tmp とも不存在（起動05:05:31.061Z、本体可視05:05:50.079Z を含む）"},
+    "no_warning_shown": {"value": true, "basis": "利用者回答「1.出ていない」。PrintWindow画像 printwindow-stable-0.png で可視ウィンドウは本体1枚、警告表示なし"},
+    "default_launch": {"value": true, "basis": "利用者回答「2.通常の初期状態」。終了時に作成された設定内容が既定値（theme=dark, font_size=12, lang=ja ほか）"},
+    "exit_creation_not_failure": {"value": true, "basis": "通常close経路のstop要求05:06:47.806Z後の05:06:48.109Zに初回作成。不存在宣言済みoverlayの変化として停止後 verify_copy ok=true"}
+  },
+  "note": "世代5隔離copy。fault --kind missing（設定不存在の overlay 宣言を含む）を外部保持し、独立監視で設定の有無を記録。PrintWindow で起動後画面を取得。",
+  "adoptionNote": "独立監視・本人回答・PrintWindow画像・停止後 verify_copy ok=true を提示した上で利用者が「採用」を選択。"
+}
