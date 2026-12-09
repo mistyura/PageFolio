@@ -1,0 +1,62 @@
+[
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\manifest.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/manifest.json",
+    "sha256": "2637e8442227fd678ffa97103e7c29d2f7f3a6dabc75d895bfc978785b38dce0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\inspect-001.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/inspect-001.json",
+    "sha256": "5e6bfc756042a54ca5d993c7615e43948c3661e6b5481a101d99558f4be169b4"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\inspect-002.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/inspect-002.json",
+    "sha256": "80a43c3d4a0268b7c1f8fc139c3d89693d0b815a2e2664f9ff8256804556f1a1"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\printwindow-about-0.png",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/printwindow-about-0.png",
+    "sha256": "1d3e910f1de9247d6e3e5e8c78fd3034d15689ecf341791e516a0ac45f61db89"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\printwindow-about-1.png",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/printwindow-about-1.png",
+    "sha256": "64c0a31e466b33e04f7779868dd58543f9d731d6a1f93fe3a6e7e473ad889eb8"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\printwindow-about.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/printwindow-about.json",
+    "sha256": "5dcbe3a21ea9a683107c89fcc49405db07dcaa1444a266200af153d23223b14d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\section-c-input.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/section-c-input.json",
+    "sha256": "09d4d504c202c873b8f3b18fd607484cfb8d2d185061d071512347bd6cdb3ae4"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\section-c-inspect.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/section-c-inspect.json",
+    "sha256": "8b5a7fecf1e2e5001df7353c1856ff2ffe41faec5bb4482ef21230150df2fbf2"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\section-c-observations.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/section-c-observations.json",
+    "sha256": "3ce0c4020b20db12b1f8f66e3931ac2226d7748c00affbd05d606f15c6f84dc0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\section-c-stop.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/section-c-stop.json",
+    "sha256": "458441907c171d40b8eb7a329f764823ac1b7cc218bceffb3d2fdbef53bfad5c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\verify-after-stop.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/verify-after-stop.json",
+    "sha256": "1283d0f5e2bcc75658fb1ab8abf8d4f7021d004483a935b2ee886a30d746e56b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-bd97e22d98b947d5a99fb30c128effc4\\evidence\\version-check.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T045711Z-raw/evidence/version-check.json",
+    "sha256": "6979c451b4db8e229f14b704f8827b3fdf6adca18290ac2f71adeb40edbbc7d9"
+  }
+]

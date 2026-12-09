@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-09T04:57:11.341111+00:00",
+  "pid": 3276,
+  "method": "PrintWindow(PW_RENDERFULLCONTENT)",
+  "windows": [
+    {
+      "hwnd": 8913066,
+      "title": "PageFolio について",
+      "rect": [
+        954,
+        732,
+        1518,
+        1244
+      ],
+      "printwindow_ok": 1,
+      "file": "printwindow-about-0.png",
+      "sha256": "1d3e910f1de9247d6e3e5e8c78fd3034d15689ecf341791e516a0ac45f61db89"
+    },
+    {
+      "hwnd": 1773770,
+      "title": "PageFolio",
+      "rect": [
+        312,
+        312,
+        2136,
+        1541
+      ],
+      "printwindow_ok": 1,
+      "file": "printwindow-about-1.png",
+      "sha256": "64c0a31e466b33e04f7779868dd58543f9d731d6a1f93fe3a6e7e473ad889eb8"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "bd97e22d98b947d5a99fb30c128effc4",
+  "card": "X06/about-version-match@production-exe",
+  "observations": [
+    {
+      "field": "about_version_text",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T13:58:00+09:00",
+      "original": "v1.10.2",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（版番号の灰色文字を読む依頼への回答）"
+    },
+    {
+      "field": "about_version_text",
+      "source": "machine",
+      "observed_at": "2026-12-09T04:57:11.341111+00:00",
+      "original": "PrintWindow 画像 printwindow-about-0.png（hash は printwindow-about.json）で About 本文の見出し PageFolio 直下に v1.10.2",
+      "artifact": "printwindow-about.json"
+    },
+    {
+      "field": "matches_folder_and_report",
+      "source": "machine",
+      "observed_at": "2026-12-09T13:54:39.8926101+09:00",
+      "original": "folder_name=PageFolio-v1.10.2 / report_version=v1.10.2 / app_version=v1.10.2 / About 表示 v1.10.2 と一致",
+      "artifact": "version-check.json"
+    },
+    {
+      "field": "title_unchanged",
+      "source": "machine",
+      "observed_at": "2026-12-09T04:57:11.341111+00:00",
+      "original": "primary PID 3276 の本体 TkTopLevel タイトル \"PageFolio\"（About 表示中も同じ）",
+      "artifact": "section-c-inspect.json"
+    },
+    {
+      "field": "title_unchanged",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T13:56:30+09:00",
+      "original": "タイトル:Pagefolio /About:Pagefolio について",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信"
+    }
+  ],
+  "notes": "Computer Use（@oai/sky）はこのランタイムで利用不可。代わりに PrintWindow(PW_RENDERFULLCONTENT) で所有 PID のウィンドウ単体を取得した。利用者の最初の回答「About:Pagefolio について」はダイアログ見出しで、版の行を読む依頼後に v1.10.2 と回答。依頼時に画像の値は提示していない。設定ファイル不存在を事前宣言し、停止後 verify_copy は ok=true。"
+}

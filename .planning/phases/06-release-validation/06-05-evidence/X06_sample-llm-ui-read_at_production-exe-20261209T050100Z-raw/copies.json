@@ -1,0 +1,72 @@
+[
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\manifest.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/manifest.json",
+    "sha256": "6d4c0d9321abe70e5a15131b6f058300208a1404ff78c67ad2975c834a303630"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\inspect-001.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/inspect-001.json",
+    "sha256": "9d46d5c588985c2b836a493f4cba2b51fe1f4e26a599d7fa602e097ca8cfafd4"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\inspect-002.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/inspect-002.json",
+    "sha256": "f127ebc695033382423555519f880bf6584b32ef6e6c2f620076ed7844799f1c"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\printwindow-llm-0.png",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/printwindow-llm-0.png",
+    "sha256": "87e0234457574e40f667e192e5dbcbc1ea3553a649827104474a8458781a0c46"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\printwindow-llm-1.png",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/printwindow-llm-1.png",
+    "sha256": "ec49797691989d19fa0ddb9a9cb711ee2112d61976fa9ad161370fe57d485ebe"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\printwindow-llm-2.png",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/printwindow-llm-2.png",
+    "sha256": "c8796e9f5c5bd2d678acc5f33b1209a7e0bf9a89704cff486431e9a609f196c0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\printwindow-llm.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/printwindow-llm.json",
+    "sha256": "346a7301e1126c05a3b2df55ba2766fa9ec02006fde38efaa7399c34d05cd5a0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\sample-after.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/sample-after.json",
+    "sha256": "64a39a6dd0d14ff26facbdc5700ecddf973c3ab225b1056d04220720721b7446"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\sample-before.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/sample-before.json",
+    "sha256": "4c92057ece045a8cc575decf53d924702a8089f4ffe4fc875d4a6725690fe288"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\section-c-input.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/section-c-input.json",
+    "sha256": "780e70f9995ee18ef4a6de3855827e63d84dbb8542fe8d7e287f280eff7e3696"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\section-c-inspect.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/section-c-inspect.json",
+    "sha256": "01bfab32f2632e9e4cba137f25fd03692caa96454c0ba6324fc76c48c4d9c9ba"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\section-c-observations.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/section-c-observations.json",
+    "sha256": "72b4aa9501114dfd214310a769a612d510caa474af5a12dc4525da3f9cd0fb4d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\section-c-stop.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/section-c-stop.json",
+    "sha256": "909fa0298c69dfcdce0f258c2dd1a3c71bf3241ec2110280eebc73c0a0354edd"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-e2462c6d6741473f8bc091172c819bb6\\evidence\\verify-after-stop.json",
+    "copy": "X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/evidence/verify-after-stop.json",
+    "sha256": "65d7aeac44adecf4f19b23b5035f3af21e99cbc5c8e5adc0a7a631b1e79a4d0f"
+  }
+]

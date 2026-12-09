@@ -13781,23 +13781,63 @@
           "entry": "production-exe",
           "condition": "sample-llm-ui-read",
           "evidence_kind": "production-exe",
-          "status": "not-run",
+          "status": "pass",
           "preparation": {
-            "status": "not-prepared",
-            "note": "世代5。初回試行 f2361f06 は設定不存在の事前宣言漏れで不採用（attempts 参照）。"
+            "status": "prepared",
+            "run_id": "e2462c6d6741473f8bc091172c819bb6",
+            "note": "世代5隔離copy。設定不存在と、同梱サンプルの ocr_custom_prompt.md への個別コピーを事前宣言。PrintWindow で LLM 設定を画像取得。初回試行 f2361f06 は attempts 参照。"
           },
           "required_observations": [
             "copied_sample_loaded",
             "loaded_text_head"
           ],
-          "observations": {},
-          "answer": "",
-          "raw_inputs": [],
-          "run_id": "",
-          "observed_at": "",
-          "environment": {},
-          "binary_sha256": "",
-          "input_manifest_sha256": "",
+          "observations": {
+            "copied_sample_loaded": {
+              "value": true,
+              "basis": "同梱 ocr_custom_prompt_sample.md を ocr_custom_prompt.md として個別コピー（hash 03ec2d06… 同一）。LLM 設定のカスタムプロンプト欄に読み込まれ、注記「ocr_custom_prompt.md と連動中」を利用者回答と PrintWindow 画像 printwindow-llm-0.png で確認。キャンセルで閉じ、サンプル・コピーとも前後 hash 不変"
+            },
+            "loaded_text_head": {
+              "value": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+              "basis": "利用者の直接回答と、コピーしたファイルの1行目（sample-before.json）・PrintWindow 画像が一致"
+            }
+          },
+          "answer": "X06 sample-llm-ui-read production-exe：画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。 → ocr_custom_prompt.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します → 2件とも採用",
+          "raw_inputs": [
+            {
+              "at": "2026-12-09T14:00:40+09:00",
+              "key": "loaded_text_head",
+              "attempt": 1,
+              "text": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-09T14:00:40+09:00",
+              "key": "notice",
+              "attempt": 1,
+              "text": "ocr_custom_prompt.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-09T14:04:00+09:00",
+              "key": "adoption",
+              "attempt": 1,
+              "text": "2件とも採用",
+              "rejected": null,
+              "role": "adoption-approval"
+            }
+          ],
+          "run_id": "e2462c6d6741473f8bc091172c819bb6",
+          "observed_at": "2026-12-09T05:01:00.163474+00:00",
+          "environment": {
+            "os": "Windows-11-10.0.26300",
+            "observer_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "observer_tk": "9.0",
+            "exe_embedded_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "elevated": false,
+            "session_id": 1
+          },
+          "binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+          "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
           "release_requirement": "required",
@@ -13854,7 +13894,22 @@
               ],
               "raw_copy_manifest": "06-05-evidence/X06_sample-llm-ui-read_at_production-exe-20261209T045158Z-raw/copies.json"
             }
-          ]
+          ],
+          "observation_basis": {
+            "answer_file": "06-05-evidence/X06_sample-llm-ui-read_at_production-exe-20261209T050100Z.json",
+            "answer_file_sha256": "e5e7909c62cc00d00564fd6445c00a439c1deaf6a13879c9303a50488869efdf",
+            "raw_copy_manifest": "06-05-evidence/X06_sample-llm-ui-read_at_production-exe-20261209T050100Z-raw/copies.json",
+            "verify_after_stop": {
+              "ok": true,
+              "undeclared": [],
+              "overlay_changed": [
+                "pagefolio_settings.json"
+              ],
+              "tree_sha256": "2a8ee5be842a234673b866ded05688fbced95ca00696ebf126fde32019ed6765"
+            },
+            "section_c_observations_sha256": "72b4aa9501114dfd214310a769a612d510caa474af5a12dc4525da3f9cd0fb4d",
+            "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像で代替。"
+          }
         },
         {
           "subrow": "sample-ocr-actual-read@production-exe",
@@ -13943,24 +13998,68 @@
           "entry": "production-exe",
           "condition": "about-version-match",
           "evidence_kind": "production-exe",
-          "status": "not-run",
+          "status": "pass",
           "preparation": {
-            "status": "not-prepared",
-            "note": "世代5。初回試行 59d6b4bb は設定不存在の事前宣言漏れで不採用（attempts 参照）。設定不存在を宣言した新 run で再実施。"
+            "status": "prepared",
+            "run_id": "bd97e22d98b947d5a99fb30c128effc4",
+            "note": "世代5隔離copy。設定不存在を事前宣言（overlay None）。PrintWindow で About を画像取得。初回試行 59d6b4bb は attempts 参照。"
           },
           "required_observations": [
             "about_version_text",
             "matches_folder_and_report",
             "title_unchanged"
           ],
-          "observations": {},
-          "answer": "",
-          "raw_inputs": [],
-          "run_id": "",
-          "observed_at": "",
-          "environment": {},
-          "binary_sha256": "",
-          "input_manifest_sha256": "",
+          "observations": {
+            "about_version_text": {
+              "value": "v1.10.2",
+              "basis": "利用者の直接回答「v1.10.2」と PrintWindow 画像 printwindow-about-0.png（About 本文の見出し直下に v1.10.2）が一致"
+            },
+            "matches_folder_and_report": {
+              "value": true,
+              "basis": "version-check.json: folder_name=PageFolio-v1.10.2 / report_version=v1.10.2 / app_version=v1.10.2 が About 表示 v1.10.2 と一致"
+            },
+            "title_unchanged": {
+              "value": true,
+              "basis": "inspect で primary PID 3276 の本体 TkTopLevel タイトル \"PageFolio\"（About 表示中も同じ）。利用者回答「タイトル:Pagefolio」（大小文字の表記差のみ）"
+            }
+          },
+          "answer": "X06 about-version-match production-exe：タイトル:Pagefolio /About:Pagefolio について → v1.10.2 → 2件とも採用",
+          "raw_inputs": [
+            {
+              "at": "2026-12-09T13:56:30+09:00",
+              "key": "title_and_about",
+              "attempt": 1,
+              "text": "タイトル:Pagefolio /About:Pagefolio について",
+              "rejected": "About はダイアログ見出しで版文字列ではないため、本文の版の行（見出し直下の灰色文字）を読むよう依頼。画像の値は提示していない"
+            },
+            {
+              "at": "2026-12-09T13:58:00+09:00",
+              "key": "about_version_text",
+              "attempt": 1,
+              "text": "v1.10.2",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-09T14:04:00+09:00",
+              "key": "adoption",
+              "attempt": 1,
+              "text": "2件とも採用",
+              "rejected": null,
+              "role": "adoption-approval"
+            }
+          ],
+          "run_id": "bd97e22d98b947d5a99fb30c128effc4",
+          "observed_at": "2026-12-09T04:58:00+00:00",
+          "environment": {
+            "os": "Windows-11-10.0.26300",
+            "observer_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "observer_tk": "9.0",
+            "exe_embedded_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "elevated": false,
+            "session_id": 1
+          },
+          "binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+          "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
           "release_requirement": "required",
@@ -14042,7 +14141,22 @@
               "raw_copy_manifest": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z-raw/copies.json",
               "superseded_adoption_commit": "5a9d898"
             }
-          ]
+          ],
+          "observation_basis": {
+            "answer_file": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T045711Z.json",
+            "answer_file_sha256": "b10e850b892991142bccf81bfa3e35acb25441fccb4866145ef7b1456e86c49a",
+            "raw_copy_manifest": "06-05-evidence/X06_about-version-match_at_production-exe-20261209T045711Z-raw/copies.json",
+            "verify_after_stop": {
+              "ok": true,
+              "undeclared": [],
+              "overlay_changed": [
+                "pagefolio_settings.json"
+              ],
+              "tree_sha256": "1b43561dda09c4a0069820e3952918128b7e8ec932d0375c7bd956df2cf3797a"
+            },
+            "section_c_observations_sha256": "3ce0c4020b20db12b1f8f66e3931ac2226d7748c00affbd05d606f15c6f84dc0",
+            "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像で代替。"
+          }
         }
       ]
     },
@@ -22845,7 +22959,7 @@
     }
   ],
   "generation": 5,
-  "updated_at": "2026-12-09T04:53:49.092Z",
+  "updated_at": "2026-12-09T05:03:18.785Z",
   "release_scope": {
     "path": ".planning/phases/06-release-validation/06-RELEASE-SCOPE.json",
     "sha256": "85c15942e7cc55c386c9a4dc4bbe55c625cd337723d383e4f68dd72b308e8559",

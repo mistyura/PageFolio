@@ -1,0 +1,35 @@
+{
+  "run_id": "e2462c6d6741473f8bc091172c819bb6",
+  "card": "X06/sample-llm-ui-read@production-exe",
+  "observations": [
+    {
+      "field": "copied_sample_loaded",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:00:40+09:00",
+      "original": "ocr_custom_prompt.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（注記の文言）"
+    },
+    {
+      "field": "copied_sample_loaded",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:01:00.163474+00:00",
+      "original": "PrintWindow 画像 printwindow-llm-0.png（hash は printwindow-llm.json）で LLM 設定のカスタムプロンプト欄にサンプル先頭文、注記 ocr_custom_prompt.md と連動中。サンプルとコピーの hash は前後とも 03ec2d06… で同一",
+      "artifact": "printwindow-llm.json"
+    },
+    {
+      "field": "loaded_text_head",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:00:40+09:00",
+      "original": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（1行目）"
+    },
+    {
+      "field": "loaded_text_head",
+      "source": "machine",
+      "observed_at": "2026-12-09T13:58:37.3048036+09:00",
+      "original": "コピーした ocr_custom_prompt.md の1行目: 画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+      "artifact": "sample-before.json"
+    }
+  ],
+  "notes": "Computer Use は利用不可のため PrintWindow で所有 PID のウィンドウ単体を取得。設定ファイル不存在とサンプルの個別コピーを事前宣言し、停止後 verify_copy は ok=true（verify-after-stop.json）。サンプル前後 hash は sample-after.json。キャンセルで閉じ、適用はしていない。"
+}

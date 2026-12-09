@@ -1,0 +1,57 @@
+{
+  "schema": "pagefolio-section-c-supplemental-v1",
+  "run_id": "e2462c6d6741473f8bc091172c819bb6",
+  "card": "X06/sample-llm-ui-read@production-exe",
+  "target": {
+    "version": "v1.10.2",
+    "role": "final-release-candidate",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+    "tree_sha256": "b1e55ca6efa3a7bafb4dec9ea9fa2c715dfca6f538ba906632058f912f575d85",
+    "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
+    "final_run_id": "c04825cf60054565970f9a6a997523d3",
+    "final_dir": "C:\\Users\\shdwf\\AppData\\Local\\Temp\\pf06_final_3f96a37a7cef4ee1ab3a1c1b2f2c435f\\out\\PageFolio-v1.10.2"
+  },
+  "source_sha256": {
+    "manual": "d413e95634254f3f1edf0fadd6dbafc16f4a59d960d1156df20d8eb34347d7c3",
+    "manifest": "6d4c0d9321abe70e5a15131b6f058300208a1404ff78c67ad2975c834a303630",
+    "input": "780e70f9995ee18ef4a6de3855827e63d84dbb8542fe8d7e287f280eff7e3696"
+  },
+  "observations": [
+    {
+      "field": "copied_sample_loaded",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:00:40+09:00",
+      "original": "ocr_custom_prompt.mdと連動中 - 適用時にこの欄の内容をファイルへ保存します",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（注記の文言）"
+    },
+    {
+      "field": "copied_sample_loaded",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:01:00.163474+00:00",
+      "original": "PrintWindow 画像 printwindow-llm-0.png（hash は printwindow-llm.json）で LLM 設定のカスタムプロンプト欄にサンプル先頭文、注記 ocr_custom_prompt.md と連動中。サンプルとコピーの hash は前後とも 03ec2d06… で同一",
+      "artifact": {
+        "file": "printwindow-llm.json",
+        "sha256": "346a7301e1126c05a3b2df55ba2766fa9ec02006fde38efaa7399c34d05cd5a0"
+      }
+    },
+    {
+      "field": "loaded_text_head",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:00:40+09:00",
+      "original": "画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（1行目）"
+    },
+    {
+      "field": "loaded_text_head",
+      "source": "machine",
+      "observed_at": "2026-12-09T13:58:37.3048036+09:00",
+      "original": "コピーした ocr_custom_prompt.md の1行目: 画像から読み取れるすべてのテキストを、欠落させることなく正確に文字起こししてください。",
+      "artifact": {
+        "file": "sample-before.json",
+        "sha256": "4c92057ece045a8cc575decf53d924702a8089f4ffe4fc875d4a6725690fe288"
+      }
+    }
+  ],
+  "fields_without_observation": [],
+  "notes": "Computer Use は利用不可のため PrintWindow で所有 PID のウィンドウ単体を取得。設定ファイル不存在とサンプルの個別コピーを事前宣言し、停止後 verify_copy は ok=true（verify-after-stop.json）。サンプル前後 hash は sample-after.json。キャンセルで閉じ、適用はしていない。"
+}
