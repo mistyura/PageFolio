@@ -1,0 +1,42 @@
+[
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\manifest.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/manifest.json",
+    "sha256": "19e2d7b9debdd83f82542cbdb45b6c07f09c02e88bfcd082b185fd61bcf4019b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\inspect-001.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/inspect-001.json",
+    "sha256": "6cc858aab5e903c06e4e4f0aea8ec04dee1dc8d781555719468e496a54a1785b"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\inspect-002.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/inspect-002.json",
+    "sha256": "b8af1bd15f8b6720ade8e8ced52436ff69c655bd08834dc54f82b4eeba97b8bd"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-input.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-input.json",
+    "sha256": "fbf2a0f2c9ddbfe4eda975540cf78873daeec339e0784e98ed4cca1f0b776010"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-inspect.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-inspect.json",
+    "sha256": "67db35a56a0825a2ab4c540fb1b64e68154a6a1ce79c00bdcf54788b73568a80"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-observations.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-observations.json",
+    "sha256": "587f2623081107738b1f742c267f1f187493c1bf9f5e5f61d8eb8dc158cd55a7"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-stop.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-stop.json",
+    "sha256": "dfa16c547f8899ba7208137e5d364f7d4cf261beed930508a72bc817832920c8"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\version-check.json",
+    "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/version-check.json",
+    "sha256": "be954b4a2253b1d52656517a99a079bce0aea4fec07936ef642aea947773acd2"
+  }
+]

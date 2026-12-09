@@ -5,11 +5,11 @@ milestone_name: 多重起動防止・起動操作の改善
 current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
-status: 休止。43件合格・65件未実施・対象外2件、出荷保留。
-stopped_at: 2026-12-09 通知試験2件の失敗を試験側修正で解消（ba4f221）。単一全件2493 passed。Phase06保留差分をコミット済み。次はW12c端末予行またはX06/Aboutの採取（利用者操作待ち）。
-last_updated: "2026-12-09T04:30:14.797Z"
+status: 区分C X06/about-version-match 合格採用。44件合格・64件未実施・対象外2件、出荷保留。
+stopped_at: 2026-12-09 X06/about-version-match を隔離run 59d6b4bb で採取し利用者承認で採用（2回目回答v0.10.2の不一致を原文保持）。次は区分Cの残り19件（X01〜X06）またはW12c端末予行（利用者操作待ち）。
+last_updated: "2026-12-09T04:42:41.349Z"
 last_activity: 2026-12-09
-last_activity_desc: 通知重複抑止2試験の負荷時失敗を試験側同期で修正し、コミット保留を解除。
+last_activity_desc: 区分C初回のX06/about-version-matchを実機採取し、台帳へ合格採用。
 state_head: 13adde22c90a56d8b6c57ca284eea137c1d95135
 progress:
   total_phases: 3
@@ -97,8 +97,8 @@ Phase: 06 (サンプル配布とリリース検証) — EXECUTING
 Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
-Status: W05c 全3入口合格。43件合格・65件未実施・対象外2件、出荷保留。
-Last Activity: 2026-11-23 - W05c/quit-no@module の回答原文と採用承認を照合し、正式記録。
+Status: 区分C X06/about-version-match 合格。44件合格・64件未実施・対象外2件、出荷保留。
+Last Activity: 2026-12-09 - X06/about-version-match@production-exe を隔離run 59d6b4bb287b43539b0452bd8f73e809 で採取。About版 v1.10.2（読み直し後）とフォルダー・report・APP_VERSION が一致、タイトル PageFolio。2回目回答 v0.10.2 は不一致として原文保持し、画像原本・Computer Use 観察なしを明示した上で利用者が採用。証拠は phases/06-release-validation/06-05-evidence/X06_about-version-match_at_production-exe-20261209T043903Z.json。
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 

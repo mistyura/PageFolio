@@ -1,0 +1,35 @@
+{
+  "run_id": "59d6b4bb287b43539b0452bd8f73e809",
+  "card": "X06/about-version-match@production-exe",
+  "observations": [
+    {
+      "field": "about_version_text",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T13:38:40+09:00",
+      "original": "v1.10.2",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（3回目、読み直し後の回答）"
+    },
+    {
+      "field": "matches_folder_and_report",
+      "source": "machine",
+      "observed_at": "2026-12-09T13:35:49.3170219+09:00",
+      "original": "folder_name=PageFolio-v1.10.2 / report_version=v1.10.2 / app_version=v1.10.2 / 読み直し後の利用者回答 v1.10.2 と一致",
+      "artifact": "version-check.json"
+    },
+    {
+      "field": "title_unchanged",
+      "source": "machine",
+      "observed_at": "2026-12-09T04:39:03.479833+00:00",
+      "original": "primary PID 24288 の可視 TkTopLevel タイトル \"PageFolio\"",
+      "artifact": "section-c-inspect.json"
+    },
+    {
+      "field": "title_unchanged",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T13:37:00+09:00",
+      "original": "タイトル:Pagefolio/About:Pagefolioについて",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信（1回目）"
+    }
+  ],
+  "notes": "Computer Use（@oai/sky）はこのランタイムで利用できず、computer-use 観察は無い。利用者の直接回答は3回あり、原文は次のとおり。(1)「タイトル:Pagefolio/About:Pagefolioについて」はダイアログ見出しで、版文字列ではない。(2)「v0.10.2」は照合元と先頭1文字が不一致。(3) 読み直しを依頼した後の回答が「v1.10.2」。(2) は読み違いと推定されるが、画像の原本は無く確証はない。採用判断では (2) の不一致も併せて評価すること。人の回答の observed_at は返信を受け取った時刻の概算。"
+}

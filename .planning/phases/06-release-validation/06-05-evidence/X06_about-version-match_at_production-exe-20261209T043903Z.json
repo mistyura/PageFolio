@@ -1,0 +1,104 @@
+{
+  "card": "X06/about-version-match@production-exe",
+  "run_id": "59d6b4bb287b43539b0452bd8f73e809",
+  "recorded_by": "Claude Code セッション（/gsd-execute-phase 06）",
+  "provenance": "利用者が Claude Code セッションへ直接返信した原文。observed_at は返信受領時刻の概算。",
+  "answers": [
+    {
+      "at": "2026-12-09T13:37:00+09:00",
+      "key": "title_and_about",
+      "attempt": 1,
+      "text": "タイトル:Pagefolio/About:Pagefolioについて",
+      "rejected": "About はダイアログ見出しで版文字列ではないため、版の行を読み直すよう依頼"
+    },
+    {
+      "at": "2026-12-09T13:38:00+09:00",
+      "key": "about_version_text",
+      "attempt": 1,
+      "text": "v0.10.2",
+      "rejected": "照合元3値 v1.10.2 と先頭1文字が不一致。読み違いか表示差か未確定のため、拡大して読み直すよう依頼（誘導の値は示していない）"
+    },
+    {
+      "at": "2026-12-09T13:38:40+09:00",
+      "key": "about_version_text",
+      "attempt": 2,
+      "text": "v1.10.2",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-09T13:40:30+09:00",
+      "key": "adoption",
+      "attempt": 1,
+      "text": "採用",
+      "rejected": null,
+      "role": "adoption-approval"
+    }
+  ],
+  "adoption": {
+    "decision": "採用",
+    "note": "2回目回答 v0.10.2 の不一致を提示し、画像原本なし・Computer Use 観察なしを説明した上で利用者が採用を選択した。"
+  },
+  "machine": {
+    "version_check": {
+      "run_id": "59d6b4bb287b43539b0452bd8f73e809",
+      "folder_name": "PageFolio-v1.10.2",
+      "report_version": "v1.10.2",
+      "app_version": "v1.10.2",
+      "observed_at": "2026-12-09T13:35:49.3170219+09:00"
+    },
+    "title_observed": {
+      "hwnd": 17893866,
+      "title": "PageFolio",
+      "at": "2026-12-09T04:39:03.479833+00:00",
+      "pid": 24288
+    },
+    "stop": [
+      {
+        "pid": 24288,
+        "result": "closed"
+      }
+    ]
+  },
+  "raw_copies": [
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\manifest.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/manifest.json",
+      "sha256": "19e2d7b9debdd83f82542cbdb45b6c07f09c02e88bfcd082b185fd61bcf4019b"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\inspect-001.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/inspect-001.json",
+      "sha256": "6cc858aab5e903c06e4e4f0aea8ec04dee1dc8d781555719468e496a54a1785b"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\inspect-002.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/inspect-002.json",
+      "sha256": "b8af1bd15f8b6720ade8e8ced52436ff69c655bd08834dc54f82b4eeba97b8bd"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-input.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-input.json",
+      "sha256": "fbf2a0f2c9ddbfe4eda975540cf78873daeec339e0784e98ed4cca1f0b776010"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-inspect.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-inspect.json",
+      "sha256": "67db35a56a0825a2ab4c540fb1b64e68154a6a1ce79c00bdcf54788b73568a80"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-observations.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-observations.json",
+      "sha256": "587f2623081107738b1f742c267f1f187493c1bf9f5e5f61d8eb8dc158cd55a7"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\section-c-stop.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/section-c-stop.json",
+      "sha256": "dfa16c547f8899ba7208137e5d364f7d4cf261beed930508a72bc817832920c8"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-59d6b4bb287b43539b0452bd8f73e809\\evidence\\version-check.json",
+      "copy": "X06_about-version-match_at_production-exe-20261209T043903Z-raw/evidence/version-check.json",
+      "sha256": "be954b4a2253b1d52656517a99a079bce0aea4fec07936ef642aea947773acd2"
+    }
+  ]
+}
