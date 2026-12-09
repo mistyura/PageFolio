@@ -13290,10 +13290,11 @@
           "entry": "production-exe",
           "condition": "missing",
           "evidence_kind": "production-exe",
-          "status": "not-run",
+          "status": "pass",
           "preparation": {
-            "status": "not-prepared",
-            "note": "世代5の保護・接続確認後に本受入。旧attemptはprevious_generationsに保持。"
+            "status": "prepared",
+            "run_id": "9b7da59a952842db802bfbed3cb62844",
+            "note": "世代5隔離copy。fault --kind missing（設定不存在の overlay 宣言を含む）を外部保持し、独立監視で設定の有無を記録。PrintWindow で起動後画面を取得。"
           },
           "required_observations": [
             "settings_absent_until_stable",
@@ -13301,17 +13302,72 @@
             "default_launch",
             "exit_creation_not_failure"
           ],
-          "observations": {},
-          "answer": "",
-          "raw_inputs": [],
-          "run_id": "",
-          "observed_at": "",
-          "environment": {},
-          "binary_sha256": "",
-          "input_manifest_sha256": "",
+          "observations": {
+            "settings_absent_until_stable": {
+              "value": true,
+              "basis": "fault --kind missing established=true。独立監視(100ms)で起動前05:05:18.525Zから停止要求05:06:47.806Zまで settings/tmp とも不存在（起動05:05:31.061Z、本体可視05:05:50.079Z を含む）"
+            },
+            "no_warning_shown": {
+              "value": true,
+              "basis": "利用者回答「1.出ていない」。PrintWindow画像 printwindow-stable-0.png で可視ウィンドウは本体1枚、警告表示なし"
+            },
+            "default_launch": {
+              "value": true,
+              "basis": "利用者回答「2.通常の初期状態」。終了時に作成された設定内容が既定値（theme=dark, font_size=12, lang=ja ほか）"
+            },
+            "exit_creation_not_failure": {
+              "value": true,
+              "basis": "通常close経路のstop要求05:06:47.806Z後の05:06:48.109Zに初回作成。不存在宣言済みoverlayの変化として停止後 verify_copy ok=true"
+            }
+          },
+          "answer": "X01 missing production-exe：1.出ていない/2.通常の初期状態 → 採用",
+          "raw_inputs": [
+            {
+              "at": "2026-12-09T14:06:30+09:00",
+              "key": "no_warning_and_default",
+              "attempt": 1,
+              "text": "1.出ていない/2.通常の初期状態",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-09T14:08:30+09:00",
+              "key": "adoption",
+              "attempt": 1,
+              "text": "採用",
+              "rejected": null,
+              "role": "adoption-approval"
+            }
+          ],
+          "run_id": "9b7da59a952842db802bfbed3cb62844",
+          "observed_at": "2026-12-09T05:06:30+00:00",
+          "environment": {
+            "os": "Windows-11-10.0.26300",
+            "observer_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "observer_tk": "9.0",
+            "exe_embedded_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "elevated": false,
+            "session_id": 1
+          },
+          "binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+          "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
-          "release_requirement": "required"
+          "release_requirement": "required",
+          "observation_basis": {
+            "answer_file": "06-05-evidence/X01_missing_at_production-exe-20261209T050648Z.json",
+            "answer_file_sha256": "e61daeef15c13a867f9dc88c09d5ad2aa8ef8ad84edef4c655faddc926fc7031",
+            "raw_copy_manifest": "06-05-evidence/X01_missing_at_production-exe-20261209T050648Z-raw/copies.json",
+            "verify_after_stop": {
+              "ok": true,
+              "undeclared": [],
+              "overlay_changed": [
+                "pagefolio_settings.json"
+              ],
+              "tree_sha256": "630d04b5be99d37d3ab63bbb964b8d5a65720ca3e6c356540b7d069a69caf4d0"
+            },
+            "section_c_observations_sha256": "023bba991bc962cd583ee429e1a12016c2159fda614dcb7d43a5b4e6c7357c10",
+            "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像で代替。"
+          }
         }
       ]
     },
@@ -22959,7 +23015,7 @@
     }
   ],
   "generation": 5,
-  "updated_at": "2026-12-09T05:03:18.785Z",
+  "updated_at": "2026-12-09T05:08:04.323Z",
   "release_scope": {
     "path": ".planning/phases/06-release-validation/06-RELEASE-SCOPE.json",
     "sha256": "85c15942e7cc55c386c9a4dc4bbe55c625cd337723d383e4f68dd72b308e8559",

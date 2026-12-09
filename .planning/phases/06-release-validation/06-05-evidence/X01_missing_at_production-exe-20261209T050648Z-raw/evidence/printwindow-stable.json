@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-09T05:05:42.601684+00:00",
+  "pid": 33788,
+  "method": "PrintWindow(PW_RENDERFULLCONTENT)",
+  "windows": [
+    {
+      "hwnd": 986734,
+      "title": "PageFolio",
+      "rect": [
+        273,
+        273,
+        2097,
+        1532
+      ],
+      "printwindow_ok": 1,
+      "file": "printwindow-stable-0.png",
+      "sha256": "ec4067779482ca73b4d1e5c8b2967ac1cd35da34ca831048ff468934d21364f3"
+    }
+  ]
+}

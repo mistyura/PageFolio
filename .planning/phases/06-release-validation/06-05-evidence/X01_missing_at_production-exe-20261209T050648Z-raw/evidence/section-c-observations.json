@@ -1,0 +1,77 @@
+{
+  "schema": "pagefolio-section-c-supplemental-v1",
+  "run_id": "9b7da59a952842db802bfbed3cb62844",
+  "card": "X01/missing@production-exe",
+  "target": {
+    "version": "v1.10.2",
+    "role": "final-release-candidate",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+    "tree_sha256": "b1e55ca6efa3a7bafb4dec9ea9fa2c715dfca6f538ba906632058f912f575d85",
+    "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
+    "final_run_id": "c04825cf60054565970f9a6a997523d3",
+    "final_dir": "C:\\Users\\shdwf\\AppData\\Local\\Temp\\pf06_final_3f96a37a7cef4ee1ab3a1c1b2f2c435f\\out\\PageFolio-v1.10.2"
+  },
+  "source_sha256": {
+    "manual": "e6b7b1d0ee34d45dd82fae4587c19d8d60aaf28eb2f55a6618bfd11943ac66c5",
+    "manifest": "37ee5fd550024c887a603f1f1c5b1d471e5403d52af7b34a0c4bde05bee73837",
+    "input": "07f8ff0908f90c0fbbf36762b4b7e368fb6fd4b01f29b4a4dc68642bbff06c16"
+  },
+  "observations": [
+    {
+      "field": "settings_absent_until_stable",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:05:50.078595+00:00",
+      "original": "独立監視(100ms間隔)で起動前 05:05:18.525Z から停止要求 05:06:47.806Z まで settings/tmp とも不存在。起動 05:05:31.061Z、本体ウィンドウ可視の inspect 05:05:50.079Z、利用者回答後の inspect でも不存在",
+      "artifact": {
+        "file": "settings-watch.jsonl",
+        "sha256": "c7d0d9c43e65900562d8098bc5e2d43640135b9b1faf26ad7ba73885bb89fd44"
+      }
+    },
+    {
+      "field": "no_warning_shown",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:06:30+09:00",
+      "original": "1.出ていない/2.通常の初期状態",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信"
+    },
+    {
+      "field": "no_warning_shown",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:05:42.601684+00:00",
+      "original": "所有 PID 33788 の可視ウィンドウは本体 PageFolio 1枚のみ（PrintWindow 画像 printwindow-stable-0.png に警告表示なし、ヘッダーは「ファイルを開いてください」）",
+      "artifact": {
+        "file": "printwindow-stable.json",
+        "sha256": "287018102b414930effbe98bd2a14b8db6653bc284728e4ea83abd7fbf792645"
+      }
+    },
+    {
+      "field": "default_launch",
+      "source": "human-direct",
+      "observed_at": "2026-12-09T14:06:30+09:00",
+      "original": "2.通常の初期状態",
+      "source_ref": "2026-12-09 Claude Code セッション内の利用者返信"
+    },
+    {
+      "field": "default_launch",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:06:58.064862+00:00",
+      "original": "終了時に作成された設定の内容は既定値（theme=dark, font_size=12, lang=ja ほか）",
+      "artifact": {
+        "file": "settings-after-exit.json.txt",
+        "sha256": "95336116a39c0b8e71cb30e4fb5bf5bf77cfaa96915de749d2a2faec28d824f9"
+      }
+    },
+    {
+      "field": "exit_creation_not_failure",
+      "source": "machine",
+      "observed_at": "2026-12-09T05:06:48.108725+00:00",
+      "original": "stop（通常の close 経路、result=closed）要求 05:06:47.806Z の後 05:06:48.109Z に初めて settings 作成。不存在宣言済み overlay の変化として停止後 verify_copy ok=true",
+      "artifact": {
+        "file": "verify-after-stop.json",
+        "sha256": "b4aee0bc852eee9b0d57a53e8e687ac7a20f34610e39bbb93c7be2a6bbfaf3f6"
+      }
+    }
+  ],
+  "fields_without_observation": [],
+  "notes": "fault --kind missing は established=true で保持し、release-fault.flag で解放（fault exit=0）。Computer Use は利用不可のため PrintWindow 画像で代替。最初の inspect（起動3.5秒後）は可視ウィンドウ未表示の時点で、inspect-stable-2 で本体表示を確認。"
+}

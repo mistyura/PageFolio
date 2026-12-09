@@ -5,11 +5,11 @@ milestone_name: 多重起動防止・起動操作の改善
 current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
-status: 区分C X06 2件合格（about-version-match・sample-llm-ui-read）。45件合格・63件未実施・対象外2件、出荷保留。
-stopped_at: 2026-12-09 X06/about(bd97e22d)とsample-llm-ui-read(e2462c6d)を設定不存在宣言付きで再採取し、停止後verify_copy ok=trueを確認して利用者承認で採用。次は区分Cの残り18件（X01〜X05、X06 OCR実読込・名前衝突・ガイド更新）。
-last_updated: "2026-12-09T05:03:34.275Z"
+status: 区分C 3件合格（X06 2件・X01/missing）。46件合格・62件未実施・対象外2件、出荷保留。
+stopped_at: 2026-12-09 X01/missing(9b7da59a)を fault保持・独立監視付きで採取し採用。次は区分Cの残り17件（X01 corrupt/unreadable 等の障害系、X04/X05、X06 OCR実読込・名前衝突・ガイド更新）。
+last_updated: "2026-12-09T05:08:16.931Z"
 last_activity: 2026-12-09
-last_activity_desc: X06 2件を再採取し合格採用。
+last_activity_desc: X01/missing を採取し合格採用。
 state_head: 13adde22c90a56d8b6c57ca284eea137c1d95135
 progress:
   total_phases: 3
@@ -97,8 +97,8 @@ Phase: 06 (サンプル配布とリリース検証) — EXECUTING
 Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
-Status: 区分C X06 2件合格。45件合格・63件未実施・対象外2件、出荷保留。
-Last Activity: 2026-12-09 - X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
+Status: 区分C 3件合格。46件合格・62件未実施・対象外2件、出荷保留。
+Last Activity: 2026-12-09 - X01/missing(9b7da59a: fault missing保持、独立監視で起動前〜停止要求まで設定不存在、警告なし・既定起動、終了時作成は停止要求後、verify ok)を利用者承認で採用。それ以前: X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 

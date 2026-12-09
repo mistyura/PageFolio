@@ -1,0 +1,21 @@
+{
+  "role": "primary",
+  "pid": 33788,
+  "created": 134412663310291633,
+  "created_iso": "2026-12-09T05:05:31.029163+00:00",
+  "image": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-9b7da59a952842db802bfbed3cb62844\\dist\\PageFolio.exe",
+  "session_id": 1,
+  "elevated": false,
+  "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+  "argv": [
+    "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-9b7da59a952842db802bfbed3cb62844\\dist\\PageFolio.exe"
+  ],
+  "started_at": "2026-12-09T05:05:31.060961+00:00",
+  "parent_pid": 28240,
+  "exit": null,
+  "foreground_before": {
+    "hwnd": 3738694,
+    "pid": 7792,
+    "title": "ホーム / X - Google Chrome"
+  }
+}
