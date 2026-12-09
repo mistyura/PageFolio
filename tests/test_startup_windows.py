@@ -156,12 +156,16 @@ def _spawn(
     w05c_observe=False,
     w05c_plan=None,
     w12a_manual=False,
+    hold_before_notice=False,
 ):
     fixture = tmp_path / (fixture_name or role)
     fixture.mkdir()
     (fixture / "plugins").mkdir()
     if notice_audit:
         (fixture / "notice-audit-enabled").touch()
+    if hold_before_notice:
+        # 子のbootstrap時間を通知寿命へ混ぜない。通知呼出の直前で待機させる。
+        (fixture / "hold-before-notice").touch()
     if w05c_observe:
         (fixture / "w05c-observe").touch()
     if w05c_plan is not None:
@@ -907,17 +911,32 @@ def test_notice_dedup_eight_processes_keep_original_deadline(tmp_path):
     from tests.startup_foreground_audit import classify_notice_foreground
 
     namespace = uuid4().hex
-    owner, path = _spawn(tmp_path, namespace, "notice-case-owner", notice_audit=True)
-    children = [owner]
+    children = []
     try:
-        _wait_file(owner, path / "ready")
-        initial = json.loads((path / "ready").read_text())
+        # 期限内の重複呼出が前提。peerのimport/起動時間を通知寿命(1800ms)へ
+        # 混ぜないよう、peerを通知呼出の直前まで準備してからownerを表示し、
+        # 表示後に同時解放する。
         peer_fixtures = [
-            _spawn(tmp_path, namespace, f"notice-case-peer-{i}", notice_audit=True)
+            _spawn(
+                tmp_path,
+                namespace,
+                f"notice-case-peer-{i}",
+                notice_audit=True,
+                hold_before_notice=True,
+            )
             for i in range(8)
         ]
         peers = [child for child, _ in peer_fixtures]
         children.extend(peers)
+        for child, fixture in peer_fixtures:
+            _wait_file(child, fixture / "notice-call-ready")
+        owner, path = _spawn(
+            tmp_path, namespace, "notice-case-owner", notice_audit=True
+        )
+        children.append(owner)
+        _wait_file(owner, path / "ready")
+        initial = json.loads((path / "ready").read_text())
+        (tmp_path / "notice-calls-release").touch()
         results = [_finish(child) for child in peers]
         final = _finish(owner)
         records = [
@@ -941,6 +960,12 @@ def test_notice_dedup_eight_processes_keep_original_deadline(tmp_path):
                 and audit["role"] == result["notice_process"]["role"]
                 for audit, result in zip(audits, [final, *results], strict=True)
             ),
+            "peers_called_while_notice_visible": all(
+                initial["snapshot"]["shown_tick"]
+                <= result["notice_call_tick"]
+                < initial["snapshot"]["deadline_tick"]
+                for result in results
+            ),
             "peers_coalesced": all(not result["acquired"] for result in results),
             "snapshots_unchanged": all(
                 result["snapshot"] == initial["snapshot"] for result in results
@@ -961,13 +986,21 @@ def test_notice_dedup_eight_processes_keep_original_deadline(tmp_path):
 
 def test_notice_dedup_different_reasons_and_manual_close_allow_new_owner(tmp_path):
     namespace = uuid4().hex
-    owner, path = _spawn(tmp_path, namespace, "notice-case-owner")
-    children = [owner]
+    children = []
     try:
-        _wait_file(owner, path / "ready")
-        other, _ = _spawn(tmp_path, namespace, "notice-case-other-reason")
+        # 手動クローズは1800msの表示中に行う前提。別理由の子のimport/起動時間を
+        # 通知寿命へ混ぜないよう、通知呼出の直前まで準備してからownerを表示する。
+        other, other_fixture = _spawn(
+            tmp_path,
+            namespace,
+            "notice-case-other-reason",
+            hold_before_notice=True,
+        )
         children.append(other)
-        assert _finish(other)["acquired"]
+        _wait_file(other, other_fixture / "notice-call-ready")
+        owner, path = _spawn(tmp_path, namespace, "notice-case-owner")
+        children.append(owner)
+        _wait_file(owner, path / "ready")
         audit = json.loads((path / "ready").read_text())
         from pagefolio.startup_win32 import Win32Backend, _bind
 
@@ -982,7 +1015,13 @@ def test_notice_dedup_different_reasons_and_manual_close_allow_new_owner(tmp_pat
                 wt.WPARAM,
                 wt.LPARAM,
             )
-            assert post(audit["snapshot"]["hwnd"], 0x10, 0, 0)
+            (tmp_path / "notice-calls-release").touch()
+            assert _finish(other)["acquired"]
+            called = backend.tick_ms()
+            assert post(audit["snapshot"]["hwnd"], 0x10, 0, 0), (
+                f"通知hwndへ送れない: 呼出tick={called} "
+                f"期限tick={audit['snapshot']['deadline_tick']}"
+            )
         finally:
             backend.close()
         assert _finish(owner)["acquired"]
@@ -2427,6 +2466,16 @@ def _run_scenario(fixture, namespace, role, *, notice_audit=None):
 
         backend = Win32Backend(backend_namespace)
         foreground = _bind(backend.api.u, "GetForegroundWindow", wt.HWND)
+        held = (fixture / "hold-before-notice").exists()
+        if held:
+            # 子のimport/起動時間は通知寿命(1800ms)の前へ移す。ownerの表示後に
+            # 全員を同時解放し、実呼出tickが表示〜期限内に入ることを親が検査する。
+            (fixture / "notice-call-ready").touch()
+            release = fixture.parent / "notice-calls-release"
+            hold_deadline = time.monotonic() + _BOOTSTRAP_TIMEOUT
+            while not release.exists():
+                assert time.monotonic() < hold_deadline, "notice call release missing"
+                time.sleep(0.005)
         started = backend.tick_ms()
         audit = {"foreground_before": foreground()}
         if notice_audit is not None:
@@ -2439,6 +2488,8 @@ def _run_scenario(fixture, namespace, role, *, notice_audit=None):
         lifetime = 1800 if role == "notice-case-owner" else 150
         if role == "notice-case-production-owner":
             lifetime = 10000
+        if held:
+            audit["notice_call_tick"] = backend.tick_ms()
         try:
             with NoticeLease(backend, reason) as lease:
                 audit.update(acquired=lease.acquired, snapshot=lease.snapshot)
