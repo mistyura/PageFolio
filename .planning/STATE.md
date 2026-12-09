@@ -6,10 +6,10 @@ current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 休止。43件合格・65件未実施・対象外2件、出荷保留。
-stopped_at: Session resumed, proceeding to resume
+stopped_at: 2026-12-09 通知試験2件の失敗を試験側修正で解消（ba4f221）。単一全件2493 passed。Phase06保留差分をコミット済み。次はW12c端末予行またはX06/Aboutの採取（利用者操作待ち）。
 last_updated: "2026-12-09T04:30:14.797Z"
-last_activity: 2026-11-28
-last_activity_desc: W12b・W12cの外部観測準備と予行用コピーを引き継ぎ、録画前に休止。
+last_activity: 2026-12-09
+last_activity_desc: 通知重複抑止2試験の負荷時失敗を試験側同期で修正し、コミット保留を解除。
 state_head: 13adde22c90a56d8b6c57ca284eea137c1d95135
 progress:
   total_phases: 3
@@ -515,10 +515,10 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 **2026-11-23 再開:** 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。 初回の About 確認用に `.planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028` を準備した。配布物とサンプル2件を照合済み。EXE は未起動。 手順は `.planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md`。正式台帳は43件合格・65件未実施・対象外2件。
 
-**Resume file:** .planning/HANDOFF.json
+**Resume file:** なし（2026-12-09 休止記録を消費。旧内容は git 履歴の e187551 の親に保存）
 
 Last session: 2026-12-09T04:30:13.382Z
-Stopped at: Session resumed, proceeding to resume
+Stopped at: 通知試験修正とPhase06差分コミットまで完了。残り65件（区分B 9・C 20・D 36）は利用者操作を要する。
 
 **2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
 
