@@ -6,10 +6,10 @@ current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 区分C 3件合格（X06 2件・X01/missing）。46件合格・62件未実施・対象外2件、出荷保留。
-stopped_at: 2026-12-09 X01/missing(9b7da59a)を fault保持・独立監視付きで採取し採用。次は区分Cの残り17件（X01 corrupt/unreadable 等の障害系、X04/X05、X06 OCR実読込・名前衝突・ガイド更新）。
-last_updated: "2026-12-09T05:08:16.931Z"
+stopped_at: 2026-12-09 区分C 3件採用後に休止。補助スクリプトを正式配置（d448bf8）、単一全件2493 passed/失敗0/ERROR0。次は区分Cの残り17件（X02/corrupt から。X02/X03 障害系、X04 8件、X05 4件、X06 OCR実読込・名前衝突・ガイド更新）。利用者操作待ち。
+last_updated: "2026-12-09T05:53:55.590Z"
 last_activity: 2026-12-09
-last_activity_desc: X01/missing を採取し合格採用。
+last_activity_desc: 区分Cの補助スクリプトを正式配置し、単一全件pytestで2493 passedを確認。
 state_head: 13adde22c90a56d8b6c57ca284eea137c1d95135
 progress:
   total_phases: 3
@@ -513,12 +513,14 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 ## Session Continuity
 
+**2026-12-09 休止:** 区分Cを3件採用（5e7bd34・7f42ee6）。初回X06 2件は設定不存在の事前宣言漏れで停止後 verify_copy ok=false となり不採用、一度行ったaboutの採用（5a9d898）は利用者判断で撤回（9377993）。Computer Use は利用不可のため PrintWindow 画像で代替。補助スクリプト（06-section-c-printwindow.py・06-section-c-settings-watch.py・06-section-c-adopt.cjs）を正式配置し、手順書 06-SECTION-C-COMPUTER-USE.md に1行の流れを追記（d448bf8）。単一全件 2493 passed/失敗0/ERROR0/707秒、ruff check/format 成功。台帳は46件合格・62件未実施・対象外2件、出荷保留。次は X02/corrupt（起動前から PrintWindow を0.5秒間隔で取得して通知を捕捉）。X06/sample-ocr-actual-read は受信本文照合の観測追加が先。
+
 **2026-11-23 再開:** 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。 初回の About 確認用に `.planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028` を準備した。配布物とサンプル2件を照合済み。EXE は未起動。 手順は `.planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md`。正式台帳は43件合格・65件未実施・対象外2件。
 
 **Resume file:** なし（2026-12-09 休止記録を消費。旧内容は git 履歴の e187551 の親に保存）
 
-Last session: 2026-12-09T04:30:13.382Z
-Stopped at: 通知試験修正とPhase06差分コミットまで完了。残り65件（区分B 9・C 20・D 36）は利用者操作を要する。
+Last session: 2026-12-09T05:53:55.590Z
+Stopped at: 区分C 3件（X06/about-version-match・X06/sample-llm-ui-read・X01/missing）を採用し休止。残り62件（区分B 9・C 17・D 36）は利用者操作を要する。
 
 **2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
 
