@@ -6,10 +6,11 @@ current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 休止。43件合格・65件未実施・対象外2件、出荷保留。
-stopped_at: Phase 06／06-05 タスク2で休止。W12b・W12cの外部観測準備済み、録画前。通知試験2件失敗のためコミット保留。
-last_updated: "2026-11-27T17:15:01.447Z"
+stopped_at: Session resumed, proceeding to resume
+last_updated: "2026-12-09T04:30:14.797Z"
 last_activity: 2026-11-28
 last_activity_desc: W12b・W12cの外部観測準備と予行用コピーを引き継ぎ、録画前に休止。
+state_head: 13adde22c90a56d8b6c57ca284eea137c1d95135
 progress:
   total_phases: 3
   completed_phases: 2
@@ -516,8 +517,8 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 **Resume file:** .planning/HANDOFF.json
 
-Last session: 2026-11-23
-Stopped at: 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。
+Last session: 2026-12-09T04:30:13.382Z
+Stopped at: Session resumed, proceeding to resume
 
 **2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
 
