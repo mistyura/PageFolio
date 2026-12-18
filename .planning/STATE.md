@@ -5,11 +5,11 @@ milestone_name: 多重起動防止・起動操作の改善
 current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
-status: 区分C 3件合格（X06 2件・X01/missing）。46件合格・62件未実施・対象外2件、出荷保留。
-stopped_at: "Paused at 06-05 区分C 3/20: 次は X02/corrupt の実機採取（利用者同席が必要）"
-last_updated: "2026-12-09T05:56:01.827Z"
-last_activity: 2026-12-09
-last_activity_desc: 区分Cの補助スクリプトを正式配置し、単一全件pytestで2493 passedを確認。
+status: 区分C 4件合格（X06 2件・X01/missing・X02/corrupt）。47件合格・61件未実施・対象外2件、出荷保留。
+stopped_at: "06-05 区分C 4/20: X02/corrupt 採用済み。次は X03/unreadable の実機採取（利用者同席が必要）"
+last_updated: "2026-12-18T16:30:00.000Z"
+last_activity: 2026-12-19
+last_activity_desc: X02/corrupt を run f5db24fc で採取し利用者承認で合格採用。画面記録補助 06-section-c-burst.py を正式配置。
 state_head: 9ea08fed2db711507ecdd46fbbba8768ee2fe386
 progress:
   total_phases: 3
@@ -97,8 +97,8 @@ Phase: 06 (サンプル配布とリリース検証) — EXECUTING
 Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
-Status: 区分C 3件合格。46件合格・62件未実施・対象外2件、出荷保留。
-Last Activity: 2026-12-09 - X01/missing(9b7da59a: fault missing保持、独立監視で起動前〜停止要求まで設定不存在、警告なし・既定起動、終了時作成は停止要求後、verify ok)を利用者承認で採用。それ以前: X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
+Status: 区分C 4件合格。47件合格・61件未実施・対象外2件、出荷保留。
+Last Activity: 2026-12-19 - X02/corrupt(f5db24fc: fault corrupt保持、独立監視で破損JSON sha256 ed0de187… が起動前〜停止後不変・tmpなし、stop closed後 verify ok=true。起動前からの0.5秒間隔PrintWindow＋前面記録で本体内の非モーダル通知「保存済みの設定が破損しているため、既定値で起動しました。」を16:11:44.47Z表示〜16:11:54.49Z消去で取得、前面は本体HWNDのまま・通知用ウィンドウなし)を利用者承認で採用。本人回答は文言が記憶による食い違いあり(再読不可)・入力先「わからない」で、利用者が画像と機械観測を根拠とする選択Aの上で採用。初回 b43c985e は製品が前面化せず利用者が通知を目視できず不採用(.planning/tmp に残置、製品外ウィンドウ名を含むため未保全)。それ以前: 2026-12-09 - X01/missing(9b7da59a: fault missing保持、独立監視で起動前〜停止要求まで設定不存在、警告なし・既定起動、終了時作成は停止要求後、verify ok)を利用者承認で採用。それ以前: X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 
@@ -512,6 +512,8 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 | quick_task | 260610-rkp-v1-4-2-review-md-m-1-m-11 | unknown（既受容の再掲） |
 
 ## Session Continuity
+
+**2026-12-19 X02 採用:** X02/corrupt を run f5db24fc で採用（06-section-c-specs/X02_corrupt.json、06-05-evidence/X02_corrupt_at_production-exe-20261218T161414Z*）。audit --allow-pending ok（47 pass / 61 not-run / 対象外2）。画面記録補助 06-section-c-burst.py を正式配置し手順書に前面化・文言書き写しの注意を追記。次は X03/unreadable（起動前に他ウィンドウ最小化、通知文言は表示中に書き写してもらう。入力先を測る行ではキーボード焦点ウィジェットの記録追加を検討）。X06/sample-ocr-actual-read は受信本文照合の観測追加が先。
 
 **2026-12-09 休止:** 区分Cを3件採用（5e7bd34・7f42ee6）。初回X06 2件は設定不存在の事前宣言漏れで停止後 verify_copy ok=false となり不採用、一度行ったaboutの採用（5a9d898）は利用者判断で撤回（9377993）。Computer Use は利用不可のため PrintWindow 画像で代替。補助スクリプト（06-section-c-printwindow.py・06-section-c-settings-watch.py・06-section-c-adopt.cjs）を正式配置し、手順書 06-SECTION-C-COMPUTER-USE.md に1行の流れを追記（d448bf8）。単一全件 2493 passed/失敗0/ERROR0/707秒、ruff check/format 成功。台帳は46件合格・62件未実施・対象外2件、出荷保留。次は X02/corrupt（起動前から PrintWindow を0.5秒間隔で取得して通知を捕捉）。X06/sample-ocr-actual-read は受信本文照合の観測追加が先。
 
