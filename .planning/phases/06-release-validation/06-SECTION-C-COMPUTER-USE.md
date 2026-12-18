@@ -187,6 +187,7 @@ Computer Use が使えない環境で、X01・X06 の採取に使った補助で
 |----------|------|
 | [06-section-c-printwindow.py](06-section-c-printwindow.py) | 所有 PID の可視ウィンドウを PrintWindow で画像として取得し、`evidence/<prefix>-<n>.png` と `<prefix>.json`（SHA-256 付き）を保存する。前面の重なりの影響を受けない。recorder の機械観察の artifact には `<prefix>.json` を指定する |
 | [06-section-c-settings-watch.py](06-section-c-settings-watch.py) | 起動前から別のシェル実行で動かし、設定ファイルと `.tmp` の有無の変化を 100ms 間隔で `evidence/settings-watch.jsonl` に記録する。回収後に `<run>/watch-stop.flag` で止める |
+| [06-section-c-burst.py](06-section-c-burst.py) | 2026-12-19 追加（X02 で使用）。起動前から別のシェル実行で動かし、製品 EXE のプロセス出現を待って 0.5 秒間隔で前面ウィンドウ（HWND/PID）と所有ウィンドウの PrintWindow 画像を `evidence/<prefix>.jsonl` と、変化した画像だけの `<prefix>-f<n>-w<i>.png` に記録する。数秒で消える通知の表示・消去時刻と入力先の外部観測に使う。前面が製品外のときはウィンドウ名を記録しない。`<run>/<prefix>-stop.flag` で止める。recorder の artifact には `<prefix>.jsonl` を指定する |
 | [06-section-c-adopt.cjs](06-section-c-adopt.cjs) | 利用者の採用承認を受けて、1 行を台帳へ pass として記録する。原本を `06-05-evidence/` へ写し、ハッシュ一覧と回答記録を作ってから台帳を更新する。dry-run を先に行う。spec の例は [06-section-c-specs/X01_missing.json](06-section-c-specs/X01_missing.json) |
 
 一回限りの台帳操作に使ったスクリプトは [06-section-c-oneoff/](06-section-c-oneoff/README.md) に来歴として残す。
@@ -194,7 +195,9 @@ Computer Use が使えない環境で、X01・X06 の採取に使った補助で
 ### 1 行の流れ
 
 1. `prepare` → 台帳 target と照合 → `declare_overlay` で設定不存在（障害行は `fault` がこれを行う）や必要なファイルを宣言する。
-2. 必要なら `fault` と `06-section-c-settings-watch.py` をそれぞれ別のシェル実行で起動しておく。
+2. 必要なら `fault` と `06-section-c-settings-watch.py` をそれぞれ別のシェル実行で起動しておく。通知の初期表示を測る行（X01〜X03 など）は `06-section-c-burst.py` も起動前に動かす。
+   - 起動元のシェルが前面でないと製品が前面化せず、利用者が通知を見られないことがある（X02 初回 b43c985e）。他のウィンドウを最小化し、利用者が画面を見ている状態で `start` する。
+   - 通知は約 10 秒で消えて読み直せない。文言は表示中にその場で書き写してもらう。
 3. `start` → 利用者に操作と回答を依頼し、表示中に `06-section-c-printwindow.py` で画像を取得する。
 4. `inspect` → `stop` → `release-fault.flag`・`watch-stop.flag` で保持を解放する。
 5. 停止後の照合を `evidence/verify-after-stop.json` に保存し、`ok: true` を確認する。
