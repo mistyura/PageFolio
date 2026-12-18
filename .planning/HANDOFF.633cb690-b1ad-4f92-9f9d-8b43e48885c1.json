@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-18T16:34:14.988Z",
+  "session_id": "633cb690-b1ad-4f92-9f9d-8b43e48885c1",
+  "role": null,
+  "role_id": null,
+  "phase": "06",
+  "phase_name": "サンプル配布とリリース検証",
+  "phase_dir": ".planning/phases/06-release-validation",
+  "plan": 5,
+  "task": 2,
+  "total_tasks": 2,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 1, "name": "06-05 区分A/前段の受入（既存）", "status": "done", "commit": "9ea08fe"},
+    {"id": 2, "name": "06-05 区分C 実機採取（20件中4件採用: X06 2件・X01/missing・X02/corrupt）", "status": "in_progress", "progress": "X02/corrupt を run f5db24fc で採用（bdcf284）。補助 06-section-c-burst.py 正式配置（8ebf2a6）、STATE 更新（d7bd65c）"}
+  ],
+  "remaining_tasks": [
+    {"id": 3, "name": "区分C 残16件（X03/unreadable が次）", "status": "not_started"},
+    {"id": 4, "name": "区分B 9件・区分D 36件", "status": "not_started"},
+    {"id": 5, "name": "06-06 出荷判定", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "残る全行が利用者の実機操作・直接回答を要する", "type": "human_action", "workaround": "利用者同席時に1行ずつ"},
+    {"description": "X06/sample-ocr-actual-read: 合成 OCR サーバーが受信本文を保存しない", "type": "technical", "workaround": "受信本文照合の観測を先に追加"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "X03/unreadable 以降の実機採取への同席と直接回答", "context": "区分C は本人回答が必須観測", "blocking": true},
+    {"action": ".planning/config.json の未コミット変更（codex opus モデル名）の扱いを決める", "context": "本セッション以前からの変更", "blocking": false},
+    {"action": "feature/v1.10.0 の push 判断", "context": "bdcf284 以降が未 push", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "X02/corrupt を run f5db24fc で採用（文言は PrintWindow 画像、入力先は前面記録を根拠）", "rationale": "利用者が食い違いと「わからない」を把握したうえで選択A→採用", "phase": "06"},
+    {"decision": "初回 run b43c985e は不採用、原本は 06-05-evidence へ保全しない", "rationale": "本人が通知を目視できず直接回答欠落。原本に製品外ウィンドウ名（私的情報）を含む", "phase": "06"}
+  ],
+  "uncommitted_files": [" M .planning/config.json"],
+  "next_action": "X03/unreadable の準備: 06-UAT.md のカードと fault --kind unreadable の前提（既存設定ファイルが必要）を確認し、利用者の同席を確認してから prepare",
+  "context_notes": "区分C は .continue-here.md の BLOCKING CONSTRAINTS 4項目を必ず確認。起動前に settings-watch と 06-section-c-burst.py をバックグラウンド起動し、利用者に他ウィンドウ最小化と表示中の書き写しを依頼してから start。全件 pytest は 2493 passed / 1 warning。"
+}

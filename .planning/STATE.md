@@ -6,11 +6,11 @@ current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 区分C 4件合格（X06 2件・X01/missing・X02/corrupt）。47件合格・61件未実施・対象外2件、出荷保留。
-stopped_at: "06-05 区分C 4/20: X02/corrupt 採用済み。次は X03/unreadable の実機採取（利用者同席が必要）"
-last_updated: "2026-12-18T16:30:00.000Z"
+stopped_at: "Paused at 06-05 区分C 4/20: 次は X03/unreadable の実機採取（利用者同席が必要）"
+last_updated: "2026-12-18T16:35:13.310Z"
 last_activity: 2026-12-19
 last_activity_desc: X02/corrupt を run f5db24fc で採取し利用者承認で合格採用。画面記録補助 06-section-c-burst.py を正式配置。
-state_head: 9ea08fed2db711507ecdd46fbbba8768ee2fe386
+state_head: d7bd65c1939f5532233c38781b230ac15d69227c
 progress:
   total_phases: 3
   completed_phases: 2
@@ -519,10 +519,10 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 **2026-11-23 再開:** 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。 初回の About 確認用に `.planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028` を準備した。配布物とサンプル2件を照合済み。EXE は未起動。 手順は `.planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md`。正式台帳は43件合格・65件未実施・対象外2件。
 
-**Resume file:** .planning/phases/06-release-validation/.continue-here.md（構造化: .planning/HANDOFF.0ebcd496-1997-41dc-9163-abe3f79091e1.json）
+**Resume file:** .planning/phases/06-release-validation/.continue-here.md（構造化: .planning/HANDOFF.633cb690-b1ad-4f92-9f9d-8b43e48885c1.json）
 
-Last session: 2026-12-09T05:56:00.917Z
-Stopped at: Paused at 06-05 区分C 3/20: 次は X02/corrupt の実機採取（利用者同席が必要）
+Last session: 2026-12-18T16:35:12.044Z
+Stopped at: Paused at 06-05 区分C 4/20: 次は X03/unreadable の実機採取（利用者同席が必要）
 
 **2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
 
