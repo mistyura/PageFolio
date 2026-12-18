@@ -1,0 +1,3 @@
+{"event": "watch-start", "at": "2026-12-18T16:11:32.631408+00:00", "mono": 24391.8304487, "path": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\dist\\pagefolio_settings.json", "interval_s": 0.1}
+{"event": "state", "at": "2026-12-18T16:11:32.631679+00:00", "mono": 24391.8307084, "settings_exists": true, "tmp_exists": false, "sha256": "ed0de1871216dc34d3db64391895a0e9959743309f9398ebec9a6693a6c025bc"}
+{"event": "watch-stop", "at": "2026-12-18T16:14:14.333734+00:00", "mono": 24553.5327793, "settings_exists": true}

@@ -1,0 +1,97 @@
+[
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\manifest.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/manifest.json",
+    "sha256": "e046fc4b052ff1de1974fae757a021e91a040c825fa3cdfa702916fef885fa73"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst-f022-w0.png",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst-f022-w0.png",
+    "sha256": "b7150491c15dd6b5e63842c5b2331bb06e06b1054a7cd9506c410be0a9d40981"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst-f023-w0.png",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst-f023-w0.png",
+    "sha256": "989f609cbb7ebe0bd6b750b03594a19cf093ecea5a8a50addd1e8a1a9b8685f4"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst-f043-w0.png",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst-f043-w0.png",
+    "sha256": "1e3b69ef5a58fa2ff9be94855d5bca15b7c5f1263d497254a4865aafb97fdb69"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst-f119-w0.png",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst-f119-w0.png",
+    "sha256": "3a90cfa041307f1784aea7dbb13ef24b2187cdfdfbcfdea89303d9f7d52aa667"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst-f120-w0.png",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst-f120-w0.png",
+    "sha256": "c8796e9f5c5bd2d678acc5f33b1209a7e0bf9a89704cff486431e9a609f196c0"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\burst.jsonl",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/burst.jsonl",
+    "sha256": "b4acd21ff8fa0274d10957df984f80a35b2771f9f2c972abf3f3783227bdf7ad"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\fault.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/fault.json",
+    "sha256": "1aec1697ec0f7f1b82a58ec5d66b35bace49142ed3d17259071cc156dcd3907d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\human-answers.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/human-answers.json",
+    "sha256": "d7afbabe3b2b42cc6e7835bd0ef788d8e5de229df5a49c2b416df7ea02369448"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\inspect-001.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/inspect-001.json",
+    "sha256": "5c693a5063fb1a415bad54ebc8ab222dd83fe5b181589d9639290e62063ae8c9"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\inspect-002.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/inspect-002.json",
+    "sha256": "fcc850b7964d64317de72c49da915ee1fe335edab93c7c9324bc03141bc085cc"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-burst.py.txt",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-burst.py.txt",
+    "sha256": "17fa3a2ac80874f2c462592bc2c7c87a49cb77755e8feb42b5dae72b570217b9"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-input.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-input.json",
+    "sha256": "191400399b3d018fc0d46908215b8a9027abd09bf73d2e89883249265d76550a"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-inspect.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-inspect.json",
+    "sha256": "a12f21ec901b52fbcc8c5cae1dec145ef5142ab822a95f7bc75a0e90cb0e6f14"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-observations.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-observations.json",
+    "sha256": "3463149b3f7f5ba9ba42b353a8f3e9b1defa8e1ab1ec47282036441cfa23da41"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-start.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-start.json",
+    "sha256": "cbaa3198b2e756b0242c28c486ba860d9eaadf1e1640d7c8892fc3f0c8cace7f"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\section-c-stop.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/section-c-stop.json",
+    "sha256": "afeea6d8f63e20b3f53ce00189f2f2678bc13030c5c66a63e5fc66e5fe2a7d2d"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\settings-watch.jsonl",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/settings-watch.jsonl",
+    "sha256": "db56571b28269d071ae139486c0f85446577a0e421f8dfddba318e3d75279222"
+  },
+  {
+    "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\evidence\\verify-after-stop.json",
+    "copy": "X02_corrupt_at_production-exe-20261218T161414Z-raw/evidence/verify-after-stop.json",
+    "sha256": "c3bd8ddb0e52c6c1b1c25b0123f84d4773d205fff7f5672a854643e655b59527"
+  }
+]

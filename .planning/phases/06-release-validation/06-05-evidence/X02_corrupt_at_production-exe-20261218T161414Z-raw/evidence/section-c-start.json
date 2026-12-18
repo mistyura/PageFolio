@@ -1,0 +1,21 @@
+{
+  "role": "primary",
+  "pid": 29896,
+  "created": 134420839005769267,
+  "created_iso": "2026-12-18T16:11:40.576926+00:00",
+  "image": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\dist\\PageFolio.exe",
+  "session_id": 1,
+  "elevated": false,
+  "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+  "argv": [
+    "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\dist\\PageFolio.exe"
+  ],
+  "started_at": "2026-12-18T16:11:40.619490+00:00",
+  "parent_pid": 16004,
+  "exit": null,
+  "foreground_before": {
+    "hwnd": 725974,
+    "pid": 30264,
+    "title": "◐ GSD resume work"
+  }
+}

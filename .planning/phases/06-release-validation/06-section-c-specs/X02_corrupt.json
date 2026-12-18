@@ -1,0 +1,22 @@
+{
+  "card": "X02/corrupt@production-exe",
+  "runId": "f5db24fc54d2484d8f1bddb8a464c5f8",
+  "pid": 29896,
+  "stamp": "20261218T161414Z",
+  "observedAt": "2026-12-18T16:11:44+00:00",
+  "requiredFiles": ["evidence/fault.json", "evidence/settings-watch.jsonl", "evidence/burst.jsonl", "evidence/burst-f023-w0.png", "evidence/burst-f043-w0.png", "evidence/section-c-burst.py.txt", "evidence/human-answers.json"],
+  "answers": [
+    {"at": "2026-12-19T01:15:00+09:00", "key": "notice_text_input_target_default", "attempt": 1, "text": "1.保存済みの設定は破損していたため、規定値で起動しました。の通知あり/2.わからない/3.通常の初期状態だった", "rejected": null},
+    {"at": "2026-12-19T01:17:00+09:00", "key": "basis_choice", "attempt": 1, "text": "A", "rejected": null, "role": "basis-choice"},
+    {"at": "2026-12-19T01:20:00+09:00", "key": "adoption", "attempt": 1, "text": "採用", "rejected": null, "role": "adoption-approval"}
+  ],
+  "observations": {
+    "corrupt_notice_text": {"value": "保存済みの設定が破損しているため、既定値で起動しました。", "basis": "PrintWindow 画像 burst-f023-w0.png で本体右下の非モーダル通知（16:11:44.470Z 表示、burst-f043-w0.png で 16:11:54.495Z 消去、通知用の別ウィンドウなし）。利用者回答「保存済みの設定は破損していたため、規定値で起動しました。の通知あり」は通知消去後の記憶による回答で文言に食い違いがあり再読不可。利用者は食い違いを把握したうえで画像を文言の根拠とすることを選択（A）"},
+    "original_bytes_preserved": {"value": true, "basis": "fault --kind corrupt established=true（閉じていない不正JSON、sha256 ed0de187…）。独立監視(100ms)で起動前から停止後まで同 sha256 のまま・tmp 不存在。stop result=closed 後の verify_copy ok=true、overlay_changed/undeclared なし"},
+    "default_values_launch": {"value": true, "basis": "利用者回答「通常の初期状態だった」。PrintWindow 画像で既定の初期画面（ダークテーマ・日本語UI・ヘッダー「ファイルを開いてください」）"},
+    "input_target_unchanged": {"value": true, "basis": "0.5秒間隔の前面ウィンドウ記録で、本体 HWND 659540 が初回表示時から前面、通知表示〜消去を通じて変化なし、通知用ウィンドウ生成なし。利用者回答は「わからない」で、根拠は機械観測のみ（ウィンドウ内のキーボード焦点ウィジェットは未記録）。利用者は把握したうえで採用判断へ進むことを選択（A）"}
+  },
+  "note": "世代5隔離copy。fault --kind corrupt（破損JSONの overlay 宣言を含む）を外部保持し、独立監視で設定 hash を記録。起動前から 0.5秒間隔の PrintWindow＋前面ウィンドウ記録（section-c-burst.py.txt）で通知と入力先を取得。初回試行 b43c985e38cd4bd4bea3a82397976504 は製品が前面化せず利用者が通知を目視できなかった（回答「確認できていなかった」）ため不採用。機械観測は同等（verify ok=true、hash 不変、通知表示を画像で確認）。原本は製品外ウィンドウ名を含むため .planning/tmp に残置し 06-05-evidence へは保全していない。",
+  "adoptionNote": "PrintWindow 画像・前面ウィンドウ記録・独立監視・停止後 verify_copy ok=true と、本人回答の文言の食い違い（再読不可）および入力先「わからない」を提示したうえで、利用者が A（画像と機械観測を根拠に採用判断へ進む）を選び、「採用」を選択。",
+  "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像と前面ウィンドウ記録で代替。通知文言の本人回答は記憶によるもので画面記録と一部食い違う。入力先はウィンドウ単位の前面記録のみで、ウィンドウ内のキーボード焦点は未記録。"
+}

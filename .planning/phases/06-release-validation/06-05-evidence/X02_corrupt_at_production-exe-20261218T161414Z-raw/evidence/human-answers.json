@@ -1,0 +1,25 @@
+{
+  "run_id": "f5db24fc54d2484d8f1bddb8a464c5f8",
+  "card": "X02/corrupt@production-exe",
+  "answers": [
+    {
+      "at": "2026-12-19T01:14:11.2327695+09:00",
+      "key": "corrupt_notice_text",
+      "attempt": 1,
+      "text": "1.保存済みの設定は破損していたため、規定値で起動しました。の通知あり"
+    },
+    {
+      "at": "2026-12-19T01:14:11.2327695+09:00",
+      "key": "input_target_unchanged",
+      "attempt": 1,
+      "text": "2.わからない"
+    },
+    {
+      "at": "2026-12-19T01:14:11.2327695+09:00",
+      "key": "default_values_launch",
+      "attempt": 1,
+      "text": "3.通常の初期状態だった"
+    }
+  ],
+  "note": "1回のメッセージで3問に回答。通知は回答時点で既に消えており再読不可。"
+}

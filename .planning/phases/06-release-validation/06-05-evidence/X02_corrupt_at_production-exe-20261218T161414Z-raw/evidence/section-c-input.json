@@ -1,0 +1,63 @@
+{
+  "run_id": "f5db24fc54d2484d8f1bddb8a464c5f8",
+  "card": "X02/corrupt@production-exe",
+  "observations": [
+    {
+      "field": "corrupt_notice_text",
+      "source": "machine",
+      "observed_at": "2026-12-18T16:11:44.470282+00:00",
+      "original": "PrintWindow 画像 burst-f023-w0.png（sha256 989f609c…）で本体ウィンドウ右下に非モーダル通知「保存済みの設定が破損しているため、既定値で起動しました。」と閉じる×。f23(16:11:44.470Z)で表示、f43(16:11:54.495Z) burst-f043-w0.png で消去。所有 PID 29896 の可視ウィンドウは本体1枚のみで通知用の別ウィンドウなし",
+      "artifact": "burst.jsonl"
+    },
+    {
+      "field": "corrupt_notice_text",
+      "source": "human-direct",
+      "observed_at": "2026-12-19T01:15:00+09:00",
+      "original": "1.保存済みの設定は破損していたため、規定値で起動しました。の通知あり",
+      "source_ref": "2026-12-19 Claude Code セッション内の利用者返信（通知消去後の記憶による回答。画面記録の文言と食い違いあり、再読は不可）"
+    },
+    {
+      "field": "original_bytes_preserved",
+      "source": "machine",
+      "observed_at": "2026-12-18T16:14:14.333734+00:00",
+      "original": "fault --kind corrupt established=true（閉じていない不正JSON、json_parseable=false、sha256 ed0de187…）。独立監視(100ms)で起動前 16:11:32.631Z から停止後 16:14:14.333Z まで sha256 ed0de187… のまま変化なし・tmp 不存在。stop（result=closed）後の verify_copy ok=true、overlay_changed/undeclared なし",
+      "artifact": "settings-watch.jsonl"
+    },
+    {
+      "field": "original_bytes_preserved",
+      "source": "machine",
+      "observed_at": "2026-12-18T16:14:16+00:00",
+      "original": "停止後 verify_copy: ok=true, overlay_changed=[], undeclared=[], distribution_changed=[]",
+      "artifact": "verify-after-stop.json"
+    },
+    {
+      "field": "default_values_launch",
+      "source": "human-direct",
+      "observed_at": "2026-12-19T01:15:00+09:00",
+      "original": "3.通常の初期状態だった",
+      "source_ref": "2026-12-19 Claude Code セッション内の利用者返信"
+    },
+    {
+      "field": "default_values_launch",
+      "source": "machine",
+      "observed_at": "2026-12-18T16:11:44.470282+00:00",
+      "original": "PrintWindow 画像 burst-f023-w0.png で既定の初期画面（ダークテーマ・日本語UI・ヘッダー「ファイルを開いてください」・文書未読込）。通知文言も既定値での起動を示す",
+      "artifact": "burst.jsonl"
+    },
+    {
+      "field": "input_target_unchanged",
+      "source": "machine",
+      "observed_at": "2026-12-18T16:11:54.494828+00:00",
+      "original": "0.5秒間隔の前面ウィンドウ記録で、本体 HWND 659540 が初回表示 f22(16:11:44.042Z) から前面。通知表示 f23〜消去 f43 を通じて前面は同じ本体 HWND のまま変化なし、通知用の別ウィンドウは生成されず。16:12:32Z の前面変化は通知消去後に利用者が回答のため切り替えたもの。ウィンドウ内のキーボード焦点ウィジェットは未記録",
+      "artifact": "burst.jsonl"
+    },
+    {
+      "field": "input_target_unchanged",
+      "source": "human-direct",
+      "observed_at": "2026-12-19T01:15:00+09:00",
+      "original": "2.わからない",
+      "source_ref": "2026-12-19 Claude Code セッション内の利用者返信"
+    }
+  ],
+  "notes": "2回目の試行。1回目 run b43c985e（製品が前面化せず利用者が通知を目視できず「確認できていなかった」、機械観測は同等で verify ok=true）は不採用の試行として保持。Computer Use 不可のため起動前から 0.5秒間隔の PrintWindow＋前面ウィンドウ記録（section-c-burst.py.txt、製品外ウィンドウ名は記録しない）で代替。利用者は文言の食い違いと入力先「わからない」を把握したうえで、PrintWindow 画像を文言の根拠、前面ウィンドウ記録を入力先の根拠として採用判断へ進むこと（選択A）を指示。start.json の foreground_before は既存ツールの記録で製品外ウィンドウ名を含む。"
+}

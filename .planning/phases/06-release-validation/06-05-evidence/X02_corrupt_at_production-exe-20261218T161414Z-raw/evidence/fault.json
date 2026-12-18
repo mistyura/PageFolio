@@ -1,0 +1,12 @@
+{
+  "kind": "corrupt",
+  "settings_path": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-f5db24fc54d2484d8f1bddb8a464c5f8\\dist\\pagefolio_settings.json",
+  "observer": {
+    "pid": 9328,
+    "created": 134420838882724031
+  },
+  "observed_at": "2026-12-18T16:11:28.516795+00:00",
+  "bytes_sha256": "ed0de1871216dc34d3db64391895a0e9959743309f9398ebec9a6693a6c025bc",
+  "json_parseable": false,
+  "established": true
+}
