@@ -99,28 +99,28 @@
   "context_window": 1000000,
   "model_policy": {
     "provider": "anthropic",
-    "high": "claude-opus-5-5",
-    "medium": "claude-sonnet-5-5",
+    "high": "claude-opus-5-6",
+    "medium": "claude-sonnet-5-6",
     "low": "claude-haiku-5-5",
     "budget": "medium"
   },
   "model_profile_overrides": {
     "claude": {
       "haiku": "claude-haiku-5-5",
-      "opus": "claude-opus-5-5",
-      "sonnet": "claude-sonnet-5-5"
+      "opus": "claude-opus-5-6",
+      "sonnet": "claude-sonnet-5-6"
     },
     "codex": {
-      "opus": "gpt-6.2-astra",
+      "opus": "gpt-6.3-astra",
       "sonnet": "gpt-6.2-sol",
       "haiku": "gpt-6-luna"
     }
   },
   "review": {
     "models": {
-      "claude": "claude-opus-5-5",
+      "claude": "claude-opus-5-6",
       "gemini": "gemini-4-neon",
-      "codex": "gpt-6.2-astra"
+      "codex": "gpt-6.3-astra"
     }
   },
   "intel": {
