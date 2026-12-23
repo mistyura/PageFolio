@@ -7,10 +7,10 @@ current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 区分C 4件合格（X06 2件・X01/missing・X02/corrupt）。47件合格・61件未実施・対象外2件、出荷保留。
 stopped_at: "Paused at 06-05 区分C 4/20: 次は X03/unreadable の実機採取（利用者同席が必要）"
-last_updated: "2026-12-18T16:35:13.310Z"
-last_activity: 2026-12-19
-last_activity_desc: X02/corrupt を run f5db24fc で採取し利用者承認で合格採用。画面記録補助 06-section-c-burst.py を正式配置。
-state_head: d7bd65c1939f5532233c38781b230ac15d69227c
+last_updated: "2026-12-23T10:09:50.993Z"
+last_activity: 2026-12-23
+last_activity_desc: quick 261223-q8t で X06 OCR 行の受信プロンプト照合を追加。台帳は47件合格のまま。
+state_head: a86aa8f350c80d860aebb0b5a73d378c383ee9e8
 progress:
   total_phases: 3
   completed_phases: 2
@@ -98,7 +98,7 @@ Current Plan: 5
 Total Plans in Phase: 8
 Plan: 5 of 8
 Status: 区分C 4件合格。47件合格・61件未実施・対象外2件、出荷保留。
-Last Activity: 2026-12-19 - X02/corrupt(f5db24fc: fault corrupt保持、独立監視で破損JSON sha256 ed0de187… が起動前〜停止後不変・tmpなし、stop closed後 verify ok=true。起動前からの0.5秒間隔PrintWindow＋前面記録で本体内の非モーダル通知「保存済みの設定が破損しているため、既定値で起動しました。」を16:11:44.47Z表示〜16:11:54.49Z消去で取得、前面は本体HWNDのまま・通知用ウィンドウなし)を利用者承認で採用。本人回答は文言が記憶による食い違いあり(再読不可)・入力先「わからない」で、利用者が画像と機械観測を根拠とする選択Aの上で採用。初回 b43c985e は製品が前面化せず利用者が通知を目視できず不採用(.planning/tmp に残置、製品外ウィンドウ名を含むため未保全)。それ以前: 2026-12-09 - X01/missing(9b7da59a: fault missing保持、独立監視で起動前〜停止要求まで設定不存在、警告なし・既定起動、終了時作成は停止要求後、verify ok)を利用者承認で採用。それ以前: X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
+Last Activity: 2026-12-23 - quick 261223-q8t: X06/sample-ocr-actual-read の受信プロンプト照合を追加(a86aa8f)。前回 2026-12-19 - X02/corrupt(f5db24fc: fault corrupt保持、独立監視で破損JSON sha256 ed0de187… が起動前〜停止後不変・tmpなし、stop closed後 verify ok=true。起動前からの0.5秒間隔PrintWindow＋前面記録で本体内の非モーダル通知「保存済みの設定が破損しているため、既定値で起動しました。」を16:11:44.47Z表示〜16:11:54.49Z消去で取得、前面は本体HWNDのまま・通知用ウィンドウなし)を利用者承認で採用。本人回答は文言が記憶による食い違いあり(再読不可)・入力先「わからない」で、利用者が画像と機械観測を根拠とする選択Aの上で採用。初回 b43c985e は製品が前面化せず利用者が通知を目視できず不採用(.planning/tmp に残置、製品外ウィンドウ名を含むため未保全)。それ以前: 2026-12-09 - X01/missing(9b7da59a: fault missing保持、独立監視で起動前〜停止要求まで設定不存在、警告なし・既定起動、終了時作成は停止要求後、verify ok)を利用者承認で採用。それ以前: X06/about-version-match(bd97e22d: About v1.10.2・タイトルPageFolio・フォルダー/report/APP_VERSION一致)と X06/sample-llm-ui-read(e2462c6d: 同梱サンプルの個別コピーがLLM設定に読込・注記 ocr_custom_prompt.md 連動・前後hash不変)を、設定不存在宣言・PrintWindow画像付きで採取し停止後 verify_copy ok=true。利用者承認で採用。初回2件(59d6b4bb/f2361f06)は宣言漏れで不採用として attempts に保持。
 
 **過去の再開点（世代3 W05b接続実証停止）:** 次は `$gsd-debug phase06-w05b-manual-switch` で、peer後の前景観測とチャット回答/手動切替の影響を限定調査する。再試行・driver/製品修正・追加GUI/build・06-05/06・commitを行わず、最初の現場を保持する。sandbox `d04061c65a42406c90736c4a3e183368` は画面不可視で未成立。native ocr-single `0d73a0cdf5b8465f9970b3702c2653e7` は同1POST完了と合成結果回答を記録したがprimary terminated/診断を保持し正常終了と書換えない。native W05b `cf52cf1df4db42a3b384db6f13a6c103` は同modal HWND6753582/同request完了、peer後前景はChatGPT側PID18044でprimary9920と不一致。利用者補足「自分で PageFolio に切り替えて確認した」により自動復帰成功の解釈を取り下げ、peer_returned_to_modal=false・原因/製品関与未確定とする。準備監査はこのW05b観測不足だけでexit1。原本copy/hash/補足/監査は `phases/06-release-validation/06-CONNECTION-STOP-20261028-evidence/`、停止報告は同 `06-CONNECTION-STOP-20261028.md`。全110行not-run、06-04-02未完了、06-05停止/06-06not-ready、Phase未完了・出荷停止。Phase04fresh/品質停止resolved/2071件成功の既存判定を戻さず、DEP-05/owner_missing等の原因解決とも混同しない。製品/tests/版/既存dirty/index/全失敗原本を保全、commitなし。
 
@@ -456,6 +456,7 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 | 261123-iv8 | W05c module の実機採取経路を v3 に対応 | 2026-11-23 | c0a565d | [261123-iv8-w05c-module](./quick/261123-iv8-w05c-module/) |
 | 261123-kas | 区分CのComputer Use手順、補助 recorder、初回の隔離コピーを準備 | 2026-11-23 | 6eeafcc | [261123-kas-phase06-section-c-computer-use](./quick/261123-kas-phase06-section-c-computer-use/) |
 | 261128-1v6 | W12b・W12cのEXE二次9行の配布物照合、端末予行の隔離コピー、TTDでの観測手順 | 2026-11-28 | — | [261128-1v6-w12-exe-observation](./quick/261128-1v6-w12-exe-observation/) |
+| 261223-q8t | 区分C X06/sample-ocr-actual-read の受信プロンプトを照合する補助サーバーを追加 | 2026-12-23 | a86aa8f | [261223-q8t-x06-ocr](./quick/261223-q8t-x06-ocr/) |
 
 ## Deferred Items
 
@@ -512,6 +513,8 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 | quick_task | 260610-rkp-v1-4-2-review-md-m-1-m-11 | unknown（既受容の再掲） |
 
 ## Session Continuity
+
+**2026-12-23 X06 OCR 行の準備:** 受信プロンプトを照合する 06-section-c-serve-ocr.py を追加（a86aa8f）。この行の技術的な未準備は解消し、残るのは利用者同席の実機採取。全件 2493 passed。台帳は47件合格・61件未実施・対象外2件で不変。次は X03/unreadable または X06/sample-ocr-actual-read。Phase 04・05 の検証は以前の変更（ba4f221 等）で stale のため、06-06 までに再検証する。
 
 **2026-12-19 X02 採用:** X02/corrupt を run f5db24fc で採用（06-section-c-specs/X02_corrupt.json、06-05-evidence/X02_corrupt_at_production-exe-20261218T161414Z*）。audit --allow-pending ok（47 pass / 61 not-run / 対象外2）。画面記録補助 06-section-c-burst.py を正式配置し手順書に前面化・文言書き写しの注意を追記。次は X03/unreadable（起動前に他ウィンドウ最小化、通知文言は表示中に書き写してもらう。入力先を測る行ではキーボード焦点ウィジェットの記録追加を検討）。X06/sample-ocr-actual-read は受信本文照合の観測追加が先。
 
