@@ -1,0 +1,16 @@
+"""X03: 外部保持者のPID/生成時刻と共有違反(32)を1回観測し holder-probe.jsonl へ追記する。"""
+import json, sys
+from pathlib import Path
+sys.path.insert(0, "tests")
+import release_uat_support as s
+run, label = Path(sys.argv[1]), sys.argv[2]
+m = s.load_run(run); f = s.read_json(run / "evidence/fault.json")
+settings = Path(m["copy"]) / s.SETTINGS_NAME
+p = s.probe_open(settings, s.GENERIC_READ, s.FILE_SHARE_READ | s.FILE_SHARE_WRITE)
+try: ident = s.process_identity(f["observer"]["pid"])
+except Exception as e: ident = {"error": repr(e)}
+r = {"label": label, "at": s._now(), "probe_read": p, "holder": {k: ident.get(k) for k in ("pid", "created", "image", "error")},
+     "expected_holder": f["observer"], "holder_same": ident.get("created") == f["observer"]["created"],
+     "tmp_exists": (settings.parent / (s.SETTINGS_NAME + ".tmp")).exists()}
+with (run / "evidence/holder-probe.jsonl").open("a", encoding="utf-8", newline="\n") as o: o.write(json.dumps(r, ensure_ascii=False) + "\n")
+print(json.dumps(r, ensure_ascii=False))

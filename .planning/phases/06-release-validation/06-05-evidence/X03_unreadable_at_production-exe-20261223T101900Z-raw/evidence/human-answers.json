@@ -1,0 +1,43 @@
+{
+  "run_id": "91424eb3c39d4444b43fc9e1f25e2baa",
+  "card": "X03/unreadable@production-exe",
+  "answers": [
+    {
+      "at": "2026-12-23T19:16:17+09:00",
+      "key": "unreadable_notice_text",
+      "attempt": 1,
+      "text": "保存済みの設定を読み取れなかったため、既定で起動しました。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:16:45+09:00",
+      "key": "notice_text_basis",
+      "attempt": 1,
+      "text": "記憶で書いた",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:16+09:00",
+      "key": "unsaved_notice_on_apply",
+      "attempt": 1,
+      "text": "元の設定を保護するため保存していません。次回起動時は既定で起動します。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:55+09:00",
+      "key": "apply_basis_and_success_display",
+      "attempt": 1,
+      "text": "B、なかった",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:19:49+09:00",
+      "key": "basis_choice_and_adoption",
+      "attempt": 1,
+      "text": "A",
+      "rejected": null,
+      "role": "adoption-approval"
+    }
+  ],
+  "note": "at は返信受領時刻の概算。B=記憶で書いた。最後の A は『画面記録を文言の根拠にして採用する』の選択。文言の再読は不可。"
+}

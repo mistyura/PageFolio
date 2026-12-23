@@ -1,0 +1,292 @@
+{
+  "card": "X03/unreadable@production-exe",
+  "run_id": "91424eb3c39d4444b43fc9e1f25e2baa",
+  "recorded_by": "Claude Code セッション（/gsd-execute-phase 06）",
+  "provenance": "利用者が Claude Code セッションへ直接返信した原文。observed_at は返信受領時刻の概算。",
+  "answers": [
+    {
+      "at": "2026-12-23T19:16:17+09:00",
+      "key": "unreadable_notice_text",
+      "attempt": 1,
+      "text": "保存済みの設定を読み取れなかったため、既定で起動しました。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:16:45+09:00",
+      "key": "notice_text_basis",
+      "attempt": 1,
+      "text": "記憶で書いた",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:16+09:00",
+      "key": "unsaved_notice_on_apply",
+      "attempt": 1,
+      "text": "元の設定を保護するため保存していません。次回起動時は既定で起動します。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:55+09:00",
+      "key": "apply_basis_and_success_display",
+      "attempt": 1,
+      "text": "B、なかった",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:19:49+09:00",
+      "key": "basis_choice_and_adoption",
+      "attempt": 1,
+      "text": "A",
+      "rejected": null,
+      "role": "adoption-approval"
+    }
+  ],
+  "adoption": {
+    "decision": "採用",
+    "note": "4項目の結果と、2つの通知の文言が画面記録と一部食い違うこと（箇所は伏せた）を提示し、利用者が A（画面記録を根拠に採用、台帳更新とコミットを含む）を選択。提示時に probe を8回と伝えたが、正しくは7回。"
+  },
+  "verify_after_stop": {
+    "ok": true,
+    "distribution_changed": [],
+    "missing_dirs": [],
+    "extra_dirs": [],
+    "undeclared": [],
+    "overlay_changed": [],
+    "locked_unverified": [],
+    "tree_sha256": "485794abecf2f6356bfebf7c73e27ce4ace2c1b34a62a3d23b61fa42a6c81a8a",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4"
+  },
+  "stop": [
+    {
+      "pid": 24380,
+      "result": "closed"
+    }
+  ],
+  "raw_copies": [
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\manifest.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/manifest.json",
+      "sha256": "5d5e8625bfc8f4158d23c74d028ab17ba2bc7ef79927267ea7917a1c29e5e852"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f018-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f018-w0.png",
+      "sha256": "af604c2ca4d4e6be9c9ad1bec3aaf4b396df15f7e5dd3bd2acb9b1d84008e70a"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f019-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f019-w0.png",
+      "sha256": "a4d28a00117f7951e3c4f1ad3bb569470c9097f04b770ab08bcb0d96b12962a9"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f039-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f039-w0.png",
+      "sha256": "3f9865ea668b8ddc2bb176a1b58dd9807b3464e4f3f0a05fef02ad9b85680425"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f044-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f044-w0.png",
+      "sha256": "f017617a551be49379c4f6b85b198181d8bdc8cc21131636496101f5a3e2e7ae"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f045-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f045-w0.png",
+      "sha256": "c8796e9f5c5bd2d678acc5f33b1209a7e0bf9a89704cff486431e9a609f196c0"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f188-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f188-w0.png",
+      "sha256": "7b7ae2e5af0a14d7688f931979e945b64dd89b6221a3f1236764829aeeb00832"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f189-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f189-w0.png",
+      "sha256": "3f9865ea668b8ddc2bb176a1b58dd9807b3464e4f3f0a05fef02ad9b85680425"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f196-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f196-w0.png",
+      "sha256": "53d4d87d097de6acf1beb92aa1b3d7bd35550fa8397eccc6739a7c2a5d9e4eb0"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f198-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f198-w0.png",
+      "sha256": "ba50ee9d9e7270236040fa943633f576e06a1a5a05f27e02717fe11b5eb7df56"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f200-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f200-w0.png",
+      "sha256": "6c8b582d5a53bfd7ee21951df994000c26d4ed65466662c2977d5b12e6ea8791"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f201-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f201-w0.png",
+      "sha256": "e8bcbf26aa51b97873ef7ecbe23320e49c49c1aa76c252c1d405b3e1cc4c5c54"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f202-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f202-w0.png",
+      "sha256": "1d3e910f1de9247d6e3e5e8c78fd3034d15689ecf341791e516a0ac45f61db89"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f202-w1.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f202-w1.png",
+      "sha256": "65aa3e980af2c59973e9b98587f4bc4a24e19bc5032317c2ee8c1f7c26bc7fda"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f203-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f203-w0.png",
+      "sha256": "8b91188594cde1dfd003f6742acee9360af4a5de65941d031047dcc1d2513c4e"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f205-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f205-w0.png",
+      "sha256": "46b83ebb5a046e47ef7af3f4b28443052df818ad1bb2086860c93abce3e0b407"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f206-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f206-w0.png",
+      "sha256": "fcd565ddd2352dbfae3e91e60389a20c3d2da5b1c18e0985d5b586d8097f5c0c"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f207-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f207-w0.png",
+      "sha256": "03ca761d0bd0e7673bbc845fa146122d7a611f8454da7bf6e4cf760cb705b8e6"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f208-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f208-w0.png",
+      "sha256": "8905e6c69e855844a97fcd81bac78f0261f9f3dbaef0ee6e948ab9e5f72798e6"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f209-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f209-w0.png",
+      "sha256": "9b8f2fac6429afbe81867c53339d5247179dd8c98b927d59b1b4d084960e9562"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f210-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f210-w0.png",
+      "sha256": "eca74fe7c9490a1231b6eed727d6d92961c0ec2934f126257b1fdcc105efdf45"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f211-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f211-w0.png",
+      "sha256": "ec49797691989d19fa0ddb9a9cb711ee2112d61976fa9ad161370fe57d485ebe"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f211-w1.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f211-w1.png",
+      "sha256": "06fd206a11e45c7d871a078574b690f0a00612bc09a4c5910e560e6de4760940"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f212-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f212-w0.png",
+      "sha256": "66aa44561e2a229dc274560720d074330e8a8fcb322f65e6b3dcf95f51febafe"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f214-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f214-w0.png",
+      "sha256": "8aa35aebe7c4b5dfdbdd78a3f4ac906cf77a98b52a647dd7786b97257b6f4dfe"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f214-w1.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f214-w1.png",
+      "sha256": "26b7d3b0063f1913a8b156805ab75369a537e765b63c1a9627f89e51a86802bc"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f215-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f215-w0.png",
+      "sha256": "7be3fa4028c4028b77596d0119e5ef073c5aaa86c73d573b2c8776f638f3793f"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f216-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f216-w0.png",
+      "sha256": "99245c0aa184126d5d6c0173aed5e50a4ce632502b488d2c5b1a3bc907e08279"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f245-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f245-w0.png",
+      "sha256": "521acd2ce0d97be09c8ef9564579560be22dd55f942843fc548d2ce4609a9c57"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst-f271-w0.png",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst-f271-w0.png",
+      "sha256": "d8fe0fc5ba88feb61d4b4e056bb4603d976a3834a52ad9d4c76141cd6a373277"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\burst.jsonl",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/burst.jsonl",
+      "sha256": "54fe6e054ed36dadd1a1f9ed41ba3bdabb8379b2585ccded91e0e1b87f2b8dd7"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\fault.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/fault.json",
+      "sha256": "ea67350e65245438a996b4a7c5889b9c5eed5db1392d9117824be068e448428a"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\holder-probe.jsonl",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/holder-probe.jsonl",
+      "sha256": "47cee26aca8e2a5eb4b9d0ef7a490440c4343b6a828678f52039e14ec6e9b794"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\human-answers.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/human-answers.json",
+      "sha256": "b1ab9409ce4762465eb0f8f141a6a9f5411eb5b1a560f5c4a05c7480f4090d45"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\inspect-001.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/inspect-001.json",
+      "sha256": "e1607a36bc22145309867d70131230e05f57aff743d2db8a0007564e54a55276"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\inspect-002.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/inspect-002.json",
+      "sha256": "453e2aca1b39072ca52bc38f5c5419f13411f9fb2ef26ff70e55e272abcdde94"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-burst.py.txt",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-burst.py.txt",
+      "sha256": "6746cf7ee386c4ae50031a21cedc52dfce55be6a0f89d0141ca90a18109e186a"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-holder-probe.py.txt",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-holder-probe.py.txt",
+      "sha256": "83466fc2ba821ead901d776a154198dc2587c7fafbe477595300313b9acbba67"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-input.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-input.json",
+      "sha256": "4a2276a6bb33c779ae234269dbf8e401e636b1b369c545a5a211ecdd6531d41a"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-inspect.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-inspect.json",
+      "sha256": "57ed56069b177b6a9a44f72ef9e0a8aa7d4574b0a0ed64dacb0c333d3470af01"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-observations.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-observations.json",
+      "sha256": "0f8b831ac61b88533d7d2ce8736587b3179db0e51d67f7fac059bbb707698854"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-start.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-start.json",
+      "sha256": "4b6b9b26069a72e772d566b6d638ebcee1900192f4bbaf05186c6f08e81d84fa"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\section-c-stop.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/section-c-stop.json",
+      "sha256": "080230e49df167e4dd60cbd3c2f278c30644ff784ee23bc24aa2839394741bc6"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\settings-watch.jsonl",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/settings-watch.jsonl",
+      "sha256": "845909fcfad19c73c21c8e4cd210159925b0d43b007562451ce9fb5a8de0675e"
+    },
+    {
+      "source": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\evidence\\verify-after-stop.json",
+      "copy": "X03_unreadable_at_production-exe-20261223T101900Z-raw/evidence/verify-after-stop.json",
+      "sha256": "1793412dba457228604f8961e8d36f027daac2452631f127c8c245f7037dc409"
+    }
+  ]
+}

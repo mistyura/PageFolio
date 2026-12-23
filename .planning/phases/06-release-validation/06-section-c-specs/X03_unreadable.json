@@ -1,0 +1,79 @@
+{
+  "card": "X03/unreadable@production-exe",
+  "runId": "91424eb3c39d4444b43fc9e1f25e2baa",
+  "pid": 24380,
+  "stamp": "20261223T101900Z",
+  "observedAt": "2026-12-23T10:15:31.484736+00:00",
+  "requiredFiles": [
+    "evidence/fault.json",
+    "evidence/settings-watch.jsonl",
+    "evidence/holder-probe.jsonl",
+    "evidence/burst.jsonl",
+    "evidence/burst-f019-w0.png",
+    "evidence/burst-f214-w0.png",
+    "evidence/burst-f216-w0.png",
+    "evidence/burst-f271-w0.png",
+    "evidence/section-c-burst.py.txt",
+    "evidence/section-c-holder-probe.py.txt",
+    "evidence/human-answers.json"
+  ],
+  "answers": [
+    {
+      "at": "2026-12-23T19:16:17+09:00",
+      "key": "unreadable_notice_text",
+      "attempt": 1,
+      "text": "保存済みの設定を読み取れなかったため、既定で起動しました。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:16:45+09:00",
+      "key": "notice_text_basis",
+      "attempt": 1,
+      "text": "記憶で書いた",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:16+09:00",
+      "key": "unsaved_notice_on_apply",
+      "attempt": 1,
+      "text": "元の設定を保護するため保存していません。次回起動時は既定で起動します。",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:18:55+09:00",
+      "key": "apply_basis_and_success_display",
+      "attempt": 1,
+      "text": "B、なかった",
+      "rejected": null
+    },
+    {
+      "at": "2026-12-23T19:19:49+09:00",
+      "key": "basis_choice_and_adoption",
+      "attempt": 1,
+      "text": "A",
+      "rejected": null,
+      "role": "adoption-approval"
+    }
+  ],
+  "observations": {
+    "unreadable_notice_text": {
+      "value": "保存済みの設定を読み取れなかったため、既定値で起動しました。",
+      "basis": "PrintWindow 画像 burst-f019-w0.png で本体右下に非モーダル通知「保存済みの設定を読み取れなかったため、既定値で起動しました。」（初回表示 f18 2026-12-23T10:15:31.484736+00:00、消去 f39 2026-12-23T10:15:42.099072+00:00）。破損時（X02）の文言とは別。利用者回答は記憶によるもので一部食い違い、再読不可。利用者は食い違いがあることを把握したうえで画面記録を根拠とすることを選択（A）"
+    },
+    "original_hash_preserved": {
+      "value": true,
+      "basis": "保持開始前の sha256 ceb7d024… と解放後の実ファイルが一致。停止後 verify_copy ok=true, overlay_changed=[], undeclared=[]"
+    },
+    "unsaved_notice_on_apply": {
+      "value": true,
+      "basis": "設定ダイアログの「✔ 適用」（burst-f214-w0.png、2026-12-23T10:17:09.561935+00:00）の直後、burst-f216-w0.png で通知「元の設定を保護するため保存していません。今回の変更は次回起動に残りません。」。f216〜f245 の間表示、f271 2026-12-23T10:17:38.073986+00:00 で消去。取得した画像に保存成功の表示なし。利用者回答でも保存成功の表示は「なかった」。通知文言の利用者回答は記憶によるもので一部食い違い、再読不可。利用者は食い違いがあることを把握したうえで画面記録を根拠とすることを選択（A）"
+    },
+    "holder_probe": {
+      "value": true,
+      "basis": "保持者 PID 12904（生成時刻 134424944864721342）が起動前 2026-12-23T10:14:53.612002+00:00 から停止後 2026-12-23T10:18:56.691406+00:00 まで同一。GENERIC_READ の probe 7回すべて win32_error=32"
+    }
+  },
+  "note": "世代5隔離copy。fault --kind unreadable で設定ファイルを共有なしの外部handleで保持し、起動前から停止後まで probe。2回目の試行。1回目 run 98371d34c33d4f32a91740ade69eeb25 は、案内が通知表示の開始後になり、ボタン名の案内も誤っていたため、利用者回答は「何も出ていない」、適用操作は未実施で不採用（画面記録には起動通知あり、verify ok=true）。利用者は文言が一部食い違うことを把握したうえで、画面記録を文言の根拠として採用（A）。",
+  "adoptionNote": "4項目の結果と、2つの通知の文言が画面記録と一部食い違うこと（箇所は伏せた）を提示し、利用者が A（画面記録を根拠に採用、台帳更新とコミットを含む）を選択。提示時に probe を8回と伝えたが、正しくは7回。",
+  "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像と前面ウィンドウ記録で代替。2つの通知文言の本人回答は記憶によるもので、画面記録と一部食い違う。"
+}

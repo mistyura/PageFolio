@@ -1,0 +1,84 @@
+{
+  "schema": "pagefolio-section-c-supplemental-v1",
+  "run_id": "91424eb3c39d4444b43fc9e1f25e2baa",
+  "card": "X03/unreadable@production-exe",
+  "target": {
+    "version": "v1.10.2",
+    "role": "final-release-candidate",
+    "exe_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+    "tree_sha256": "b1e55ca6efa3a7bafb4dec9ea9fa2c715dfca6f538ba906632058f912f575d85",
+    "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
+    "final_run_id": "c04825cf60054565970f9a6a997523d3",
+    "final_dir": "C:\\Users\\shdwf\\AppData\\Local\\Temp\\pf06_final_3f96a37a7cef4ee1ab3a1c1b2f2c435f\\out\\PageFolio-v1.10.2"
+  },
+  "source_sha256": {
+    "manual": "d143abe310c5efe44631ebbdad2bf07ae68f0d53513817eafeb1ab816eed9c9f",
+    "manifest": "5d5e8625bfc8f4158d23c74d028ab17ba2bc7ef79927267ea7917a1c29e5e852",
+    "input": "4a2276a6bb33c779ae234269dbf8e401e636b1b369c545a5a211ecdd6531d41a"
+  },
+  "observations": [
+    {
+      "field": "unreadable_notice_text",
+      "source": "machine",
+      "observed_at": "2026-12-23T10:15:31.987524+00:00",
+      "original": "PrintWindow 画像 burst-f019-w0.png で本体右下に非モーダル通知「保存済みの設定を読み取れなかったため、既定値で起動しました。」（初回表示 f18 2026-12-23T10:15:31.484736+00:00、消去 f39 2026-12-23T10:15:42.099072+00:00）。破損時（X02）の文言とは別",
+      "artifact": {
+        "file": "burst.jsonl",
+        "sha256": "54fe6e054ed36dadd1a1f9ed41ba3bdabb8379b2585ccded91e0e1b87f2b8dd7"
+      }
+    },
+    {
+      "field": "unreadable_notice_text",
+      "source": "human-direct",
+      "observed_at": "2026-12-23T19:16:17+09:00",
+      "original": "保存済みの設定を読み取れなかったため、既定で起動しました。",
+      "source_ref": "2026-12-23 Claude Code セッション内の利用者返信（記憶による回答。画面記録と一部食い違い、再読不可）"
+    },
+    {
+      "field": "original_hash_preserved",
+      "source": "machine",
+      "observed_at": "2026-12-23T10:18:56.691406+00:00",
+      "original": "保持開始前の sha256 ceb7d024… と解放後の実ファイルが一致。停止後 verify_copy ok=true, overlay_changed=[], undeclared=[]",
+      "artifact": {
+        "file": "verify-after-stop.json",
+        "sha256": "1793412dba457228604f8961e8d36f027daac2452631f127c8c245f7037dc409"
+      }
+    },
+    {
+      "field": "unsaved_notice_on_apply",
+      "source": "machine",
+      "observed_at": "2026-12-23T10:17:10.534364+00:00",
+      "original": "設定ダイアログの「✔ 適用」（burst-f214-w0.png、2026-12-23T10:17:09.561935+00:00）の直後、burst-f216-w0.png で通知「元の設定を保護するため保存していません。今回の変更は次回起動に残りません。」。f216〜f245 の間表示、f271 2026-12-23T10:17:38.073986+00:00 で消去。取得した画像に保存成功の表示なし",
+      "artifact": {
+        "file": "burst.jsonl",
+        "sha256": "54fe6e054ed36dadd1a1f9ed41ba3bdabb8379b2585ccded91e0e1b87f2b8dd7"
+      }
+    },
+    {
+      "field": "unsaved_notice_on_apply",
+      "source": "human-direct",
+      "observed_at": "2026-12-23T19:18:16+09:00",
+      "original": "元の設定を保護するため保存していません。次回起動時は既定で起動します。",
+      "source_ref": "2026-12-23 Claude Code セッション内の利用者返信（記憶による回答。後半が画面記録と食い違い、再読不可）"
+    },
+    {
+      "field": "unsaved_notice_on_apply",
+      "source": "human-direct",
+      "observed_at": "2026-12-23T19:18:55+09:00",
+      "original": "B、なかった",
+      "source_ref": "2026-12-23 Claude Code セッション内の利用者返信（保存成功の表示の有無への回答は「なかった」）"
+    },
+    {
+      "field": "holder_probe",
+      "source": "machine",
+      "observed_at": "2026-12-23T10:18:56.691406+00:00",
+      "original": "保持者 PID 12904（生成時刻 134424944864721342）が起動前 2026-12-23T10:14:53.612002+00:00 から停止後 2026-12-23T10:18:56.691406+00:00 まで同一。GENERIC_READ の probe 7回すべて win32_error=32",
+      "artifact": {
+        "file": "holder-probe.jsonl",
+        "sha256": "47cee26aca8e2a5eb4b9d0ef7a490440c4343b6a828678f52039e14ec6e9b794"
+      }
+    }
+  ],
+  "fields_without_observation": [],
+  "notes": "2回目の試行。1回目 run 98371d34c33d4f32a91740ade69eeb25 は、案内が通知表示の開始後になり、ボタン名の案内も誤っていたため、利用者回答は「何も出ていない」、適用操作は未実施で不採用（画面記録には起動通知あり、verify ok=true）。利用者は文言が一部食い違うことを把握したうえで、画面記録を文言の根拠として採用（A）。"
+}

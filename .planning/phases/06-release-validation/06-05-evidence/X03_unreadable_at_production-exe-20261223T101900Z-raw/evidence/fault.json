@@ -1,0 +1,20 @@
+{
+  "kind": "unreadable",
+  "settings_path": "C:\\Users\\shdwf\\work\\project\\PageFolio\\.planning\\tmp\\release-uat-91424eb3c39d4444b43fc9e1f25e2baa\\dist\\pagefolio_settings.json",
+  "observer": {
+    "pid": 12904,
+    "created": 134424944864721342
+  },
+  "observed_at": "2026-12-23T10:14:46.675363+00:00",
+  "handle": {
+    "access": "0x80000000",
+    "share": "0x0"
+  },
+  "probe_read": {
+    "ok": false,
+    "win32_error": 32,
+    "access": "0x80000000"
+  },
+  "original_sha256": "ceb7d0245faec6688b6284214e4c0352601ae5086221fb5260c7e4365be07075",
+  "established": true
+}

@@ -13484,10 +13484,11 @@
           "entry": "production-exe",
           "condition": "unreadable",
           "evidence_kind": "production-exe",
-          "status": "not-run",
+          "status": "pass",
           "preparation": {
-            "status": "not-prepared",
-            "note": "世代5の保護・接続確認後に本受入。旧attemptはprevious_generationsに保持。"
+            "status": "prepared",
+            "run_id": "91424eb3c39d4444b43fc9e1f25e2baa",
+            "note": "世代5隔離copy。fault --kind unreadable で設定ファイルを共有なしの外部handleで保持し、起動前から停止後まで probe。2回目の試行。1回目 run 98371d34c33d4f32a91740ade69eeb25 は、案内が通知表示の開始後になり、ボタン名の案内も誤っていたため、利用者回答は「何も出ていない」、適用操作は未実施で不採用（画面記録には起動通知あり、verify ok=true）。利用者は文言が一部食い違うことを把握したうえで、画面記録を文言の根拠として採用（A）。"
           },
           "required_observations": [
             "unreadable_notice_text",
@@ -13495,17 +13496,91 @@
             "unsaved_notice_on_apply",
             "holder_probe"
           ],
-          "observations": {},
-          "answer": "",
-          "raw_inputs": [],
-          "run_id": "",
-          "observed_at": "",
-          "environment": {},
-          "binary_sha256": "",
-          "input_manifest_sha256": "",
+          "observations": {
+            "unreadable_notice_text": {
+              "value": "保存済みの設定を読み取れなかったため、既定値で起動しました。",
+              "basis": "PrintWindow 画像 burst-f019-w0.png で本体右下に非モーダル通知「保存済みの設定を読み取れなかったため、既定値で起動しました。」（初回表示 f18 2026-12-23T10:15:31.484736+00:00、消去 f39 2026-12-23T10:15:42.099072+00:00）。破損時（X02）の文言とは別。利用者回答は記憶によるもので一部食い違い、再読不可。利用者は食い違いがあることを把握したうえで画面記録を根拠とすることを選択（A）"
+            },
+            "original_hash_preserved": {
+              "value": true,
+              "basis": "保持開始前の sha256 ceb7d024… と解放後の実ファイルが一致。停止後 verify_copy ok=true, overlay_changed=[], undeclared=[]"
+            },
+            "unsaved_notice_on_apply": {
+              "value": true,
+              "basis": "設定ダイアログの「✔ 適用」（burst-f214-w0.png、2026-12-23T10:17:09.561935+00:00）の直後、burst-f216-w0.png で通知「元の設定を保護するため保存していません。今回の変更は次回起動に残りません。」。f216〜f245 の間表示、f271 2026-12-23T10:17:38.073986+00:00 で消去。取得した画像に保存成功の表示なし。利用者回答でも保存成功の表示は「なかった」。通知文言の利用者回答は記憶によるもので一部食い違い、再読不可。利用者は食い違いがあることを把握したうえで画面記録を根拠とすることを選択（A）"
+            },
+            "holder_probe": {
+              "value": true,
+              "basis": "保持者 PID 12904（生成時刻 134424944864721342）が起動前 2026-12-23T10:14:53.612002+00:00 から停止後 2026-12-23T10:18:56.691406+00:00 まで同一。GENERIC_READ の probe 7回すべて win32_error=32"
+            }
+          },
+          "answer": "X03 unreadable production-exe：保存済みの設定を読み取れなかったため、既定で起動しました。 → 記憶で書いた → 元の設定を保護するため保存していません。次回起動時は既定で起動します。 → B、なかった → A",
+          "raw_inputs": [
+            {
+              "at": "2026-12-23T19:16:17+09:00",
+              "key": "unreadable_notice_text",
+              "attempt": 1,
+              "text": "保存済みの設定を読み取れなかったため、既定で起動しました。",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-23T19:16:45+09:00",
+              "key": "notice_text_basis",
+              "attempt": 1,
+              "text": "記憶で書いた",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-23T19:18:16+09:00",
+              "key": "unsaved_notice_on_apply",
+              "attempt": 1,
+              "text": "元の設定を保護するため保存していません。次回起動時は既定で起動します。",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-23T19:18:55+09:00",
+              "key": "apply_basis_and_success_display",
+              "attempt": 1,
+              "text": "B、なかった",
+              "rejected": null
+            },
+            {
+              "at": "2026-12-23T19:19:49+09:00",
+              "key": "basis_choice_and_adoption",
+              "attempt": 1,
+              "text": "A",
+              "rejected": null,
+              "role": "adoption-approval"
+            }
+          ],
+          "run_id": "91424eb3c39d4444b43fc9e1f25e2baa",
+          "observed_at": "2026-12-23T10:15:31.484736+00:00",
+          "environment": {
+            "os": "Windows-11-10.0.26300",
+            "observer_python": "3.15.3 (tags/v3.15.3:3c3c05e, Dec  8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)]",
+            "observer_tk": "9.0",
+            "exe_embedded_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+            "elevated": false,
+            "session_id": 1
+          },
+          "binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
+          "input_manifest_sha256": "ae08f9422ee0010bbc827720aae0c1873552d0dd51b63ddf4960baeba036658d",
           "expected_binary_sha256": "66be5df663e333057c5c3cde02180857f930d2433e377f69c2838432d49a19d4",
           "generation": 5,
-          "release_requirement": "required"
+          "release_requirement": "required",
+          "observation_basis": {
+            "answer_file": "06-05-evidence/X03_unreadable_at_production-exe-20261223T101900Z.json",
+            "answer_file_sha256": "e78f5e11fc8d4085578a45f7f1fb5d7b27fad941eed6183fbf9ddd34ae875add",
+            "raw_copy_manifest": "06-05-evidence/X03_unreadable_at_production-exe-20261223T101900Z-raw/copies.json",
+            "verify_after_stop": {
+              "ok": true,
+              "undeclared": [],
+              "overlay_changed": [],
+              "tree_sha256": "485794abecf2f6356bfebf7c73e27ce4ace2c1b34a62a3d23b61fa42a6c81a8a"
+            },
+            "section_c_observations_sha256": "0f8b831ac61b88533d7d2ce8736587b3179db0e51d67f7fac059bbb707698854",
+            "limitations": "Computer Use は利用不可。画面の機械観測は PrintWindow 画像と前面ウィンドウ記録で代替。2つの通知文言の本人回答は記憶によるもので、画面記録と一部食い違う。"
+          }
         }
       ]
     },
@@ -23077,7 +23152,7 @@
     }
   ],
   "generation": 5,
-  "updated_at": "2026-12-18T16:18:43.353Z",
+  "updated_at": "2026-12-23T10:19:50.407Z",
   "release_scope": {
     "path": ".planning/phases/06-release-validation/06-RELEASE-SCOPE.json",
     "sha256": "85c15942e7cc55c386c9a4dc4bbe55c625cd337723d383e4f68dd72b308e8559",
