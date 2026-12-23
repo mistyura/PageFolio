@@ -129,7 +129,7 @@ ID は末尾の `@production-exe` を省略している。各行で必要な観�
 | X05/exit-no-first-fail-second-exit | `save-replace`。終了→「いいえ」、再度終了→「はい」、その後もう一度終了を別々に記録する。 | 各段階の保存試行または抑止の外部観測、元設定、probe、通常終了と強制回収の区別。 |
 | X05/unreadable-save-suppressed | `unreadable`。同値適用を複数回行って通知を読み、終了確認後も観察する。 | 保存抑止、発生順、設定保持の probe、通常終了と強制回収の区別。 |
 | X06/sample-llm-ui-read | サンプルを `ocr_custom_prompt.md` として宣言し、LLM 設定の外部プロンプトを開いて先頭を読む。 | 同梱・コピー・表示先頭の照合と配布物のハッシュ。 |
-| X06/sample-ocr-actual-read | ループバック合成 OCR と画像1ページ PDF を準備する。コピーしたプロンプトで OCR を実行し結果画面を確認する。 | 完了した POST 1件と受信プロンプトの一致。既存の合成サーバーは件数・試行 ID は記録するが、本文を保存しない。正式判定には同じ run で受信本文を照合する観測を追加する。 |
+| X06/sample-ocr-actual-read | ループバック合成 OCR と画像1ページ PDF を準備する。コピーしたプロンプトで OCR を実行し結果画面を確認する。 | 完了した POST 1件と受信プロンプトの一致。既存の `serve-ocr` は本文を保存しないため、[06-section-c-serve-ocr.py](06-section-c-serve-ocr.py) を使う（下の「X06 の OCR 行」）。 |
 | X06/name-collision-stops | 既存同名の合成ファイルを用意し、ガイドに従って衝突した時点で停止する。 | 両ファイルの前後ハッシュと上書き無し。上書き、置換、削除の操作は使わない。 |
 | X06/guide-update-steps | 使い捨ての新旧フォルダーで同梱ガイドを開く。対象を選び、既存名を保護しながら試験用コピーを確認する。 | コピーしたファイル、両フォルダー、旧側の保持と配布物のハッシュ。 |
 | X06/about-version-match | 本体タイトルと右ペインの「ℹ About」を観察する。 | 表示版をフォルダー・同梱 report・`APP_VERSION` と照合。 |
@@ -189,8 +189,23 @@ Computer Use が使えない環境で、X01・X06 の採取に使った補助で
 | [06-section-c-settings-watch.py](06-section-c-settings-watch.py) | 起動前から別のシェル実行で動かし、設定ファイルと `.tmp` の有無の変化を 100ms 間隔で `evidence/settings-watch.jsonl` に記録する。回収後に `<run>/watch-stop.flag` で止める |
 | [06-section-c-burst.py](06-section-c-burst.py) | 2026-12-19 追加（X02 で使用）。起動前から別のシェル実行で動かし、製品 EXE のプロセス出現を待って 0.5 秒間隔で前面ウィンドウ（HWND/PID）と所有ウィンドウの PrintWindow 画像を `evidence/<prefix>.jsonl` と、変化した画像だけの `<prefix>-f<n>-w<i>.png` に記録する。数秒で消える通知の表示・消去時刻と入力先の外部観測に使う。前面が製品外のときはウィンドウ名を記録しない。`<run>/<prefix>-stop.flag` で止める。recorder の artifact には `<prefix>.jsonl` を指定する |
 | [06-section-c-adopt.cjs](06-section-c-adopt.cjs) | 利用者の採用承認を受けて、1 行を台帳へ pass として記録する。原本を `06-05-evidence/` へ写し、ハッシュ一覧と回答記録を作ってから台帳を更新する。dry-run を先に行う。spec の例は [06-section-c-specs/X01_missing.json](06-section-c-specs/X01_missing.json) |
+| [06-section-c-serve-ocr.py](06-section-c-serve-ocr.py) | 2026-12-23 追加（X06/sample-ocr-actual-read 専用）。合成 OCR サーバーに受信プロンプトの記録を加え、停止時に `evidence/ocr-prompt-check.json` へ `prompt_used_in_request` と `post_count_1` の判定を書く。画像本体は保存しない |
 
 一回限りの台帳操作に使ったスクリプトは [06-section-c-oneoff/](06-section-c-oneoff/README.md) に来歴として残す。
+
+### X06 の OCR 行
+
+カードの `serve-ocr` の代わりに次を使う。順序は、`prepare --pdf ocr-one-page` → サンプル overlay の宣言 → サーバー起動 → `start`。overlay の宣言は設定ファイルを消すため、サーバー起動より後に行わない。
+
+```powershell
+& .venv/Scripts/python.exe -u .planning/phases/06-release-validation/06-section-c-serve-ocr.py --run $run
+```
+
+1. 起動時に接続情報が表示されたことを確認してから `start` する。コピーが同梱サンプルと違う、製品が起動済み、記録済みの run のいずれかなら、終了コード 2 で起動しない。
+2. 利用者は `fixtures/ocr-one-page.pdf` を開き、1ページの OCR を1回だけ実行する。サマリは実行しない。
+3. 応答は待機する。`<run>/release.flag` を作ると返る。上限は90秒で、超えると `post_count_1` は不成立になる。
+4. 結果の画面を確認し、製品を `stop` してから `<run>/stop-fake-ocr.flag` を作る。終了コードは、両項目が成立なら 0、不成立なら 1。
+5. recorder の `prompt_used_in_request` と `post_count_1` の artifact に `ocr-prompt-check.json` を指定する。受信した原文は `fake-ocr-events.jsonl` の `request_texts` にある。
 
 ### 1 行の流れ
 
