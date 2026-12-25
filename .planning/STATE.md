@@ -6,11 +6,11 @@ current_phase: 06
 current_phase_name: サンプル配布とリリース検証
 current_plan: 5
 status: 区分C 5件合格（X06 2件・X01/missing・X02/corrupt・X03/unreadable）。48件合格・60件未実施・対象外2件、出荷保留。
-stopped_at: "06-05 区分C 5/20: 次は X04 または X06/sample-ocr-actual-read の実機採取（利用者同席が必要）"
-last_updated: "2026-12-23T10:09:50.993Z"
+stopped_at: "06-05 区分C 5/20: X04/general-settings 1回目不採用、次は新しい隔離コピーで2回目（利用者同席が必要）"
+last_updated: "2026-12-25T07:11:21.525Z"
 last_activity: 2026-12-23
 last_activity_desc: X03/unreadable を run 91424eb3 で採取し利用者承認で合格採用。
-state_head: a86aa8f350c80d860aebb0b5a73d378c383ee9e8
+state_head: f6e1112548be3ccabc060ed65531e5f5005fa798
 progress:
   total_phases: 3
   completed_phases: 2
@@ -514,6 +514,8 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 ## Session Continuity
 
+**2026-12-25 休止:** X04/general-settings の1回目（run 2bd68ffa）は、「✔ 適用」直後の通知の有無が本人回答（2回とも「なし」）と PrintWindow 画像で食い違い、不採用。利用者がやり直しを選択。原因は未確定。2回目は準備のみで製品未起動。台帳は48件合格・60件未実施・対象外2件で不変。再開点と新しい補助記録は phases/06-release-validation/.continue-here.md。
+
 **2026-12-23 X03 採用:** X03/unreadable を run 91424eb3 で採用（06-section-c-specs/X03_unreadable.json、06-05-evidence/X03_unreadable_at_production-exe-20261223T101900Z*）。初回 98371d34 は案内の遅れとボタン名の誤りで不採用（.planning/tmp に残置）。2つの通知文言は利用者の記憶による回答と一部食い違い、利用者が画面記録を根拠とする採用を選択。audit --allow-pending ok（48 pass / 60 not-run / 対象外2）。次は X04 または X06/sample-ocr-actual-read。
 
 **2026-12-23 X06 OCR 行の準備:** 受信プロンプトを照合する 06-section-c-serve-ocr.py を追加（a86aa8f）。この行の技術的な未準備は解消し、残るのは利用者同席の実機採取。全件 2493 passed。台帳は47件合格・61件未実施・対象外2件で不変。次は X03/unreadable または X06/sample-ocr-actual-read。Phase 04・05 の検証は以前の変更（ba4f221 等）で stale のため、06-06 までに再検証する。
@@ -524,10 +526,10 @@ v1.9.0 クローズ時点で次マイルストーンへ引き継ぐ未解決項�
 
 **2026-11-23 再開:** 区分Cの採取手順と補助 recorder を準備済み。次は X06/about-version-match の隔離実機採取を1件行う。区分BのEXE内部観測不足9件を追跡する。 初回の About 確認用に `.planning/tmp/release-uat-6f36efca2b1241b091d94ec2197fb028` を準備した。配布物とサンプル2件を照合済み。EXE は未起動。 手順は `.planning/phases/06-release-validation/06-SECTION-C-COMPUTER-USE.md`。正式台帳は43件合格・65件未実施・対象外2件。
 
-**Resume file:** .planning/phases/06-release-validation/.continue-here.md（構造化: .planning/HANDOFF.633cb690-b1ad-4f92-9f9d-8b43e48885c1.json）
+**Resume file:** .planning/phases/06-release-validation/.continue-here.md（構造化: .planning/HANDOFF.9813eb56-be89-4b28-9195-1d8dd0147394.json）
 
-Last session: 2026-12-18T16:35:12.044Z
-Stopped at: Paused at 06-05 区分C 4/20: 次は X03/unreadable の実機採取（利用者同席が必要）
+Last session: 2026-12-25T07:11:20.447Z
+Stopped at: Paused at 06-05 区分C 5/20: X04/general-settings 1回目不採用、次は新しい隔離コピーで2回目（利用者同席が必要）
 
 **2026-11-23 再開確認:** quick 261123-iv8（c0a565d / 2219e40）で module の v3 採取経路を実装。全件 pytest 2493件合格・187入力一致。利用者の「既存証拠を再利用する」を受け、42件の観測を継続利用する。32件の入力差分と承認は `.planning/phases/06-release-validation/06-EVIDENCE-REUSE-20261123.json` を参照。Phase 04・05 は GSD の現行検証で合格。次は `W05c/quit-no@module` の実機確認。
 

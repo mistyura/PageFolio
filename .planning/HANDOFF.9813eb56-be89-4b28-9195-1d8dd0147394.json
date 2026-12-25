@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-25T07:10:41.954Z",
+  "session_id": "9813eb56-be89-4b28-9195-1d8dd0147394",
+  "role": null,
+  "role_id": null,
+  "phase": "06",
+  "phase_name": "サンプル配布とリリース検証",
+  "phase_dir": ".planning/phases/06-release-validation",
+  "plan": 5,
+  "task": 2,
+  "total_tasks": 2,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 2, "name": "06-05 区分C 実機採取（20件中5件採用）", "status": "in_progress", "progress": "X04/general-settings 1回目 run 2bd68ffa は通知の有無が本人回答と画面記録で食い違い不採用。2回目 run 45463b56 は準備のみで製品未起動"}
+  ],
+  "remaining_tasks": [
+    {"id": 2, "name": "区分C 残り15件、区分B 9件、区分D 36件", "status": "in_progress"},
+    {"id": 3, "name": "Phase 04・05 の再検証と 06-06 出荷判定", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "残る実機採取は利用者の同席を要する", "type": "human_action", "workaround": "Phase 04・05 の再検証は同席なしで進められる"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "X04/general-settings 2回目の操作・動画撮影・回答", "context": "1回目は通知の有無が画面記録と食い違ったため", "blocking": true}
+  ],
+  "decisions": [
+    {"decision": "X04 1回目を採用せずやり直す", "rationale": "PrintWindow は隠れた画面も写すため、通知が見えていた根拠にならない。利用者が A を選択", "phase": "06"}
+  ],
+  "uncommitted_files": [],
+  "next_action": "利用者の同席を確認し、X04/general-settings を新しい隔離コピーで prepare からやり直す（run 45463b56 は再利用しない）",
+  "context_notes": "詳細は .planning/phases/06-release-validation/.continue-here.md。記録された通知文言は、2回目の回答が終わるまで利用者に示さない。"
+}
